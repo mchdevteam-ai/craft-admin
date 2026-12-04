@@ -9,11 +9,11 @@ PHP, Laravel, Node, .NET or static files.
 
 **[Live demo and documentation](https://mchdevteam-ai.github.io/craft-admin/)**
 
-![The dashboard page in the default theme](.github/screenshots/dashboard.png)
+![The dashboard page in the default theme](.github/images/dashboard.png)
 
 | Dark theme | Tables | Sign-in |
 |---|---|---|
-| ![Dashboard in the dark theme](.github/screenshots/dashboard-dark.png) | ![Tables page in the light theme](.github/screenshots/tables.png) | ![Split-card sign-in page](.github/screenshots/sign-in.png) |
+| ![Dashboard in the dark theme](.github/images/dashboard-dark.png) | ![Tables page in the light theme](.github/images/tables.png) | ![Split-card sign-in page](.github/images/sign-in.png) |
 
 ## What is in it
 
