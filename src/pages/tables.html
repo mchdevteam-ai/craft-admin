@@ -1,0 +1,173 @@
+<!-- title: Tables -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Tables</h1>
+          <p class="page-sub">A filter bar, a list with status and paging, and the two header variants.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline-secondary" href="#"><i class="bi bi-download"></i>Download CSV</a>
+        </div>
+      </div>
+
+      <!-- example -->
+      <form class="filter-bar">
+        <div class="filter-field">
+          <label class="form-label" for="f-team">Team</label>
+          <select class="form-select" id="f-team">
+            <option>All teams</option><option>Team A</option><option>Team B</option><option>Team C</option><option>Team D</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label class="form-label" for="f-stage">Stage</label>
+          <select class="form-select" id="f-stage">
+            <option>All stages</option><option>Intake</option><option>Review</option><option>Approval</option><option>Delivery</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label class="form-label" for="f-from">From</label>
+          <input class="form-control" id="f-from" type="date">
+        </div>
+        <div class="filter-field">
+          <label class="form-label" for="f-to">To</label>
+          <input class="form-control" id="f-to" type="date">
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-outline-secondary" type="reset">Reset</button>
+          <button class="btn btn-primary" type="submit">Apply</button>
+        </div>
+      </form>
+      <!-- /example -->
+
+      <div class="card mb-4">
+        <div class="card-header card-header-split">
+          <span>Task list</span>
+          <span class="text-body-secondary small fw-normal">Showing 1 to 6 of 214</span>
+        </div>
+        <!-- example -->
+        <div class="table-responsive">
+          <table class="table table-card table-striped table-hover align-middle text-nowrap">
+            <thead>
+              <tr><th>Item</th><th>Team</th><th>Stage</th><th class="sortable" aria-sort="ascending"><button type="button">Due date</button></th><th class="sortable num"><button type="button">Days left</button></th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#">ITEM-0412</a></td><td>Team A</td><td>Approval</td><td>21 Nov 2026</td><td class="num">5</td><td><span class="status status-warning">Due soon</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0409</a></td><td>Team B</td><td>Delivery</td><td>28 Nov 2026</td><td class="num">12</td><td><span class="status status-info">Scheduled</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0398</a></td><td>Team C</td><td>Closure</td><td>14 Nov 2026</td><td class="num">-2</td><td><span class="status status-danger">Overdue</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0391</a></td><td>Team A</td><td>Approval</td><td>02 Dec 2026</td><td class="num">16</td><td><span class="status status-success">Complete</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0388</a></td><td>Team D</td><td>Delivery</td><td>05 Dec 2026</td><td class="num">19</td><td><span class="status status-info">Scheduled</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0377</a></td><td>Team B</td><td>Review</td><td>09 Dec 2026</td><td class="num">23</td><td><span class="status">Not started</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer d-flex justify-content-end">
+          <nav aria-label="Task list pages">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+              <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+          </nav>
+        </div>
+        <!-- /example -->
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Brand header <code class="fw-normal">.table-brand</code></div>
+            <!-- example -->
+            <div class="table-responsive">
+              <table class="table table-card table-brand text-nowrap">
+                <thead>
+                  <tr><th>Stage</th><th class="num">Expected</th><th class="num">Complete</th><th class="num">Rate</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Intake</td><td class="num">3,120</td><td class="num">3,120</td><td class="num">100%</td></tr>
+                  <tr><td>Review</td><td class="num">3,120</td><td class="num">3,094</td><td class="num">99.2%</td></tr>
+                  <tr><td>Approval</td><td class="num">2,870</td><td class="num">2,701</td><td class="num">94.1%</td></tr>
+                  <tr><td>Delivery</td><td class="num">2,370</td><td class="num">2,098</td><td class="num">88.5%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /example -->
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Sticky header <code class="fw-normal">.table-sticky</code></div>
+            <!-- example -->
+            <div class="table-responsive" style="max-height: 13.5rem">
+              <table class="table table-card table-sticky text-nowrap">
+                <thead>
+                  <tr><th>Week</th><th class="num">Team A</th><th class="num">Team B</th><th class="num">Team C</th><th class="num">Team D</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Week 46</td><td class="num">21</td><td class="num">18</td><td class="num">17</td><td class="num">12</td></tr>
+                  <tr><td>Week 45</td><td class="num">24</td><td class="num">16</td><td class="num">19</td><td class="num">14</td></tr>
+                  <tr><td>Week 44</td><td class="num">19</td><td class="num">20</td><td class="num">15</td><td class="num">11</td></tr>
+                  <tr><td>Week 43</td><td class="num">22</td><td class="num">17</td><td class="num">18</td><td class="num">13</td></tr>
+                  <tr><td>Week 42</td><td class="num">26</td><td class="num">19</td><td class="num">16</td><td class="num">15</td></tr>
+                  <tr><td>Week 41</td><td class="num">20</td><td class="num">15</td><td class="num">14</td><td class="num">10</td></tr>
+                  <tr><td>Week 40</td><td class="num">23</td><td class="num">18</td><td class="num">17</td><td class="num">12</td></tr>
+                  <tr><td>Week 39</td><td class="num">18</td><td class="num">14</td><td class="num">13</td><td class="num">9</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /example -->
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header card-header-split">
+              <span>Completion matrix <code class="fw-normal">.table-navy</code> <code class="fw-normal">.table-sticky-col</code> <code class="fw-normal">.heat</code></span>
+              <span class="heat-legend">
+                Lower
+                <span class="heat heat-1"></span><span class="heat heat-2"></span><span class="heat heat-3"></span><span class="heat heat-4"></span><span class="heat heat-5"></span>
+                Higher
+              </span>
+            </div>
+            <!-- example -->
+            <div class="table-responsive">
+              <table class="table table-card table-navy table-sticky-col align-middle text-nowrap">
+                <thead>
+                  <tr><th>Stage</th><th>Team A</th><th>Team B</th><th>Team C</th><th>Team D</th><th>All teams</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Intake</td><td><span class="heat heat-5">100%</span></td><td><span class="heat heat-5">100%</span></td><td><span class="heat heat-5">99%</span></td><td><span class="heat heat-5">100%</span></td><td><span class="heat heat-5">100%</span></td></tr>
+                  <tr><td>Review</td><td><span class="heat heat-5">99%</span></td><td><span class="heat heat-5">98%</span></td><td><span class="heat heat-4">94%</span></td><td><span class="heat heat-5">97%</span></td><td><span class="heat heat-5">97%</span></td></tr>
+                  <tr><td>Approval</td><td><span class="heat heat-4">95%</span></td><td><span class="heat heat-4">91%</span></td><td><span class="heat heat-3">84%</span></td><td><span class="heat heat-4">90%</span></td><td><span class="heat heat-4">90%</span></td></tr>
+                  <tr><td>Delivery</td><td><span class="heat heat-4">92%</span></td><td><span class="heat heat-3">86%</span></td><td><span class="heat heat-2">71%</span></td><td><span class="heat heat-3">82%</span></td><td><span class="heat heat-3">83%</span></td></tr>
+                  <tr><td>Closure</td><td><span class="heat heat-3">81%</span></td><td><span class="heat heat-2">74%</span></td><td><span class="heat heat-1">58%</span></td><td><span class="heat heat-2">69%</span></td><td><span class="heat heat-2">71%</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- /example -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!-- title: JavaScript -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">JavaScript</h1>
+          <p class="page-sub">The kit's script is driven by attributes in your HTML. You rarely need to write any code.</p>
+        </div>
+      </div>
+
+      <div class="docs">
+        <div class="card" id="attributes">
+          <div class="card-header">Data attributes</div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Attribute</th><th>Put it on</th><th>What it does</th></tr></thead>
+                <tbody>
+                  <tr><td><code>data-craftadmin-toggle="sidebar"</code></td><td>a button</td><td>On a wide screen, collapses the sidebar to an icon rail and back. Below 992px, opens and closes it as a drawer.</td></tr>
+                  <tr><td><code>data-craftadmin-toggle="theme"</code></td><td>a button</td><td>Steps through the themes in order.</td></tr>
+                  <tr><td><code>data-craftadmin-theme-value="dark"</code></td><td>a button</td><td>Sets that theme. The button for the theme in use gets <code>.active</code> and <code>aria-pressed="true"</code>.</td></tr>
+                  <tr><td><code>data-craftadmin-toggle="password"</code> with <code>data-craftadmin-target="#id"</code></td><td>a button</td><td>Shows and hides the password in that input, and swaps the eye icon.</td></tr>
+                  <tr><td><code>data-craftadmin-signing="#id"</code></td><td>a form</td><td>While the form is being sent, shows the <code>.signing</code> cover it names and disables the submit button.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="theme">
+          <div class="card-header">Theme buttons</div>
+          <div class="card-body">
+            <!-- example -->
+            <div class="btn-group" role="group" aria-label="Theme">
+              <button class="btn btn-outline-secondary" type="button" data-craftadmin-theme-value="default">Default</button>
+              <button class="btn btn-outline-secondary" type="button" data-craftadmin-theme-value="light">Light</button>
+              <button class="btn btn-outline-secondary" type="button" data-craftadmin-theme-value="dark">Dark</button>
+            </div>
+            <!-- /example -->
+          </div>
+          <div class="card-body border-top">
+            <p>The choice is saved in the browser and restored on every page. To start a project on a particular theme, set it on the <code>&lt;html&gt;</code> element:</p>
+            <!-- code -->
+            <html lang="en" data-craftadmin-theme="dark">
+            <!-- /code -->
+          </div>
+        </div>
+
+        <div class="card" id="password">
+          <div class="card-header">Password reveal</div>
+          <div class="card-body">
+            <!-- example -->
+            <div class="input-group" style="max-width: 22rem">
+              <input class="form-control" id="demo-password" type="password" value="example" aria-label="Password">
+              <button class="input-group-text" type="button" data-craftadmin-toggle="password" data-craftadmin-target="#demo-password" aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <!-- /example -->
+          </div>
+        </div>
+
+        <div class="card" id="signing">
+          <div class="card-header">The "Signing in" cover</div>
+          <div class="card-body">
+            <p>The form names the cover. The cover appears only once the browser is really sending the form, so an empty required field never triggers it.</p>
+            <!-- code -->
+            <form action="/sign-in" method="post" data-craftadmin-signing="#signing">
+              ...
+              <button class="btn btn-primary" type="submit">Sign in</button>
+            </form>
+
+            <div class="signing" id="signing" role="status" aria-live="polite" aria-hidden="true">
+              <strong class="signing-name">APP</strong>
+              <p>Signing in…</p>
+              <div class="signing-bar"><i></i></div>
+              <span class="signing-pct">0%</span>
+            </div>
+            <!-- /code -->
+            <p>See it working on the <a href="sign-in-card.html">split card sign-in page</a>.</p>
+          </div>
+        </div>
+
+        <div class="card" id="api">
+          <div class="card-header">From your own scripts</div>
+          <div class="card-body">
+            <!-- code -->
+            CraftAdmin.setTheme('dark');
+            CraftAdmin.getTheme();          // "default", "light" or "dark"
+            CraftAdmin.toggleSidebar();
+            CraftAdmin.version;             // "1.0.0"
+            <!-- /code -->
+            <h3>Events</h3>
+            <p>Both are sent on <code>document</code>. Use <code>craftadmin:theme</code> to recolour a chart when the theme changes, and <code>craftadmin:sidebar</code> to resize one when the sidebar moves.</p>
+            <!-- code -->
+            document.addEventListener('craftadmin:theme', function (event) {
+              console.log(event.detail.theme);    // "default", "light" or "dark"
+            });
+
+            document.addEventListener('craftadmin:sidebar', function (event) {
+              console.log(event.detail.state);    // "rail", "expanded", "drawer-open" or "drawer-closed"
+            });
+            <!-- /code -->
+          </div>
+        </div>
+
+        <div class="card" id="automatic">
+          <div class="card-header">What the script does by itself</div>
+          <div class="card-body">
+            <ul>
+              <li>Restores the saved theme and sidebar state before the page is drawn.</li>
+              <li>Opens a sidebar group that contains the <code>active</code> link.</li>
+              <li>Gives every sidebar link a tooltip, so the icon rail stays readable.</li>
+              <li>Adds the dimmed area behind the drawer, and closes the drawer on Escape or when a link is followed.</li>
+            </ul>
+            <p>It stores two values in the browser: <code>craftadmin.theme</code> and <code>craftadmin.sidebar</code>. If storage is blocked, everything still works and is simply not remembered.</p>
+          </div>
+        </div>
+
+        <div class="card" id="bootstrap">
+          <div class="card-header">Bootstrap's JavaScript</div>
+          <div class="card-body">
+            <p>Dropdowns, modals, tabs, collapse, tooltips and toasts are Bootstrap's own. They work as documented at getbootstrap.com, through <code>data-bs-*</code> attributes or the <code>bootstrap</code> object.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

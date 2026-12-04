@@ -1,0 +1,116 @@
+// Theme card: one theme in a gallery, with a small picture of the shell.
+//
+//   <div class="card theme-card">
+//     <div class="theme-preview theme-preview-dark" aria-hidden="true">
+//       <span class="theme-preview-side"><i></i><i></i><i></i></span>
+//       <span class="theme-preview-main"><i></i><i></i></span>
+//     </div>
+//     <div class="card-body">
+//       <h3 class="theme-name">Dark</h3>
+//       <p class="theme-note">Everything dark.</p>
+//       <button class="btn btn-sm btn-outline-primary" type="button" data-craftadmin-theme-value="dark">Use this theme</button>
+//     </div>
+//   </div>
+//
+// The picture is painted from four properties, so a new theme needs only a
+// .theme-preview-<name> rule that sets them.
+
+.theme-preview {
+  --craftadmin-preview-side:    #{$craftadmin-sidebar-bg};
+  --craftadmin-preview-page:    #{$craftadmin-ground};
+  --craftadmin-preview-surface: #{$craftadmin-surface};
+  --craftadmin-preview-line:    #{$craftadmin-line};
+
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--craftadmin-preview-page);
+  border-bottom: 1px solid var(--bs-border-color);
+  @include border-top-radius(var(--bs-card-inner-border-radius));
+
+  i {
+    display: block;
+    @include border-radius(3px);
+  }
+}
+
+.theme-preview-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8%;
+  padding: 14% 12%;
+  background: var(--craftadmin-preview-side);
+  border-right: 1px solid var(--craftadmin-preview-line);
+
+  > i {
+    height: 7%;
+    background: var(--craftadmin-preview-line);
+    opacity: .7;
+  }
+
+  // the active row
+  > i:first-child {
+    background: $craftadmin-maroon;
+    opacity: 1;
+  }
+}
+
+.theme-preview-main {
+  display: grid;
+  grid-template-rows: 1fr 2fr;
+  gap: 8%;
+  padding: 6%;
+
+  > i {
+    background: var(--craftadmin-preview-surface);
+    border: 1px solid var(--craftadmin-preview-line);
+  }
+}
+
+.theme-preview-light {
+  --craftadmin-preview-side: #{$craftadmin-sidebar-bg-light};
+}
+
+.theme-preview-dark {
+  --craftadmin-preview-side:    #{$craftadmin-sidebar-bg-dark};
+  --craftadmin-preview-page:    #{$craftadmin-ground-dark};
+  --craftadmin-preview-surface: #{$craftadmin-surface-dark};
+  --craftadmin-preview-line:    #{$craftadmin-line-dark};
+}
+
+// A slot for a theme that does not exist yet
+.theme-preview-empty {
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  font-size: 1.75rem;
+  color: var(--bs-secondary-color);
+  background: transparent;
+  border-bottom-style: dashed;
+}
+
+.theme-card {
+  height: 100%;
+
+  // the theme in use
+  &:has([data-craftadmin-theme-value].active) {
+    border-color: var(--craftadmin-maroon);
+    box-shadow: 0 0 0 1px var(--craftadmin-maroon);
+  }
+
+  [data-craftadmin-theme-value].active::before {
+    margin-right: .375rem;
+    content: "\2713";
+  }
+}
+
+.theme-name {
+  margin: 0 0 .25rem;
+  font-size: $h5-font-size;
+}
+
+.theme-note {
+  margin: 0 0 1rem;
+  font-size: $small-font-size;
+  color: var(--bs-secondary-color);
+}

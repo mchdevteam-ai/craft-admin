@@ -1,0 +1,128 @@
+<!-- title: Forms -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Forms</h1>
+          <p class="page-sub">Standard Bootstrap form markup, in the house style.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-7">
+          <div class="card">
+            <div class="card-header">New request</div>
+            <div class="card-body">
+              <!-- example -->
+              <form class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="r-title">Title</label>
+                  <input class="form-control" id="r-title" type="text" placeholder="Short working title">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="r-type">Request type</label>
+                  <select class="form-select" id="r-type">
+                    <option selected>Standard</option><option>Priority</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="r-start">Start date</label>
+                  <input class="form-control" id="r-start" type="date">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="r-budget">Quantity</label>
+                  <div class="input-group">
+                    <span class="input-group-text">Units</span>
+                    <input class="form-control" id="r-budget" type="number" min="0" placeholder="0">
+                  </div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="r-summary">Summary</label>
+                  <textarea class="form-control" id="r-summary" rows="4" aria-describedby="r-summary-help"></textarea>
+                  <div class="form-text" id="r-summary-help">Two or three sentences on what the request is for.</div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" id="r-terms" type="checkbox">
+                    <label class="form-check-label" for="r-terms">I have read the terms</label>
+                  </div>
+                </div>
+                <div class="col-12 d-flex flex-wrap gap-2 justify-content-end">
+                  <button class="btn btn-outline-secondary" type="button">Save draft</button>
+                  <button class="btn btn-primary" type="submit">Submit request</button>
+                </div>
+              </form>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-5">
+          <div class="card mb-4">
+            <div class="card-header">Validation</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="mb-3">
+                <label class="form-label" for="v-ok">Item ID</label>
+                <input class="form-control is-valid" id="v-ok" type="text" value="ITEM-0412">
+                <div class="valid-feedback">Found.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="v-bad">Code</label>
+                <input class="form-control is-invalid" id="v-bad" type="text" value="XYZ" aria-describedby="v-bad-help">
+                <div class="invalid-feedback" id="v-bad-help">Use one of the codes in the list.</div>
+              </div>
+              <div>
+                <label class="form-label" for="v-off">Team</label>
+                <input class="form-control" id="v-off" type="text" value="Set by your account" disabled>
+              </div>
+              <!-- /example -->
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">Choices</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" id="c-mail" type="checkbox" role="switch" checked>
+                <label class="form-check-label" for="c-mail">Email me the weekly summary</label>
+              </div>
+              <fieldset class="mb-3">
+                <legend class="form-label">Export format</legend>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" id="c-csv" name="format" type="radio" checked>
+                  <label class="form-check-label" for="c-csv">CSV</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" id="c-xlsx" name="format" type="radio">
+                  <label class="form-check-label" for="c-xlsx">Excel</label>
+                </div>
+              </fieldset>
+              <label class="form-label" for="c-range">Rows per page</label>
+              <input class="form-range" id="c-range" type="range" min="10" max="100" step="10">
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!-- title: Themes -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Themes</h1>
+          <p class="page-sub">Pick a theme. The choice is remembered in this browser.</p>
+        </div>
+      </div>
+
+      <div class="row g-3 g-xl-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview" aria-hidden="true">
+              <span class="theme-preview-side"><i></i><i></i><i></i></span>
+              <span class="theme-preview-main"><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">Default</h2>
+              <p class="theme-note">Graphite navigation panel on a light page.</p>
+              <button class="btn btn-sm btn-outline-primary" type="button" data-craftadmin-theme-value="default">Use this theme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview theme-preview-light" aria-hidden="true">
+              <span class="theme-preview-side"><i></i><i></i><i></i></span>
+              <span class="theme-preview-main"><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">Light</h2>
+              <p class="theme-note">Light navigation panel on a light page.</p>
+              <button class="btn btn-sm btn-outline-primary" type="button" data-craftadmin-theme-value="light">Use this theme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview theme-preview-dark" aria-hidden="true">
+              <span class="theme-preview-side"><i></i><i></i><i></i></span>
+              <span class="theme-preview-main"><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">Dark</h2>
+              <p class="theme-note">Everything dark, in a soft charcoal.</p>
+              <button class="btn btn-sm btn-outline-primary" type="button" data-craftadmin-theme-value="dark">Use this theme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview theme-preview-empty" aria-hidden="true">
+              <i class="bi bi-plus-lg"></i>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">More to come</h2>
+              <p class="theme-note">New themes added to the kit will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-header">Adding a theme</div>
+        <div class="card-body">
+          <ol class="mb-0">
+            <li>Write a <code>[data-craftadmin-theme="name"]</code> block that reassigns the <code>--craftadmin-*</code> properties, as the Light theme does in <code>src/scss/_root.scss</code>.</li>
+            <li>Add the name to the <code>THEMES</code> list in <code>src/js/craftadmin.js</code>.</li>
+            <li>Add a <code>.theme-preview-name</code> rule and a card on this page.</li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

@@ -1,0 +1,40 @@
+// Overlays: additions to Bootstrap's modal and dropdown.
+
+// The signature gradient as a modal header:
+//   <div class="modal-header modal-header-brand">
+//     <h2 class="modal-title fs-5">Title</h2>
+//     <button class="btn-close btn-close-white" ...>
+.modal-header-brand {
+  color: #fff;
+  background: var(--craftadmin-gradient);
+  border-bottom: 0;
+
+  .modal-title {
+    color: #fff;
+  }
+}
+
+// A wider menu, for notifications or anything with two-line rows:
+//   <div class="dropdown-menu dropdown-menu-end dropdown-menu-wide">
+//     <a class="dropdown-item menu-row" href="#"><strong>Title</strong><small>Detail</small></a>
+.dropdown-menu-wide {
+  width: 21rem;
+  max-width: calc(100vw - 1rem);   // never wider than a phone screen
+  box-shadow: $box-shadow-lg;
+}
+
+.menu-row {
+  display: grid;
+  gap: .125rem;
+  padding-top: .5rem;
+  padding-bottom: .5rem;
+  white-space: normal;
+
+  > small {
+    color: var(--bs-secondary-color);
+  }
+
+  & + & {
+    border-top: 1px solid var(--bs-border-color);
+  }
+}

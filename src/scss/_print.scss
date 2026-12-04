@@ -1,0 +1,27 @@
+// Print: the page, without the chrome.
+
+@media print {
+  .app-sidebar,
+  .app-topbar,
+  .app-footer,
+  .app-scrim,
+  .page-actions,
+  .filter-bar {
+    display: none !important;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .app-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .card,
+  .stat {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,45 @@
+// Page head: the page names itself at the top of its own content.
+//
+//   <div class="page-head">
+//     <div>
+//       <h1 class="page-title">Title</h1>
+//       <p class="page-sub">One line about the page.</p>
+//     </div>
+//     <div class="page-actions">buttons</div>
+//   </div>
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--craftadmin-gutter);
+
+  > * {
+    min-width: 0;   // lets a long title wrap instead of pushing the actions off the row
+  }
+}
+
+.page-title {
+  margin: 0;
+  overflow-wrap: break-word;
+  font-size: $h1-font-size;
+}
+
+.page-sub {
+  margin: .25rem 0 0;
+  color: var(--bs-secondary-color);
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+@include media-breakpoint-down(sm) {
+  .page-title {
+    font-size: $h2-font-size;
+  }
+}

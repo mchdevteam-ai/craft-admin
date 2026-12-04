@@ -1,0 +1,14 @@
+// Self-hosted fonts (latin subset), so no request leaves your server.
+// Paths are relative to dist/css/.
+
+@each $family, $weights in ("Montserrat": (600, 700), "Lato": (400, 700)) {
+  @each $weight in $weights {
+    @font-face {
+      font-family: $family;
+      font-style: normal;
+      font-weight: $weight;
+      font-display: swap;
+      src: url("../fonts/#{to-lower-case($family)}-latin-#{$weight}-normal.woff2") format("woff2");
+    }
+  }
+}

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customising · CraftAdmin</title>
+  <link rel="icon" href="../dist/img/favicon.svg">
+  <link rel="stylesheet" href="../dist/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../dist/css/craftadmin.min.css">
+  <!-- In the head on purpose: it restores the theme and sidebar before first paint. -->
+  <script src="../dist/js/craftadmin.min.js"></script>
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Main navigation">
+    <div class="sidebar-head">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-mark">C</span>
+        <span class="brand-text">
+          <span class="brand-name">CraftAdmin</span>
+          <span class="brand-sub">Dashboard kit</span>
+        </span>
+      </a>
+      <button class="btn-icon sidebar-close" type="button" data-craftadmin-toggle="sidebar" aria-label="Close navigation">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-heading">Overview</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="index.html"><i class="bi bi-speedometer2"></i><span class="sidebar-text">Dashboard</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Interface</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="cards.html"><i class="bi bi-window-stack"></i><span class="sidebar-text">Cards and tiles</span></a></li>
+        <li><a class="sidebar-link" href="tables.html"><i class="bi bi-table"></i><span class="sidebar-text">Tables</span></a></li>
+        <li><a class="sidebar-link" href="forms.html"><i class="bi bi-ui-checks"></i><span class="sidebar-text">Forms</span></a></li>
+        <li><a class="sidebar-link" href="components.html"><i class="bi bi-grid"></i><span class="sidebar-text">Components</span><span class="sidebar-badge">18</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Pages</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="themes.html"><i class="bi bi-palette"></i><span class="sidebar-text">Themes</span></a></li>
+        <li><a class="sidebar-link" href="starter.html"><i class="bi bi-file-earmark"></i><span class="sidebar-text">Starter page</span></a></li>
+        <li>
+          <a class="sidebar-link" href="#menu-sign-in" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-sign-in">
+            <i class="bi bi-box-arrow-in-right"></i><span class="sidebar-text">Sign-in pages</span><i class="bi bi-chevron-down sidebar-caret"></i>
+          </a>
+          <ul class="sidebar-menu sidebar-submenu collapse" id="menu-sign-in">
+            <li><a class="sidebar-link" href="sign-in-card.html"><span class="sidebar-text">Split card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in-simple.html"><span class="sidebar-text">Single card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in.html"><span class="sidebar-text">Two panels</span></a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="sidebar-heading">Documentation</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="docs-start.html"><i class="bi bi-rocket-takeoff"></i><span class="sidebar-text">Getting started</span></a></li>
+        <li><a class="sidebar-link" href="docs-layout.html"><i class="bi bi-layout-sidebar-inset"></i><span class="sidebar-text">Layout</span></a></li>
+        <li><a class="sidebar-link" href="docs-javascript.html"><i class="bi bi-braces"></i><span class="sidebar-text">JavaScript</span></a></li>
+        <li><a class="sidebar-link active" href="docs-customise.html" aria-current="page"><i class="bi bi-sliders"></i><span class="sidebar-text">Customising</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="sidebar-btn" type="button" data-craftadmin-toggle="theme" title="Switch theme">
+        <i class="bi bi-circle-half"></i><span>Switch theme</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="btn-icon" type="button" data-craftadmin-toggle="sidebar" aria-controls="app-sidebar" aria-label="Toggle navigation">
+        <i class="bi bi-layout-sidebar"></i>
+      </button>
+
+      <form class="topbar-content" role="search">
+        <div class="input-group" style="max-width: 20rem">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+        </div>
+      </form>
+
+      <div class="topbar-actions">
+        <span class="topbar-chip" title="All services are running">
+          <i class="bi bi-shield-check text-success"></i><span>All systems working</span>
+        </span>
+
+        <div class="dropdown">
+          <button class="btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 unread">
+            <i class="bi bi-bell"></i><span class="btn-icon-badge">3</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-menu-wide">
+            <h6 class="dropdown-header">Notifications</h6>
+            <a class="dropdown-item menu-row" href="#"><strong>Comment added on ITEM-0388</strong><small>Team C · 12 minutes ago</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Weekly summary is ready</strong><small>Today, 08:00</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Upload complete: ITEM-0412</strong><small>Yesterday</small></a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <span class="avatar">DU</span>
+            <span class="user-text">
+              <span class="user-name">Demo User</span>
+              <span class="user-role">Admin</span>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end user-menu">
+            <h6 class="dropdown-header">Theme</h6>
+            <div class="px-3 pb-2">
+              <div class="btn-group w-100" role="group" aria-label="Theme">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="default">Default</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="light">Light</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="dark">Dark</button>
+              </div>
+            </div>
+            <a class="dropdown-item" href="themes.html"><i class="bi bi-palette me-2"></i>More themes</a>
+            <hr class="dropdown-divider">
+            <a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a>
+            <a class="dropdown-item" href="sign-in-card.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Customising</h1>
+          <p class="page-sub">Two ways to change the kit: override a few CSS properties, or edit the source and rebuild.</p>
+        </div>
+      </div>
+
+      <div class="docs">
+        <div class="card" id="properties">
+          <div class="card-header">Without rebuilding: CSS properties</div>
+          <div class="card-body">
+            <p>Put overrides in your own stylesheet, loaded after the kit's.</p>
+            <div class="demo-code demo-code-static">
+              <div class="demo-code-body">
+                <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>:root {
+  --craftadmin-sidebar-width: 220px;
+  --craftadmin-sidebar-bg: #23262b;
+  --craftadmin-content-max: 1400px;
+}</code></pre>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Property</th><th>Default</th><th>Controls</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--craftadmin-sidebar-width</code></td><td>240px</td><td>Sidebar width when open.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-rail-width</code></td><td>72px</td><td>Sidebar width as an icon rail.</td></tr>
+                  <tr><td><code>--craftadmin-topbar-height</code></td><td>64px</td><td>Topbar height.</td></tr>
+                  <tr><td><code>--craftadmin-footer-height</code></td><td>48px</td><td>Footer height.</td></tr>
+                  <tr><td><code>--craftadmin-content-max</code></td><td>1680px</td><td>The widest the content area grows.</td></tr>
+                  <tr><td><code>--craftadmin-gutter</code></td><td>1.5rem</td><td>Padding around the content. Tightens on small screens.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-bg</code></td><td>graphite</td><td>Sidebar background.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-color</code></td><td>white, 84%</td><td>Sidebar text.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-active-bg</code></td><td>maroon</td><td>Background of the current link.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-active-rule</code></td><td>orange</td><td>The bar beside the current link.</td></tr>
+                  <tr><td><code>--craftadmin-surface</code></td><td>white</td><td>Cards, inputs and menus.</td></tr>
+                  <tr><td><code>--craftadmin-band</code></td><td>pale grey</td><td>Topbar and footer.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3">The full list is in <code>src/scss/_root.scss</code>. Bootstrap's own <code>--bs-*</code> properties work as usual.</p>
+          </div>
+        </div>
+
+        <div class="card" id="edges">
+          <div class="card-header">Top or left edge, and its colour</div>
+          <div class="card-body">
+            <p>Where the coloured rule sits is set on the component. Its colour is an <code>accent-*</code> class on the same element.</p>
+            <div class="row g-3">
+              <div class="col-sm-4"><div class="stat stat-sm"><div class="stat-label">On top</div><div class="stat-value">128</div></div></div>
+              <div class="col-sm-4"><div class="stat stat-sm stat-start accent-success"><div class="stat-label">On the left</div><div class="stat-value">96</div></div></div>
+              <div class="col-sm-4"><div class="stat stat-sm stat-start accent-info accent-soft"><div class="stat-label">Left, soft</div><div class="stat-value">17</div></div></div>
+            </div>
+            <details class="demo-code">
+              <summary><i class="bi bi-code-slash"></i>Code</summary>
+              <div class="demo-code-body">
+                <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="row g-3"&gt;
+  &lt;div class="col-sm-4"&gt;&lt;div class="stat stat-sm"&gt;&lt;div class="stat-label"&gt;On top&lt;/div&gt;&lt;div class="stat-value"&gt;128&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-sm-4"&gt;&lt;div class="stat stat-sm stat-start accent-success"&gt;&lt;div class="stat-label"&gt;On the left&lt;/div&gt;&lt;div class="stat-value"&gt;96&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-sm-4"&gt;&lt;div class="stat stat-sm stat-start accent-info accent-soft"&gt;&lt;div class="stat-label"&gt;Left, soft&lt;/div&gt;&lt;div class="stat-value"&gt;17&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </details>
+          </div>
+          <div class="card-body border-top">
+            <p>Colours: <code>accent-primary</code>, <code>accent-info</code>, <code>accent-success</code>, <code>accent-warning</code>, <code>accent-danger</code>, <code>accent-secondary</code>. Cards use <code>card-accent</code> (top), <code>card-accent-start</code> (left) and <code>card-accent-brand</code> (gradient strip). All of them are on <a href="cards.html">Cards and tiles</a>.</p>
+          </div>
+        </div>
+
+        <div class="card" id="charts">
+          <div class="card-header">Charts</div>
+          <div class="card-body">
+            <p>The kit ships no chart library; use any. Colour the series from these five properties, in this order. Both the light and the dark set were checked for colour-blind separation.</p>
+            <div class="demo-code demo-code-static">
+              <div class="demo-code-body">
+                <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>var styles = getComputedStyle(document.documentElement);
+var colours = [1, 2, 3, 4, 5].map(function (n) {
+  return styles.getPropertyValue('--craftadmin-chart-' + n).trim();
+});
+
+// The dark theme has its own set, so read them again when the theme changes.
+document.addEventListener('craftadmin:theme', redrawCharts);</code></pre>
+              </div>
+            </div>
+            <p>Use five series at most, and give every chart with more than one series a legend.</p>
+          </div>
+        </div>
+
+        <div class="card" id="rebuild">
+          <div class="card-header">By rebuilding: Sass</div>
+          <div class="card-body">
+            <p>Brand colours and fonts are in <code>src/scss/_tokens.scss</code>, and Bootstrap's variables in <code>src/scss/_variables.scss</code>. Edit, then:</p>
+            <div class="demo-code demo-code-static">
+              <div class="demo-code-body">
+                <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>npm install
+npm run build      # src/ to dist/ and demo/
+npm run serve      # rebuild on change, at http://localhost:8080/demo/</code></pre>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>To change</th><th>Edit</th></tr></thead>
+                <tbody>
+                  <tr><td>Brand colours, fonts, chart palette</td><td><code>src/scss/_tokens.scss</code></td></tr>
+                  <tr><td>Any Bootstrap variable (radius, spacing, breakpoints)</td><td><code>src/scss/_variables.scss</code></td></tr>
+                  <tr><td>The shell</td><td><code>src/scss/layout/</code></td></tr>
+                  <tr><td>One component</td><td>its file in <code>src/scss/components/</code></td></tr>
+                  <tr><td>Behaviour</td><td><code>src/js/craftadmin.js</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="themes">
+          <div class="card-header">Adding a theme</div>
+          <div class="card-body">
+            <p>A theme is a block of CSS that reassigns the properties above. The steps, and the gallery of existing themes, are on the <a href="themes.html">Themes</a> page.</p>
+          </div>
+        </div>
+
+        <div class="card" id="rules">
+          <div class="card-header">House rules</div>
+          <div class="card-body">
+            <ul>
+              <li>Maroon is for the primary action, links and the current sidebar link. One primary button per view.</li>
+              <li>Corners are square (2 to 4px). Only status pills and avatars are round.</li>
+              <li>The orange gradient appears once per page: the rule under the topbar.</li>
+              <li>State is never shown by colour alone: status pills carry a word, finished steps carry a tick.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>CraftAdmin · Built and maintained by the MCH THSTI team.</span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="../dist/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

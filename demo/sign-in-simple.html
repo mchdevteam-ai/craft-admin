@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in (single card) · CraftAdmin</title>
+  <link rel="icon" href="../dist/img/favicon.svg">
+  <link rel="stylesheet" href="../dist/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../dist/css/craftadmin.min.css">
+  <!-- In the head on purpose: it restores the theme and sidebar before first paint. -->
+  <script src="../dist/js/craftadmin.min.js"></script>
+</head>
+<body class="signin">
+  <div class="signin-field" aria-hidden="true">
+    <div class="signin-glow"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <main class="signin-card">
+    <div class="signin-lockup">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-mark">C</span>
+        <span class="brand-name">CraftAdmin</span>
+      </a>
+      <small>Admin Dashboard</small>
+    </div>
+
+    <form class="d-grid gap-3" action="index.html" data-craftadmin-signing="#signing">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-person"></i></span>
+        <input class="form-control" id="username" name="username" type="text" placeholder="Username" aria-label="Username"
+               autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+      </div>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+        <input class="form-control" id="password" name="password" type="password" placeholder="Password" aria-label="Password"
+               autocomplete="current-password" required>
+        <button class="input-group-text" type="button" data-craftadmin-toggle="password" data-craftadmin-target="#password" aria-label="Show password">
+          <i class="bi bi-eye"></i>
+        </button>
+      </div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+  </main>
+
+  <footer class="signin-foot">Your organisation name</footer>
+
+  <div class="signing" id="signing" role="status" aria-live="polite" aria-hidden="true">
+    <span class="loader-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <p>Signing in…</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+/* Demo-only styles: the example bar chart and the palette swatches.
+   Not part of the kit; nothing in dist/ depends on this file. */
+
+.demo-chart {
+  position: relative;
+  height: 260px;
+}
+
+.demo-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.demo-chart .bar {
+  fill: var(--craftadmin-chart-1);
+}
+
+.demo-chart .hit {
+  fill: transparent;
+}
+
+.demo-chart .hit:hover + .bar,
+.demo-chart .hit:focus + .bar {
+  opacity: .8;
+}
+
+.demo-chart .hit:focus {
+  outline: none;
+}
+
+.demo-chart .grid {
+  stroke: var(--craftadmin-chart-grid);
+  stroke-width: 1;
+}
+
+.demo-chart text {
+  font-size: 12px;
+  fill: var(--bs-secondary-color);
+}
+
+.demo-chart-tip {
+  position: absolute;
+  z-index: 2;
+  padding: .25rem .5rem;
+  font-size: .8125rem;
+  color: var(--bs-body-color);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--craftadmin-surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 2px;
+  box-shadow: var(--bs-box-shadow);
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.demo-swatch {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  font-size: .875rem;
+}
+
+.demo-swatch::before {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  content: "";
+  background: var(--swatch);
+  border: 1px solid var(--bs-border-color);
+}

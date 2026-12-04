@@ -1,0 +1,52 @@
+// Edge accents: the coloured rule on a stat tile or a card.
+//
+// Where the rule sits is chosen on the component:
+//   .stat                top (default)      .stat-start          left
+//   .card-accent         top                .card-accent-start   left
+//   .card-accent-brand   top, the signature gradient
+//
+// What colour it is, is chosen with one of these, on the same element:
+//   .accent-primary (the default maroon) .accent-info .accent-success
+//   .accent-warning .accent-danger .accent-secondary
+//   .accent-soft    the same hue mixed toward the surface, for rows of tiles
+//
+//   <div class="stat stat-start accent-success accent-soft">
+
+@each $name, $value in $theme-colors {
+  .accent-#{$name} {
+    --craftadmin-accent: var(--bs-#{$name});
+  }
+}
+
+.stat,
+.card-accent,
+.card-accent-start {
+  --craftadmin-accent-color: var(--craftadmin-accent, var(--craftadmin-maroon));
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+  .accent-soft {
+    --craftadmin-accent-color: color-mix(in srgb, var(--craftadmin-accent, var(--craftadmin-maroon)) 50%, var(--craftadmin-surface));
+  }
+}
+
+.card-accent {
+  border-top: 3px solid var(--craftadmin-accent-color);
+}
+
+.card-accent-start {
+  border-left: 3px solid var(--craftadmin-accent-color);
+}
+
+// A background strip rather than a border, so the gradient runs corner to corner.
+.card-accent-brand {
+  background-image: var(--craftadmin-gradient);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+  border-top: 0;
+
+  // a card nested inside one keeps a plain edge: two strips read as noise
+  .card {
+    background-image: none;
+  }
+}

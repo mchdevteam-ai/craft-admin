@@ -1,0 +1,80 @@
+// Stat tile: one headline figure.
+//
+//   <div class="stat">
+//     <i class="bi bi-people stat-icon"></i>          optional
+//     <div class="stat-label">Total users</div>
+//     <div class="stat-value">3,783</div>
+//     <div class="stat-meta">of 4,000 goal</div>
+//   </div>
+//
+// The rule is on the top edge; add .stat-start to move it to the left edge.
+// Its colour comes from an .accent-* class (see _accent.scss). The figure
+// stays in ink: colour marks the tile, not the number.
+
+.stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .125rem;
+  height: 100%;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--craftadmin-surface);
+  border: 1px solid var(--bs-border-color);
+  border-top: 3px solid var(--craftadmin-accent-color);
+  @include border-radius();
+  box-shadow: $box-shadow-sm;
+}
+
+.stat-start {
+  border-top: 1px solid var(--bs-border-color);
+  border-left: 3px solid var(--craftadmin-accent-color);
+}
+
+.stat-label {
+  font-size: .8125rem;
+  font-weight: 700;
+  color: var(--bs-secondary-color);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  overflow-wrap: anywhere;
+}
+
+.stat-value {
+  font-family: $headings-font-family;
+  font-size: clamp(1.625rem, 1.25rem + 1.2vw, 2.125rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--bs-heading-color);
+  overflow-wrap: anywhere;
+}
+
+.stat-meta {
+  font-size: $small-font-size;
+  color: var(--bs-secondary-color);
+}
+
+// Decoration is neutral, not brand: the icon says what the tile is about and
+// leaves colour free to signal what needs attention.
+.stat-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--bs-secondary-color);
+  opacity: .45;
+}
+
+.stat:has(.stat-icon) .stat-label {
+  padding-right: 2.25rem;
+}
+
+// A tighter tile for rows of six or more.
+.stat-sm {
+  padding: .75rem 1rem 1rem;
+
+  .stat-value {
+    font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem);
+  }
+}

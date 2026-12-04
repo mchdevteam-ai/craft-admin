@@ -1,0 +1,33 @@
+// Cards: Bootstrap's card, with the house finish.
+// Edge rules (.card-accent, .card-accent-start, .card-accent-brand) are in
+// _accent.scss.
+
+.card {
+  box-shadow: $box-shadow-sm;
+}
+
+.card-header {
+  font-family: $headings-font-family;
+  font-weight: 600;
+  color: var(--bs-heading-color);
+}
+
+.card-footer {
+  font-size: $small-font-size;
+  color: var(--bs-secondary-color);
+  background: var(--bs-tertiary-bg);
+}
+
+// A header with a title on the left and actions on the right:
+//   <div class="card-header card-header-split"><span>Title</span><a class="btn ...">
+.card-header-split {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+
+  > * {
+    min-width: 0;
+  }
+}

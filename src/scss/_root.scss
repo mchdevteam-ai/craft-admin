@@ -1,0 +1,82 @@
+// CSS custom properties.
+// The runtime API of the kit: override any of these in your own stylesheet
+// (on :root, or on one element) to retune without rebuilding.
+
+:root,
+[data-bs-theme="light"] {
+  // Brand (the same in every theme)
+  --craftadmin-maroon:   #{$craftadmin-maroon};
+  --craftadmin-navy:     #{$craftadmin-navy};
+  --craftadmin-orange:   #{$craftadmin-orange};
+  --craftadmin-gradient: #{$craftadmin-gradient};
+
+  // Surfaces
+  --craftadmin-surface:  #{$craftadmin-surface};
+  --craftadmin-band:     #{$craftadmin-band};
+  --craftadmin-focus:    #{$craftadmin-navy};
+
+  // Layout
+  --craftadmin-sidebar-width:      240px;
+  --craftadmin-sidebar-rail-width: 72px;
+  --craftadmin-topbar-height:      64px;
+  --craftadmin-footer-height:      48px;
+  --craftadmin-content-max:        1680px;
+  --craftadmin-gutter:             1.5rem;
+
+  // Navigation panel: graphite, with a faint warm wash
+  --craftadmin-sidebar-bg:          #{$craftadmin-sidebar-bg};
+  --craftadmin-sidebar-wash:        linear-gradient(180deg, rgba(245, 137, 32, .022), rgba(168, 37, 43, .038));
+  --craftadmin-sidebar-color:       rgba(255, 255, 255, .84);
+  --craftadmin-sidebar-muted:       rgba(255, 255, 255, .55);
+  --craftadmin-sidebar-emphasis:    #fff;
+  --craftadmin-sidebar-hover-bg:    rgba(255, 255, 255, .07);
+  --craftadmin-sidebar-border:      rgba(255, 255, 255, .1);
+  --craftadmin-sidebar-active-bg:   #{$craftadmin-maroon};
+  --craftadmin-sidebar-active-rule: #{$craftadmin-orange};
+
+  // Charts
+  @each $color in $craftadmin-chart {
+    --craftadmin-chart-#{index($craftadmin-chart, $color)}: #{$color};
+  }
+  --craftadmin-chart-grid: #{$craftadmin-line};
+  @each $color in $craftadmin-sequential {
+    --craftadmin-seq-#{index($craftadmin-sequential, $color)}: #{$color};
+  }
+}
+
+// The "Light" theme: a light navigation panel on the light page
+[data-craftadmin-theme="light"] {
+  --craftadmin-sidebar-bg:       #{$craftadmin-sidebar-bg-light};
+  --craftadmin-sidebar-wash:     none;
+  --craftadmin-sidebar-color:    #{$craftadmin-body};
+  --craftadmin-sidebar-muted:    #{$craftadmin-secondary};
+  --craftadmin-sidebar-emphasis: #{$craftadmin-maroon};
+  --craftadmin-sidebar-hover-bg: rgba(168, 37, 43, .06);
+  --craftadmin-sidebar-border:   #{$craftadmin-line};
+}
+
+// The "Dark" theme: everything dark
+@include color-mode(dark, true) {
+  color-scheme: dark;
+
+  --craftadmin-surface: #{$craftadmin-surface-dark};
+  --craftadmin-band:    #{$craftadmin-band-dark};
+  --craftadmin-focus:   #{$craftadmin-navy-on-dark};
+
+  --craftadmin-sidebar-bg:     #{$craftadmin-sidebar-bg-dark};
+  --craftadmin-sidebar-wash:   none;
+  --craftadmin-sidebar-border: rgba(255, 255, 255, .08);
+
+  @each $color in $craftadmin-chart-dark {
+    --craftadmin-chart-#{index($craftadmin-chart-dark, $color)}: #{$color};
+  }
+  --craftadmin-chart-grid: #{$craftadmin-line-dark};
+}
+
+@include media-breakpoint-down(xl) {
+  :root { --craftadmin-gutter: 1.25rem; }
+}
+
+@include media-breakpoint-down(sm) {
+  :root { --craftadmin-gutter: 1rem; }
+}

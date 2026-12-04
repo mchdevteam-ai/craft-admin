@@ -1,0 +1,175 @@
+# CraftAdmin
+
+A dashboard kit built on Bootstrap 5.3. One shell, one set of components and
+three themes, so every dashboard in a team looks and behaves the same.
+
+It ships as compiled CSS, a 4 KB script, fonts and plain HTML. There is nothing
+to install and no backend it prefers: it works the same under Flask, Django,
+PHP, Laravel, Node, .NET or static files.
+
+**[Live demo and documentation](https://mchdevteam-ai.github.io/craft-admin/)**
+
+![The dashboard page in the default theme](.github/screenshots/dashboard.png)
+
+| Dark theme | Tables | Sign-in |
+|---|---|---|
+| ![Dashboard in the dark theme](.github/screenshots/dashboard-dark.png) | ![Tables page in the light theme](.github/screenshots/tables.png) | ![Split-card sign-in page](.github/screenshots/sign-in.png) |
+
+## What is in it
+
+- **Shell.** Sidebar that collapses to an icon rail and becomes a drawer below
+  992px, a pinned topbar, and a footer.
+- **Themes.** Default (graphite sidebar), Light and Dark. The choice is saved in
+  the browser and applied before first paint.
+- **Components Bootstrap does not have.** Stat tiles, cards with a coloured rule
+  on the top or left edge, status pills, filter bar, sticky and heat-map tables,
+  stepper, activity feed, drop zone, one-time code input, loaders, empty state.
+- **Sign-in pages.** Three layouts: split card, single card and two panels.
+- **Bootstrap, restyled.** Every stock Bootstrap component is available and
+  already matches, because the kit's tokens are compiled in as Bootstrap
+  variables.
+- **Self-contained.** Bootstrap, Bootstrap Icons and the fonts are bundled. No
+  CDN requests, no jQuery.
+- **Responsive** from 320px to ultra-wide, with sizes in `rem`.
+
+## Quick start
+
+1. Copy the `dist` folder into your project's static files.
+2. Include the files:
+
+   ```html
+   <head>
+     <link rel="stylesheet" href="dist/vendor/bootstrap-icons/bootstrap-icons.min.css">
+     <link rel="stylesheet" href="dist/css/craftadmin.min.css">
+     <script src="dist/js/craftadmin.min.js"></script>
+   </head>
+   <body class="app">
+     ...
+     <script src="dist/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+   </body>
+   ```
+
+3. Copy [`demo/starter.html`](demo/starter.html) as your base template and put
+   your page inside `<main class="app-content">`.
+
+`craftadmin.min.js` belongs in the `<head>` without `defer`, so the saved theme
+and sidebar state are restored before the page is drawn. Do not load Bootstrap's
+own CSS as well; it is already compiled into `craftadmin.min.css`.
+
+## Page structure
+
+```html
+<body class="app">
+  <aside class="app-sidebar" id="app-sidebar"> ... </aside>
+
+  <div class="app-main">
+    <header class="app-topbar"> ... </header>
+    <main class="app-content"> ... </main>
+    <footer class="app-footer"> ... </footer>
+  </div>
+</body>
+```
+
+The only thing a backend has to do for the shell is add `active` to the current
+page's `.sidebar-link`.
+
+## Documentation
+
+The demo is the documentation. Every example has a Code panel with the markup
+to copy.
+
+| Page | Covers |
+|---|---|
+| [Getting started](demo/docs-start.html) | Installing, the files, a first page |
+| [Layout](demo/docs-layout.html) | Sidebar, topbar, page head, breakpoints, sign-in layouts |
+| [JavaScript](demo/docs-javascript.html) | Data attributes, the `CraftAdmin` object, events |
+| [Customising](demo/docs-customise.html) | CSS properties, edge colours, chart palette, Sass |
+| [Components](demo/components.html), [Cards](demo/cards.html), [Tables](demo/tables.html), [Forms](demo/forms.html) | Live examples with code |
+| [Themes](demo/themes.html) | The theme gallery and how to add a theme |
+
+## Behaviour
+
+The script is driven by attributes, so most projects write no JavaScript for
+the shell.
+
+| Attribute | Effect |
+|---|---|
+| `data-craftadmin-toggle="sidebar"` | Collapse to a rail on wide screens; open the drawer on narrow ones |
+| `data-craftadmin-toggle="theme"` | Step to the next theme |
+| `data-craftadmin-theme-value="dark"` | Set a specific theme |
+| `data-craftadmin-toggle="password"` | Show or hide the password in the targeted input |
+| `data-craftadmin-signing="#id"` | Show a progress cover while a form is submitted |
+
+```js
+CraftAdmin.setTheme('dark');
+CraftAdmin.getTheme();        // "default" | "light" | "dark"
+CraftAdmin.toggleSidebar();
+
+document.addEventListener('craftadmin:theme', (e) => redrawCharts(e.detail.theme));
+```
+
+## Customising
+
+Most changes need no rebuild. Override the CSS custom properties in your own
+stylesheet, loaded after the kit:
+
+```css
+:root {
+  --craftadmin-sidebar-width: 220px;
+  --craftadmin-sidebar-bg: #23262b;
+  --craftadmin-content-max: 1400px;
+}
+```
+
+For deeper changes, the brand values are in `src/scss/_tokens.scss` and the
+Bootstrap variables in `src/scss/_variables.scss`.
+
+## Building from source
+
+Node.js is needed only to change the kit, never to use it. The kit is developed
+on Node.js 22.
+
+```sh
+npm install
+npm run build     # src/ -> dist/ and demo/
+npm run serve     # rebuild on change, at http://localhost:8080/demo/
+```
+
+```
+dist/          the kit: copy this into a project
+demo/          demo and documentation pages, generated from src/pages
+src/scss/      tokens, Bootstrap variables, layout, components
+src/js/        craftadmin.js
+src/pages/     page sources and shared partials
+build.mjs      the build script (Sass, Autoprefixer, Terser)
+```
+
+## Details
+
+| | |
+|---|---|
+| Bootstrap | 5.3.9 |
+| Bootstrap Icons | 1.13.2 |
+| Fonts | Montserrat 600/700, Lato 400/700 (latin, self-hosted) |
+| CSS | 279 KB minified, 40 KB gzipped, Bootstrap included |
+| JavaScript | 4 KB minified, no dependencies |
+| Browsers | Same as Bootstrap 5.3: current Chrome, Edge, Firefox and Safari |
+
+## Versioning
+
+CraftAdmin follows [semantic versioning](https://semver.org). Changes are
+recorded in [CHANGELOG.md](CHANGELOG.md). To propose a change, see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+Copyright (c) 2026 MCH THSTI team. All rights reserved. The source is published
+for reference; it may not be used, copied or redistributed without written
+permission. See [LICENSE](LICENSE).
+
+## Credits
+
+Built and maintained by the MCH THSTI team.
+
+Bootstrap and Bootstrap Icons are MIT licensed. Montserrat and Lato are under
+the SIL Open Font License. All are bundled in `dist/` unmodified.

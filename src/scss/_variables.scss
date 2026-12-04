@@ -1,0 +1,124 @@
+// Bootstrap variable overrides (light mode).
+// Loaded before Bootstrap's own _variables.scss, so each value here replaces
+// the matching `!default`. Only what differs from stock Bootstrap is listed.
+
+// Options
+$enable-shadows:           false;
+$enable-dark-mode:         true;
+$color-mode-type:          data;
+
+// Theme colours
+$primary:                  $craftadmin-maroon;
+$secondary:                #5f6670;
+$success:                  $craftadmin-success;
+$info:                     $craftadmin-navy;
+$warning:                  $craftadmin-orange;
+$danger:                   $craftadmin-danger;
+$light:                    $craftadmin-band;
+$dark:                     $craftadmin-sidebar-bg;
+
+// Body
+$body-bg:                  $craftadmin-ground;
+$body-color:               $craftadmin-body;
+$body-secondary-color:     $craftadmin-secondary;
+$body-secondary-bg:        $craftadmin-band;
+$body-tertiary-bg:         #fafafa;
+$border-color:             $craftadmin-line;
+
+// Type
+$font-family-sans-serif:   $craftadmin-font-body;
+$font-size-base:           1rem;
+$line-height-base:         1.55;
+$headings-font-family:     $craftadmin-font-heading;
+$headings-font-weight:     600;
+$headings-color:           $craftadmin-heading;
+$h1-font-size:             1.75rem;
+$h2-font-size:             1.5rem;
+$h3-font-size:             1.3125rem;
+$h4-font-size:             1.125rem;
+$h5-font-size:             1rem;
+$h6-font-size:             .875rem;
+$small-font-size:          .875rem;
+$code-color:               $craftadmin-navy;
+
+// Links
+$link-color:               $primary;
+$link-hover-color:         $craftadmin-maroon-dark;
+$link-decoration:          none;
+$link-hover-decoration:    underline;
+
+// Shape: the house style is square, 0 to 4px
+$border-radius:            2px;
+$border-radius-sm:         2px;
+$border-radius-lg:         4px;
+$border-radius-xl:         4px;
+$border-radius-xxl:        4px;
+
+// Elevation
+$box-shadow-sm:            0 1px 3px rgba(0, 0, 0, .07);
+$box-shadow:               0 2px 8px rgba(0, 0, 0, .08);
+$box-shadow-lg:            0 8px 24px rgba(0, 0, 0, .14);
+
+// Focus: a navy ring, so focus never reads as an error
+$focus-ring-color:         rgba($craftadmin-navy, .3);
+$input-btn-focus-color:    $focus-ring-color;
+$input-btn-focus-width:    .1875rem;
+
+// Surfaces that sit one step above the page ground
+$surface:                  var(--craftadmin-surface);
+$card-bg:                  $surface;
+$input-bg:                 $surface;
+$form-check-input-bg:      $surface;
+$dropdown-bg:              $surface;
+$modal-content-bg:         $surface;
+$offcanvas-bg-color:       $surface;
+$popover-bg:               $surface;
+$toast-background-color:   $surface;
+$list-group-bg:            $surface;
+$pagination-bg:            $surface;
+$accordion-bg:             $surface;
+$nav-tabs-link-active-bg:  $surface;
+$table-bg:                 transparent;
+
+// Buttons and inputs
+$btn-font-weight:          700;
+$input-btn-padding-y:      .4375rem;
+$input-btn-padding-x:      .875rem;
+$input-btn-font-size:      .9375rem;
+$input-btn-padding-y-sm:   .25rem;
+$input-btn-padding-x-sm:   .625rem;
+$input-btn-font-size-sm:   .8125rem;
+$input-focus-border-color: var(--craftadmin-focus);
+$form-label-font-size:     .875rem;
+$form-label-font-weight:   700;
+$form-label-margin-bottom: .3125rem;
+
+// Cards
+$card-border-color:        var(--bs-border-color);
+$card-cap-bg:              transparent;
+$card-cap-padding-y:       .875rem;
+$card-cap-padding-x:       1.25rem;
+$card-spacer-x:            1.25rem;
+$card-spacer-y:            1.25rem;
+
+// Tables
+$table-cell-padding-y:     .5625rem;
+$table-cell-padding-x:     .875rem;
+$table-striped-bg-factor:  .025;
+$table-hover-bg-factor:    .05;
+$table-th-font-weight:     600;
+
+// Navs, menus, misc
+$nav-link-color:                  var(--bs-secondary-color);
+$nav-link-hover-color:            var(--bs-emphasis-color);
+$nav-link-font-weight:            700;
+$nav-underline-border-width:      3px;
+$nav-underline-link-active-color: var(--bs-link-color);
+$dropdown-border-color:           var(--bs-border-color);
+$dropdown-font-size:              .9375rem;
+$dropdown-link-hover-bg:          var(--bs-secondary-bg);
+$dropdown-link-active-bg:         $primary;
+$badge-font-weight:               700;
+$progress-height:                 .5rem;
+$progress-bg:                     var(--bs-secondary-bg);
+$breadcrumb-divider:              quote("\203A");

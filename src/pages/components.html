@@ -1,0 +1,305 @@
+<!-- title: Components -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+  <link rel="stylesheet" href="assets/demo.css">
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Components</h1>
+          <p class="page-sub">The kit's own components, then Bootstrap's in the house style. Open Code under any example to copy its markup.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Buttons</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-primary" type="button">Primary</button>
+                <button class="btn btn-info" type="button">Info</button>
+                <button class="btn btn-outline-primary" type="button">Outline</button>
+                <button class="btn btn-outline-secondary" type="button">Quiet</button>
+                <button class="btn btn-danger" type="button"><i class="bi bi-trash"></i>Delete</button>
+                <button class="btn btn-primary" type="button" disabled>Disabled</button>
+              </div>
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <button class="btn btn-sm btn-primary" type="button">Small</button>
+                <button class="btn btn-lg btn-primary" type="button">Large</button>
+                <button class="btn-icon" type="button" aria-label="Settings"><i class="bi bi-gear"></i></button>
+                <button class="btn-icon" type="button" aria-label="Notifications, 3 unread"><i class="bi bi-bell"></i><span class="btn-icon-badge">3</span></button>
+              </div>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Status and badges</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="status status-success">Complete</span>
+                <span class="status status-warning">Due soon</span>
+                <span class="status status-danger">Overdue</span>
+                <span class="status status-info">In review</span>
+                <span class="status">Not started</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-primary">Primary</span>
+                <span class="badge text-bg-info">Info</span>
+                <span class="badge text-bg-success">Success</span>
+                <span class="badge text-bg-warning">Warning</span>
+                <span class="badge text-bg-danger">Danger</span>
+                <span class="badge text-bg-secondary">Secondary</span>
+              </div>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Detail list and tick list</div>
+            <div class="card-body">
+              <!-- example -->
+              <dl class="detail-list mb-4">
+                <dt>Item</dt><dd>ITEM-0412</dd>
+                <dt>Team</dt><dd>Team A</dd>
+                <dt>Stage</dt><dd>Review (2 of 4)</dd>
+                <dt>Status</dt><dd><span class="status status-success">Complete</span></dd>
+              </dl>
+              <ul class="tick-list">
+                <li>Details confirmed</li>
+                <li>All six files uploaded</li>
+                <li>Approved by the team lead</li>
+              </ul>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Activity feed</div>
+            <div class="card-body">
+              <!-- example -->
+              <ol class="feed">
+                <li class="feed-item"><time class="feed-time">09:12</time><div>Six files uploaded for <strong>ITEM-0412</strong></div></li>
+                <li class="feed-item"><time class="feed-time">08:47</time><div>Comment added on <strong>ITEM-0388</strong>, file 3 could not be opened</div></li>
+                <li class="feed-item"><time class="feed-time">08:30</time><div>Weekly summary sent to 14 recipients</div></li>
+                <li class="feed-item"><time class="feed-time">Yesterday</time><div>Team D completed 12 tasks</div></li>
+              </ol>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Drop zone</div>
+            <div class="card-body">
+              <!-- example -->
+              <label class="dropzone">
+                <input type="file" multiple aria-label="Choose files to upload">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <strong>Drop files here</strong>
+                <span>or click to choose files</span>
+              </label>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">One-time code, chips and loading</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="otp mb-4" role="group" aria-label="One-time code">
+                <input class="form-control" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1">
+                <input class="form-control" inputmode="numeric" maxlength="1" value="1" aria-label="Digit 2">
+                <input class="form-control" inputmode="numeric" maxlength="1" value="7" aria-label="Digit 3">
+                <input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                <input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                <input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="chip">Team A <button class="btn-close" type="button" aria-label="Remove Team A"></button></span>
+                <span class="chip">Review <button class="btn-close" type="button" aria-label="Remove Review"></button></span>
+                <span class="chip">Last 30 days</span>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="loader-dots" role="status" aria-label="Loading"><i></i><i></i><i></i></span>
+                <div class="flex-fill d-grid gap-2">
+                  <div class="skeleton" style="width: 70%"></div>
+                  <div class="skeleton"></div>
+                  <div class="skeleton" style="width: 45%"></div>
+                </div>
+              </div>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Stepper</div>
+            <div class="card-body">
+              <!-- example -->
+              <ol class="stepper">
+                <li class="step done">Submitted</li>
+                <li class="step done">Checked</li>
+                <li class="step current" aria-current="step">Under review</li>
+                <li class="step">Approved</li>
+              </ol>
+              <hr class="my-4">
+              <ol class="stepper stepper-vertical">
+                <li class="step done">Files checked</li>
+                <li class="step current" aria-current="step">Uploading</li>
+                <li class="step">Verified on the server</li>
+              </ol>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Empty state</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="empty-state py-2">
+                <i class="bi bi-inbox"></i>
+                <h3>No items yet</h3>
+                <p>Items you add will appear here.</p>
+                <a class="btn btn-primary" href="#"><i class="bi bi-plus-lg"></i>New item</a>
+              </div>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Alerts</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="alert alert-success d-flex gap-2" role="alert"><i class="bi bi-check-circle"></i><div>All six files were uploaded.</div></div>
+              <div class="alert alert-warning d-flex gap-2" role="alert"><i class="bi bi-exclamation-triangle"></i><div>Two files are still uploading.</div></div>
+              <div class="alert alert-danger d-flex gap-2" role="alert"><i class="bi bi-x-circle"></i><div>The server could not be reached.</div></div>
+              <div class="alert alert-info d-flex gap-2 mb-0" role="alert"><i class="bi bi-info-circle"></i><div>Data refreshes every 30 minutes.</div></div>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Tabs, modal and toast</div>
+            <div class="card-body">
+              <!-- example -->
+              <ul class="nav nav-underline mb-3" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-due" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-due" aria-controls="pane-due" aria-selected="true">Due <span class="badge text-bg-secondary">214</span></button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-done" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-done" aria-controls="pane-done" aria-selected="false">Completed</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-missed" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-missed" aria-controls="pane-missed" aria-selected="false">Missed</button></li>
+              </ul>
+              <div class="tab-content mb-4">
+                <div class="tab-pane show active" id="pane-due" role="tabpanel" aria-labelledby="tab-due" tabindex="0">214 tasks fall due in the next 14 days.</div>
+                <div class="tab-pane" id="pane-done" role="tabpanel" aria-labelledby="tab-done" tabindex="0">2,701 tasks were completed on time.</div>
+                <div class="tab-pane" id="pane-missed" role="tabpanel" aria-labelledby="tab-missed" tabindex="0">41 tasks were missed.</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#demo-modal">Open modal</button>
+                <button class="btn btn-outline-secondary" type="button" id="demo-toast-btn">Show toast</button>
+              </div>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Stat tiles and cards</div>
+            <div class="card-body">
+              <!-- example -->
+              <div class="row g-3 mb-3">
+                <div class="col-6"><div class="stat stat-sm"><div class="stat-label">Rule on top</div><div class="stat-value">3,120</div></div></div>
+                <div class="col-6"><div class="stat stat-sm stat-start accent-info"><div class="stat-label">Rule on the left</div><div class="stat-value">214</div></div></div>
+              </div>
+              Every edge, colour and size is on the <a href="cards.html">Cards and tiles</a> page.
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Chart palette</div>
+            <div class="card-body">
+              <p class="small text-body-secondary">Five series, in this fixed order, checked for colour-blind separation in light and dark. Read them from CSS in any chart library.</p>
+              <div class="d-flex flex-wrap gap-3">
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-1)">--craftadmin-chart-1</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-2)">--craftadmin-chart-2</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-3)">--craftadmin-chart-3</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-4)">--craftadmin-chart-4</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-5)">--craftadmin-chart-5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <div class="modal fade" id="demo-modal" tabindex="-1" aria-labelledby="demo-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <!-- .modal-header-brand is optional: without it the header is plain. -->
+        <div class="modal-header modal-header-brand">
+          <h2 class="modal-title fs-5" id="demo-modal-title">Delete this item?</h2>
+          <button class="btn-close btn-close-white" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">The six files in this item will be removed. This cannot be undone.</div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Keep item</button>
+          <button class="btn btn-danger" type="button" data-bs-dismiss="modal">Delete item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast" id="demo-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <i class="bi bi-check-circle text-success me-2"></i>
+        <strong class="me-auto">Saved</strong>
+        <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">Your changes were saved.</div>
+    </div>
+  </div>
+
+  <!-- include: scripts -->
+  <script>
+    document.getElementById('demo-toast-btn').addEventListener('click', function () {
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('demo-toast')).show();
+    });
+  </script>
+</body>
+</html>

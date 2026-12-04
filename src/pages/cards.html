@@ -1,0 +1,127 @@
+<!-- title: Cards and tiles -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Cards and tiles</h1>
+          <p class="page-sub">The rule can sit on the top or the left edge, in any theme colour, full strength or soft.</p>
+        </div>
+      </div>
+
+      <h2 class="h4 mb-3">Stat tiles, rule on top <code class="fs-6 fw-normal">.stat</code></h2>
+      <!-- example -->
+      <div class="row g-4">
+        <div class="col-sm-6 col-xl-3"><div class="stat"><div class="stat-label">Total users</div><div class="stat-value">3,120</div><div class="stat-meta">.stat</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat accent-info"><div class="stat-label">Tasks due</div><div class="stat-value">214</div><div class="stat-meta">.stat.accent-info</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat accent-warning"><div class="stat-label">Open tickets</div><div class="stat-value">37</div><div class="stat-meta">.stat.accent-warning</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat accent-success"><div class="stat-label">Completion rate</div><div class="stat-value">94.2%</div><div class="stat-meta">.stat.accent-success</div></div></div>
+      </div>
+      <!-- /example -->
+
+      <h2 class="h4 mb-3">Stat tiles, rule on the left <code class="fs-6 fw-normal">.stat.stat-start</code></h2>
+      <!-- example -->
+      <div class="row g-4">
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start"><div class="stat-label">Total users</div><div class="stat-value">3,120</div><div class="stat-meta">.stat.stat-start</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start accent-info"><div class="stat-label">Tasks due</div><div class="stat-value">214</div><div class="stat-meta">.accent-info</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start accent-warning"><div class="stat-label">Open tickets</div><div class="stat-value">37</div><div class="stat-meta">.accent-warning</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start accent-success"><div class="stat-label">Completion rate</div><div class="stat-value">94.2%</div><div class="stat-meta">.accent-success</div></div></div>
+      </div>
+      <!-- /example -->
+
+      <h2 class="h4 mb-3">Soft rule, with an icon <code class="fs-6 fw-normal">.accent-soft</code> <code class="fs-6 fw-normal">.stat-icon</code></h2>
+      <!-- example -->
+      <div class="row g-4">
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start accent-soft"><i class="bi bi-people stat-icon"></i><div class="stat-label">Sign-ups</div><div class="stat-value">4,062</div><div class="stat-meta">all teams</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start accent-info accent-soft"><i class="bi bi-calendar-check stat-icon"></i><div class="stat-label">Tasks this week</div><div class="stat-value">96</div><div class="stat-meta">scheduled</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start accent-danger accent-soft"><i class="bi bi-exclamation-triangle stat-icon"></i><div class="stat-label">Missed deadlines</div><div class="stat-value">41</div><div class="stat-meta">to date</div></div></div>
+        <div class="col-sm-6 col-xl-3"><div class="stat stat-start accent-success accent-soft"><i class="bi bi-check2-circle stat-icon"></i><div class="stat-label">Items closed</div><div class="stat-value">1,208</div><div class="stat-meta">to date</div></div></div>
+      </div>
+      <!-- /example -->
+
+      <h2 class="h4 mb-3">Compact tiles, six to a row <code class="fs-6 fw-normal">.stat-sm</code></h2>
+      <!-- example -->
+      <div class="row row-cols-2 row-cols-md-3 row-cols-xxl-6 g-3">
+        <div class="col"><div class="stat stat-sm"><div class="stat-label">Requests</div><div class="stat-value">128</div></div></div>
+        <div class="col"><div class="stat stat-sm accent-warning"><div class="stat-label">Pending</div><div class="stat-value">17</div></div></div>
+        <div class="col"><div class="stat stat-sm accent-success"><div class="stat-label">Approved</div><div class="stat-value">96</div></div></div>
+        <div class="col"><div class="stat stat-sm accent-danger"><div class="stat-label">Rejected</div><div class="stat-value">15</div></div></div>
+        <div class="col"><div class="stat stat-sm accent-info"><div class="stat-label">Comments</div><div class="stat-value">9</div></div></div>
+        <div class="col"><div class="stat stat-sm accent-secondary"><div class="stat-label">Withdrawn</div><div class="stat-value">4</div></div></div>
+      </div>
+      <!-- /example -->
+
+      <h2 class="h4 mb-3">Cards</h2>
+      <!-- example -->
+      <div class="row g-4">
+        <div class="col-md-6 col-xl-3">
+          <div class="card h-100">
+            <div class="card-header">Plain</div>
+            <div class="card-body"><code>.card</code><br>No rule. The default for most content.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="card card-accent h-100">
+            <div class="card-header">Rule on top</div>
+            <div class="card-body"><code>.card.card-accent</code><br>Maroon unless an <code>.accent-*</code> class says otherwise.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="card card-accent-start accent-info h-100">
+            <div class="card-header">Rule on the left</div>
+            <div class="card-body"><code>.card.card-accent-start.accent-info</code></div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="card card-accent-brand h-100">
+            <div class="card-header">Gradient strip</div>
+            <div class="card-body"><code>.card.card-accent-brand</code><br>The signature gradient along the top.</div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="card card-accent accent-success h-100">
+            <div class="card-body">
+              <h3 class="card-title h5">No header</h3>
+              <code>.card.card-accent.accent-success</code>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-xl-3">
+          <div class="card card-accent-start accent-warning accent-soft h-100">
+            <div class="card-body">
+              <h3 class="card-title h5">Soft, left</h3>
+              <code>.card-accent-start.accent-warning.accent-soft</code>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-12 col-xl-6">
+          <div class="card h-100">
+            <div class="card-header card-header-split">
+              <span>Header with actions, and a footer</span>
+              <a class="btn btn-sm btn-outline-secondary" href="#"><i class="bi bi-download"></i>Export</a>
+            </div>
+            <div class="card-body"><code>.card-header.card-header-split</code> puts the title on the left and actions on the right.</div>
+            <div class="card-footer">Updated today at 09:30</div>
+          </div>
+        </div>
+      </div>
+      <!-- /example -->
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Components · CraftAdmin</title>
+  <link rel="icon" href="../dist/img/favicon.svg">
+  <link rel="stylesheet" href="../dist/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../dist/css/craftadmin.min.css">
+  <!-- In the head on purpose: it restores the theme and sidebar before first paint. -->
+  <script src="../dist/js/craftadmin.min.js"></script>
+  <link rel="stylesheet" href="assets/demo.css">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Main navigation">
+    <div class="sidebar-head">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-mark">C</span>
+        <span class="brand-text">
+          <span class="brand-name">CraftAdmin</span>
+          <span class="brand-sub">Dashboard kit</span>
+        </span>
+      </a>
+      <button class="btn-icon sidebar-close" type="button" data-craftadmin-toggle="sidebar" aria-label="Close navigation">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-heading">Overview</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="index.html"><i class="bi bi-speedometer2"></i><span class="sidebar-text">Dashboard</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Interface</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="cards.html"><i class="bi bi-window-stack"></i><span class="sidebar-text">Cards and tiles</span></a></li>
+        <li><a class="sidebar-link" href="tables.html"><i class="bi bi-table"></i><span class="sidebar-text">Tables</span></a></li>
+        <li><a class="sidebar-link" href="forms.html"><i class="bi bi-ui-checks"></i><span class="sidebar-text">Forms</span></a></li>
+        <li><a class="sidebar-link active" href="components.html" aria-current="page"><i class="bi bi-grid"></i><span class="sidebar-text">Components</span><span class="sidebar-badge">18</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Pages</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="themes.html"><i class="bi bi-palette"></i><span class="sidebar-text">Themes</span></a></li>
+        <li><a class="sidebar-link" href="starter.html"><i class="bi bi-file-earmark"></i><span class="sidebar-text">Starter page</span></a></li>
+        <li>
+          <a class="sidebar-link" href="#menu-sign-in" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-sign-in">
+            <i class="bi bi-box-arrow-in-right"></i><span class="sidebar-text">Sign-in pages</span><i class="bi bi-chevron-down sidebar-caret"></i>
+          </a>
+          <ul class="sidebar-menu sidebar-submenu collapse" id="menu-sign-in">
+            <li><a class="sidebar-link" href="sign-in-card.html"><span class="sidebar-text">Split card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in-simple.html"><span class="sidebar-text">Single card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in.html"><span class="sidebar-text">Two panels</span></a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="sidebar-heading">Documentation</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="docs-start.html"><i class="bi bi-rocket-takeoff"></i><span class="sidebar-text">Getting started</span></a></li>
+        <li><a class="sidebar-link" href="docs-layout.html"><i class="bi bi-layout-sidebar-inset"></i><span class="sidebar-text">Layout</span></a></li>
+        <li><a class="sidebar-link" href="docs-javascript.html"><i class="bi bi-braces"></i><span class="sidebar-text">JavaScript</span></a></li>
+        <li><a class="sidebar-link" href="docs-customise.html"><i class="bi bi-sliders"></i><span class="sidebar-text">Customising</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="sidebar-btn" type="button" data-craftadmin-toggle="theme" title="Switch theme">
+        <i class="bi bi-circle-half"></i><span>Switch theme</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="btn-icon" type="button" data-craftadmin-toggle="sidebar" aria-controls="app-sidebar" aria-label="Toggle navigation">
+        <i class="bi bi-layout-sidebar"></i>
+      </button>
+
+      <form class="topbar-content" role="search">
+        <div class="input-group" style="max-width: 20rem">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+        </div>
+      </form>
+
+      <div class="topbar-actions">
+        <span class="topbar-chip" title="All services are running">
+          <i class="bi bi-shield-check text-success"></i><span>All systems working</span>
+        </span>
+
+        <div class="dropdown">
+          <button class="btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 unread">
+            <i class="bi bi-bell"></i><span class="btn-icon-badge">3</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-menu-wide">
+            <h6 class="dropdown-header">Notifications</h6>
+            <a class="dropdown-item menu-row" href="#"><strong>Comment added on ITEM-0388</strong><small>Team C · 12 minutes ago</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Weekly summary is ready</strong><small>Today, 08:00</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Upload complete: ITEM-0412</strong><small>Yesterday</small></a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <span class="avatar">DU</span>
+            <span class="user-text">
+              <span class="user-name">Demo User</span>
+              <span class="user-role">Admin</span>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end user-menu">
+            <h6 class="dropdown-header">Theme</h6>
+            <div class="px-3 pb-2">
+              <div class="btn-group w-100" role="group" aria-label="Theme">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="default">Default</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="light">Light</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="dark">Dark</button>
+              </div>
+            </div>
+            <a class="dropdown-item" href="themes.html"><i class="bi bi-palette me-2"></i>More themes</a>
+            <hr class="dropdown-divider">
+            <a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a>
+            <a class="dropdown-item" href="sign-in-card.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Components</h1>
+          <p class="page-sub">The kit's own components, then Bootstrap's in the house style. Open Code under any example to copy its markup.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Buttons</div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <button class="btn btn-primary" type="button">Primary</button>
+                <button class="btn btn-info" type="button">Info</button>
+                <button class="btn btn-outline-primary" type="button">Outline</button>
+                <button class="btn btn-outline-secondary" type="button">Quiet</button>
+                <button class="btn btn-danger" type="button"><i class="bi bi-trash"></i>Delete</button>
+                <button class="btn btn-primary" type="button" disabled>Disabled</button>
+              </div>
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <button class="btn btn-sm btn-primary" type="button">Small</button>
+                <button class="btn btn-lg btn-primary" type="button">Large</button>
+                <button class="btn-icon" type="button" aria-label="Settings"><i class="bi bi-gear"></i></button>
+                <button class="btn-icon" type="button" aria-label="Notifications, 3 unread"><i class="bi bi-bell"></i><span class="btn-icon-badge">3</span></button>
+              </div>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="d-flex flex-wrap gap-2 mb-3"&gt;
+  &lt;button class="btn btn-primary" type="button"&gt;Primary&lt;/button&gt;
+  &lt;button class="btn btn-info" type="button"&gt;Info&lt;/button&gt;
+  &lt;button class="btn btn-outline-primary" type="button"&gt;Outline&lt;/button&gt;
+  &lt;button class="btn btn-outline-secondary" type="button"&gt;Quiet&lt;/button&gt;
+  &lt;button class="btn btn-danger" type="button"&gt;&lt;i class="bi bi-trash"&gt;&lt;/i&gt;Delete&lt;/button&gt;
+  &lt;button class="btn btn-primary" type="button" disabled&gt;Disabled&lt;/button&gt;
+&lt;/div&gt;
+&lt;div class="d-flex flex-wrap gap-2 align-items-center"&gt;
+  &lt;button class="btn btn-sm btn-primary" type="button"&gt;Small&lt;/button&gt;
+  &lt;button class="btn btn-lg btn-primary" type="button"&gt;Large&lt;/button&gt;
+  &lt;button class="btn-icon" type="button" aria-label="Settings"&gt;&lt;i class="bi bi-gear"&gt;&lt;/i&gt;&lt;/button&gt;
+  &lt;button class="btn-icon" type="button" aria-label="Notifications, 3 unread"&gt;&lt;i class="bi bi-bell"&gt;&lt;/i&gt;&lt;span class="btn-icon-badge"&gt;3&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Status and badges</div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="status status-success">Complete</span>
+                <span class="status status-warning">Due soon</span>
+                <span class="status status-danger">Overdue</span>
+                <span class="status status-info">In review</span>
+                <span class="status">Not started</span>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="badge text-bg-primary">Primary</span>
+                <span class="badge text-bg-info">Info</span>
+                <span class="badge text-bg-success">Success</span>
+                <span class="badge text-bg-warning">Warning</span>
+                <span class="badge text-bg-danger">Danger</span>
+                <span class="badge text-bg-secondary">Secondary</span>
+              </div>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="d-flex flex-wrap gap-2 mb-3"&gt;
+  &lt;span class="status status-success"&gt;Complete&lt;/span&gt;
+  &lt;span class="status status-warning"&gt;Due soon&lt;/span&gt;
+  &lt;span class="status status-danger"&gt;Overdue&lt;/span&gt;
+  &lt;span class="status status-info"&gt;In review&lt;/span&gt;
+  &lt;span class="status"&gt;Not started&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="d-flex flex-wrap gap-2"&gt;
+  &lt;span class="badge text-bg-primary"&gt;Primary&lt;/span&gt;
+  &lt;span class="badge text-bg-info"&gt;Info&lt;/span&gt;
+  &lt;span class="badge text-bg-success"&gt;Success&lt;/span&gt;
+  &lt;span class="badge text-bg-warning"&gt;Warning&lt;/span&gt;
+  &lt;span class="badge text-bg-danger"&gt;Danger&lt;/span&gt;
+  &lt;span class="badge text-bg-secondary"&gt;Secondary&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Detail list and tick list</div>
+            <div class="card-body">
+              <dl class="detail-list mb-4">
+                <dt>Item</dt><dd>ITEM-0412</dd>
+                <dt>Team</dt><dd>Team A</dd>
+                <dt>Stage</dt><dd>Review (2 of 4)</dd>
+                <dt>Status</dt><dd><span class="status status-success">Complete</span></dd>
+              </dl>
+              <ul class="tick-list">
+                <li>Details confirmed</li>
+                <li>All six files uploaded</li>
+                <li>Approved by the team lead</li>
+              </ul>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;dl class="detail-list mb-4"&gt;
+  &lt;dt&gt;Item&lt;/dt&gt;&lt;dd&gt;ITEM-0412&lt;/dd&gt;
+  &lt;dt&gt;Team&lt;/dt&gt;&lt;dd&gt;Team A&lt;/dd&gt;
+  &lt;dt&gt;Stage&lt;/dt&gt;&lt;dd&gt;Review (2 of 4)&lt;/dd&gt;
+  &lt;dt&gt;Status&lt;/dt&gt;&lt;dd&gt;&lt;span class="status status-success"&gt;Complete&lt;/span&gt;&lt;/dd&gt;
+&lt;/dl&gt;
+&lt;ul class="tick-list"&gt;
+  &lt;li&gt;Details confirmed&lt;/li&gt;
+  &lt;li&gt;All six files uploaded&lt;/li&gt;
+  &lt;li&gt;Approved by the team lead&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Activity feed</div>
+            <div class="card-body">
+              <ol class="feed">
+                <li class="feed-item"><time class="feed-time">09:12</time><div>Six files uploaded for <strong>ITEM-0412</strong></div></li>
+                <li class="feed-item"><time class="feed-time">08:47</time><div>Comment added on <strong>ITEM-0388</strong>, file 3 could not be opened</div></li>
+                <li class="feed-item"><time class="feed-time">08:30</time><div>Weekly summary sent to 14 recipients</div></li>
+                <li class="feed-item"><time class="feed-time">Yesterday</time><div>Team D completed 12 tasks</div></li>
+              </ol>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;ol class="feed"&gt;
+  &lt;li class="feed-item"&gt;&lt;time class="feed-time"&gt;09:12&lt;/time&gt;&lt;div&gt;Six files uploaded for &lt;strong&gt;ITEM-0412&lt;/strong&gt;&lt;/div&gt;&lt;/li&gt;
+  &lt;li class="feed-item"&gt;&lt;time class="feed-time"&gt;08:47&lt;/time&gt;&lt;div&gt;Comment added on &lt;strong&gt;ITEM-0388&lt;/strong&gt;, file 3 could not be opened&lt;/div&gt;&lt;/li&gt;
+  &lt;li class="feed-item"&gt;&lt;time class="feed-time"&gt;08:30&lt;/time&gt;&lt;div&gt;Weekly summary sent to 14 recipients&lt;/div&gt;&lt;/li&gt;
+  &lt;li class="feed-item"&gt;&lt;time class="feed-time"&gt;Yesterday&lt;/time&gt;&lt;div&gt;Team D completed 12 tasks&lt;/div&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Drop zone</div>
+            <div class="card-body">
+              <label class="dropzone">
+                <input type="file" multiple aria-label="Choose files to upload">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <strong>Drop files here</strong>
+                <span>or click to choose files</span>
+              </label>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;label class="dropzone"&gt;
+  &lt;input type="file" multiple aria-label="Choose files to upload"&gt;
+  &lt;i class="bi bi-cloud-arrow-up"&gt;&lt;/i&gt;
+  &lt;strong&gt;Drop files here&lt;/strong&gt;
+  &lt;span&gt;or click to choose files&lt;/span&gt;
+&lt;/label&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">One-time code, chips and loading</div>
+            <div class="card-body">
+              <div class="otp mb-4" role="group" aria-label="One-time code">
+                <input class="form-control" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1">
+                <input class="form-control" inputmode="numeric" maxlength="1" value="1" aria-label="Digit 2">
+                <input class="form-control" inputmode="numeric" maxlength="1" value="7" aria-label="Digit 3">
+                <input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                <input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                <input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="chip">Team A <button class="btn-close" type="button" aria-label="Remove Team A"></button></span>
+                <span class="chip">Review <button class="btn-close" type="button" aria-label="Remove Review"></button></span>
+                <span class="chip">Last 30 days</span>
+              </div>
+              <div class="d-flex align-items-center gap-4">
+                <span class="loader-dots" role="status" aria-label="Loading"><i></i><i></i><i></i></span>
+                <div class="flex-fill d-grid gap-2">
+                  <div class="skeleton" style="width: 70%"></div>
+                  <div class="skeleton"></div>
+                  <div class="skeleton" style="width: 45%"></div>
+                </div>
+              </div>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="otp mb-4" role="group" aria-label="One-time code"&gt;
+  &lt;input class="form-control" inputmode="numeric" maxlength="1" value="4" aria-label="Digit 1"&gt;
+  &lt;input class="form-control" inputmode="numeric" maxlength="1" value="1" aria-label="Digit 2"&gt;
+  &lt;input class="form-control" inputmode="numeric" maxlength="1" value="7" aria-label="Digit 3"&gt;
+  &lt;input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 4"&gt;
+  &lt;input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 5"&gt;
+  &lt;input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 6"&gt;
+&lt;/div&gt;
+&lt;div class="d-flex flex-wrap gap-2 mb-4"&gt;
+  &lt;span class="chip"&gt;Team A &lt;button class="btn-close" type="button" aria-label="Remove Team A"&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="chip"&gt;Review &lt;button class="btn-close" type="button" aria-label="Remove Review"&gt;&lt;/button&gt;&lt;/span&gt;
+  &lt;span class="chip"&gt;Last 30 days&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class="d-flex align-items-center gap-4"&gt;
+  &lt;span class="loader-dots" role="status" aria-label="Loading"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+  &lt;div class="flex-fill d-grid gap-2"&gt;
+    &lt;div class="skeleton" style="width: 70%"&gt;&lt;/div&gt;
+    &lt;div class="skeleton"&gt;&lt;/div&gt;
+    &lt;div class="skeleton" style="width: 45%"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Stepper</div>
+            <div class="card-body">
+              <ol class="stepper">
+                <li class="step done">Submitted</li>
+                <li class="step done">Checked</li>
+                <li class="step current" aria-current="step">Under review</li>
+                <li class="step">Approved</li>
+              </ol>
+              <hr class="my-4">
+              <ol class="stepper stepper-vertical">
+                <li class="step done">Files checked</li>
+                <li class="step current" aria-current="step">Uploading</li>
+                <li class="step">Verified on the server</li>
+              </ol>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;ol class="stepper"&gt;
+  &lt;li class="step done"&gt;Submitted&lt;/li&gt;
+  &lt;li class="step done"&gt;Checked&lt;/li&gt;
+  &lt;li class="step current" aria-current="step"&gt;Under review&lt;/li&gt;
+  &lt;li class="step"&gt;Approved&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr class="my-4"&gt;
+&lt;ol class="stepper stepper-vertical"&gt;
+  &lt;li class="step done"&gt;Files checked&lt;/li&gt;
+  &lt;li class="step current" aria-current="step"&gt;Uploading&lt;/li&gt;
+  &lt;li class="step"&gt;Verified on the server&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Empty state</div>
+            <div class="card-body">
+              <div class="empty-state py-2">
+                <i class="bi bi-inbox"></i>
+                <h3>No items yet</h3>
+                <p>Items you add will appear here.</p>
+                <a class="btn btn-primary" href="#"><i class="bi bi-plus-lg"></i>New item</a>
+              </div>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="empty-state py-2"&gt;
+  &lt;i class="bi bi-inbox"&gt;&lt;/i&gt;
+  &lt;h3&gt;No items yet&lt;/h3&gt;
+  &lt;p&gt;Items you add will appear here.&lt;/p&gt;
+  &lt;a class="btn btn-primary" href="#"&gt;&lt;i class="bi bi-plus-lg"&gt;&lt;/i&gt;New item&lt;/a&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Alerts</div>
+            <div class="card-body">
+              <div class="alert alert-success d-flex gap-2" role="alert"><i class="bi bi-check-circle"></i><div>All six files were uploaded.</div></div>
+              <div class="alert alert-warning d-flex gap-2" role="alert"><i class="bi bi-exclamation-triangle"></i><div>Two files are still uploading.</div></div>
+              <div class="alert alert-danger d-flex gap-2" role="alert"><i class="bi bi-x-circle"></i><div>The server could not be reached.</div></div>
+              <div class="alert alert-info d-flex gap-2 mb-0" role="alert"><i class="bi bi-info-circle"></i><div>Data refreshes every 30 minutes.</div></div>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="alert alert-success d-flex gap-2" role="alert"&gt;&lt;i class="bi bi-check-circle"&gt;&lt;/i&gt;&lt;div&gt;All six files were uploaded.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="alert alert-warning d-flex gap-2" role="alert"&gt;&lt;i class="bi bi-exclamation-triangle"&gt;&lt;/i&gt;&lt;div&gt;Two files are still uploading.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="alert alert-danger d-flex gap-2" role="alert"&gt;&lt;i class="bi bi-x-circle"&gt;&lt;/i&gt;&lt;div&gt;The server could not be reached.&lt;/div&gt;&lt;/div&gt;
+&lt;div class="alert alert-info d-flex gap-2 mb-0" role="alert"&gt;&lt;i class="bi bi-info-circle"&gt;&lt;/i&gt;&lt;div&gt;Data refreshes every 30 minutes.&lt;/div&gt;&lt;/div&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Tabs, modal and toast</div>
+            <div class="card-body">
+              <ul class="nav nav-underline mb-3" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-due" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-due" aria-controls="pane-due" aria-selected="true">Due <span class="badge text-bg-secondary">214</span></button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-done" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-done" aria-controls="pane-done" aria-selected="false">Completed</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" id="tab-missed" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-missed" aria-controls="pane-missed" aria-selected="false">Missed</button></li>
+              </ul>
+              <div class="tab-content mb-4">
+                <div class="tab-pane show active" id="pane-due" role="tabpanel" aria-labelledby="tab-due" tabindex="0">214 tasks fall due in the next 14 days.</div>
+                <div class="tab-pane" id="pane-done" role="tabpanel" aria-labelledby="tab-done" tabindex="0">2,701 tasks were completed on time.</div>
+                <div class="tab-pane" id="pane-missed" role="tabpanel" aria-labelledby="tab-missed" tabindex="0">41 tasks were missed.</div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#demo-modal">Open modal</button>
+                <button class="btn btn-outline-secondary" type="button" id="demo-toast-btn">Show toast</button>
+              </div>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;ul class="nav nav-underline mb-3" role="tablist"&gt;
+  &lt;li class="nav-item" role="presentation"&gt;&lt;button class="nav-link active" id="tab-due" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-due" aria-controls="pane-due" aria-selected="true"&gt;Due &lt;span class="badge text-bg-secondary"&gt;214&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="nav-item" role="presentation"&gt;&lt;button class="nav-link" id="tab-done" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-done" aria-controls="pane-done" aria-selected="false"&gt;Completed&lt;/button&gt;&lt;/li&gt;
+  &lt;li class="nav-item" role="presentation"&gt;&lt;button class="nav-link" id="tab-missed" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#pane-missed" aria-controls="pane-missed" aria-selected="false"&gt;Missed&lt;/button&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="tab-content mb-4"&gt;
+  &lt;div class="tab-pane show active" id="pane-due" role="tabpanel" aria-labelledby="tab-due" tabindex="0"&gt;214 tasks fall due in the next 14 days.&lt;/div&gt;
+  &lt;div class="tab-pane" id="pane-done" role="tabpanel" aria-labelledby="tab-done" tabindex="0"&gt;2,701 tasks were completed on time.&lt;/div&gt;
+  &lt;div class="tab-pane" id="pane-missed" role="tabpanel" aria-labelledby="tab-missed" tabindex="0"&gt;41 tasks were missed.&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="d-flex flex-wrap gap-2"&gt;
+  &lt;button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#demo-modal"&gt;Open modal&lt;/button&gt;
+  &lt;button class="btn btn-outline-secondary" type="button" id="demo-toast-btn"&gt;Show toast&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Stat tiles and cards</div>
+            <div class="card-body">
+              <div class="row g-3 mb-3">
+                <div class="col-6"><div class="stat stat-sm"><div class="stat-label">Rule on top</div><div class="stat-value">3,120</div></div></div>
+                <div class="col-6"><div class="stat stat-sm stat-start accent-info"><div class="stat-label">Rule on the left</div><div class="stat-value">214</div></div></div>
+              </div>
+              Every edge, colour and size is on the <a href="cards.html">Cards and tiles</a> page.
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="row g-3 mb-3"&gt;
+  &lt;div class="col-6"&gt;&lt;div class="stat stat-sm"&gt;&lt;div class="stat-label"&gt;Rule on top&lt;/div&gt;&lt;div class="stat-value"&gt;3,120&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col-6"&gt;&lt;div class="stat stat-sm stat-start accent-info"&gt;&lt;div class="stat-label"&gt;Rule on the left&lt;/div&gt;&lt;div class="stat-value"&gt;214&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+Every edge, colour and size is on the &lt;a href="cards.html"&gt;Cards and tiles&lt;/a&gt; page.</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Chart palette</div>
+            <div class="card-body">
+              <p class="small text-body-secondary">Five series, in this fixed order, checked for colour-blind separation in light and dark. Read them from CSS in any chart library.</p>
+              <div class="d-flex flex-wrap gap-3">
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-1)">--craftadmin-chart-1</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-2)">--craftadmin-chart-2</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-3)">--craftadmin-chart-3</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-4)">--craftadmin-chart-4</span>
+                <span class="demo-swatch" style="--swatch: var(--craftadmin-chart-5)">--craftadmin-chart-5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>CraftAdmin · Built and maintained by the MCH THSTI team.</span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+
+  <div class="modal fade" id="demo-modal" tabindex="-1" aria-labelledby="demo-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <!-- .modal-header-brand is optional: without it the header is plain. -->
+        <div class="modal-header modal-header-brand">
+          <h2 class="modal-title fs-5" id="demo-modal-title">Delete this item?</h2>
+          <button class="btn-close btn-close-white" type="button" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">The six files in this item will be removed. This cannot be undone.</div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Keep item</button>
+          <button class="btn btn-danger" type="button" data-bs-dismiss="modal">Delete item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast" id="demo-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <i class="bi bi-check-circle text-success me-2"></i>
+        <strong class="me-auto">Saved</strong>
+        <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">Your changes were saved.</div>
+    </div>
+  </div>
+
+  <script src="../dist/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('demo-toast-btn').addEventListener('click', function () {
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('demo-toast')).show();
+    });
+  </script>
+  <script src="assets/docs.js"></script>
+</body>
+</html>
