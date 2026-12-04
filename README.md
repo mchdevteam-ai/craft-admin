@@ -1,50 +1,31 @@
-<p align="center">
-  <img src="dist/img/favicon.svg" alt="" width="64" height="64">
-</p>
-
-<h1 align="center">CraftAdmin</h1>
+<a href="https://mchdevteam-ai.github.io/craft-admin/">
+  <img src=".github/images/banner.png" alt="CraftAdmin: a dashboard kit built on Bootstrap 5.3. One shell, one set of components, three themes.">
+</a>
 
 <p align="center">
-  A dashboard kit built on Bootstrap 5.3.<br>
-  One shell, one set of components and three themes.
-</p>
-
-<h3 align="center">
-  <a href="https://mchdevteam-ai.github.io/craft-admin/">View the live demo</a>
-</h3>
-
-<p align="center">
+  <a href="https://mchdevteam-ai.github.io/craft-admin/"><b>Live demo</b></a>
+  &nbsp;·&nbsp;
   <a href="https://mchdevteam-ai.github.io/craft-admin/demo/docs-start.html">Getting started</a>
-  ·
+  &nbsp;·&nbsp;
+  <a href="https://mchdevteam-ai.github.io/craft-admin/demo/docs-layout.html">Layout</a>
+  &nbsp;·&nbsp;
   <a href="https://mchdevteam-ai.github.io/craft-admin/demo/components.html">Components</a>
-  ·
+  &nbsp;·&nbsp;
+  <a href="https://mchdevteam-ai.github.io/craft-admin/demo/docs-javascript.html">JavaScript</a>
+  &nbsp;·&nbsp;
+  <a href="https://mchdevteam-ai.github.io/craft-admin/demo/docs-customise.html">Customising</a>
+  &nbsp;·&nbsp;
   <a href="https://mchdevteam-ai.github.io/craft-admin/demo/themes.html">Themes</a>
-  ·
+  &nbsp;·&nbsp;
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center">
-  <a href="https://mchdevteam-ai.github.io/craft-admin/">
-    <img src=".github/images/dashboard.png" alt="The dashboard page in the default theme">
-  </a>
-</p>
-
-## Contents
-
-- [Why CraftAdmin](#why-craftadmin)
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Quick start](#quick-start)
-- [Layout](#layout)
-- [Themes](#themes)
-- [Components](#components)
-- [JavaScript](#javascript)
-- [Customising](#customising)
-- [Responsive behaviour](#responsive-behaviour)
-- [Accessibility](#accessibility)
-- [Building from source](#building-from-source)
-- [Roadmap](#roadmap)
-- [Licence](#licence)
+**On this page:**
+[Why](#why-craftadmin) · [Features](#features) · [Screenshots](#screenshots) ·
+[Quick start](#quick-start) · [Layout](#layout) · [Themes](#themes) ·
+[Components](#components) · [JavaScript](#javascript) · [Customising](#customising) ·
+[Responsive behaviour](#responsive-behaviour) · [Accessibility](#accessibility) ·
+[Building from source](#building-from-source) · [Roadmap](#roadmap) · [Licence](#licence)
 
 ## Why CraftAdmin
 
@@ -60,14 +41,21 @@ works the same under Flask, Django, PHP, Laravel, Node, .NET or static files.
 
 ## Features
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
 **Shell**
 
-- Sidebar with headings, badges and collapsible groups. It collapses to a 72px
-  icon rail on wide screens and becomes an off-canvas drawer below 992px.
+- Sidebar with headings, badges and collapsible groups. It collapses to a
+  72px icon rail on wide screens and becomes an off-canvas drawer below 992px.
 - Pinned topbar with a slot for search or filters, action buttons and a user
   menu.
 - Sidebar and theme state are saved per browser and restored before first
   paint, so pages never flash the wrong state.
+
+</td>
+<td width="50%" valign="top">
 
 **Look**
 
@@ -76,6 +64,11 @@ works the same under Flask, Django, PHP, Laravel, Node, .NET or static files.
   compiled in as Bootstrap variables rather than layered on as overrides.
 - A five-series chart palette for light and dark, checked for colour-blind
   separation.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
 **Components Bootstrap does not have**
 
@@ -86,12 +79,21 @@ works the same under Flask, Django, PHP, Laravel, Node, .NET or static files.
 - Drop zone, one-time code input, chips, loaders, skeletons, empty state.
 - Three sign-in layouts, with password reveal and a submit progress cover.
 
+</td>
+<td width="50%" valign="top">
+
 **Practical**
 
 - Self-contained: Bootstrap, Bootstrap Icons and the fonts are bundled. No CDN
   requests and no jQuery.
 - Responsive from 320px to ultra-wide, with sizes in `rem`.
 - Documentation with copyable code under every example.
+- 279 KB of CSS minified (40 KB gzipped, Bootstrap included) and a 4 KB
+  script.
+
+</td>
+</tr>
+</table>
 
 ## Screenshots
 
@@ -107,11 +109,7 @@ works the same under Flask, Django, PHP, Laravel, Node, .NET or static files.
 |---|---|
 | ![Split-card sign-in page](.github/images/sign-in.png) | ![Layout documentation page with code samples](.github/images/docs.png) |
 
-<p align="center">
-  <img src=".github/images/mobile.png" alt="Dashboard on a phone" width="240">
-  &nbsp;&nbsp;
-  <img src=".github/images/mobile-drawer.png" alt="Sidebar drawer on a phone" width="240">
-</p>
+![The dashboard on a tablet and on a phone, with the sidebar drawer open](.github/images/devices.png)
 
 ## Quick start
 
@@ -344,14 +342,10 @@ src/pages/     page sources and shared partials
 build.mjs      the build script (Sass, Autoprefixer, Terser)
 ```
 
-| | |
-|---|---|
-| Bootstrap | 5.3.9 |
-| Bootstrap Icons | 1.13.2 |
-| Fonts | Montserrat 600/700, Lato 400/700 (latin, self-hosted) |
-| CSS | 279 KB minified, 40 KB gzipped, Bootstrap included |
-| JavaScript | 4 KB minified, no dependencies |
-| Browsers | Same as Bootstrap 5.3: current Chrome, Edge, Firefox and Safari |
+The build compiles Bootstrap 5.3.9 with the kit's tokens, bundles Bootstrap
+Icons 1.13.2 and the latin subsets of Montserrat (600, 700) and Lato (400,
+700), and targets the same browsers as Bootstrap 5.3: current Chrome, Edge,
+Firefox and Safari.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for conventions and how to add a
 component.
