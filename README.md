@@ -340,6 +340,7 @@ src/scss/      tokens, Bootstrap variables, layout, components
 src/js/        craftadmin.js
 src/pages/     page sources and shared partials
 build.mjs      the build script (Sass, Autoprefixer, Terser)
+brand/         logo master files (SVG) and PNG exports
 ```
 
 The build compiles Bootstrap 5.3.9 with the kit's tokens, bundles Bootstrap

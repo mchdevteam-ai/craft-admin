@@ -9,7 +9,8 @@ All notable changes to CraftAdmin are recorded here. The format follows
 ### Changed
 
 - New logo: icon mark, single-colour mark and horizontal lockups for light and
-  dark backgrounds, in `dist/img/`.
+  dark backgrounds, in `dist/img/`. Master files and PNG exports are in
+  `brand/`.
 - The brand name keeps the case written in the markup instead of being forced
   to uppercase.
 
