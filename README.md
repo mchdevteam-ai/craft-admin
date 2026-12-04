@@ -1,15 +1,38 @@
-# CraftAdmin
+<p align="center">
+  <img src="dist/img/favicon.svg" alt="" width="64" height="64">
+</p>
 
-A dashboard kit built on Bootstrap 5.3. One shell, one set of components and
-three themes, so every dashboard in a team looks and behaves the same.
+<h1 align="center">CraftAdmin</h1>
 
-It ships as compiled CSS, a 4 KB script, fonts and plain HTML. There is nothing
-to install and no backend it prefers: it works the same under Flask, Django,
-PHP, Laravel, Node, .NET or static files.
+<p align="center">
+  A dashboard kit built on Bootstrap 5.3.<br>
+  One shell, one set of components and three themes.
+</p>
 
-**[Live demo and documentation](https://mchdevteam-ai.github.io/craft-admin/)**
+<h3 align="center">
+  <a href="https://mchdevteam-ai.github.io/craft-admin/">View the live demo</a>
+</h3>
 
-![The dashboard page in the default theme](.github/images/dashboard.png)
+<p align="center">
+  <a href="https://mchdevteam-ai.github.io/craft-admin/demo/docs-start.html">Getting started</a>
+  ·
+  <a href="https://mchdevteam-ai.github.io/craft-admin/demo/components.html">Components</a>
+  ·
+  <a href="https://mchdevteam-ai.github.io/craft-admin/demo/themes.html">Themes</a>
+  ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <a href="https://mchdevteam-ai.github.io/craft-admin/">
+    <img src=".github/images/dashboard.png" alt="The dashboard page in the default theme">
+  </a>
+</p>
+
+CraftAdmin gives every dashboard in a team the same look and behaviour. It ships
+as compiled CSS, a 4 KB script, fonts and plain HTML. There is nothing to
+install and no backend it prefers: it works the same under Flask, Django, PHP,
+Laravel, Node, .NET or static files.
 
 | Dark theme | Tables | Sign-in |
 |---|---|---|
@@ -80,12 +103,12 @@ to copy.
 
 | Page | Covers |
 |---|---|
-| [Getting started](demo/docs-start.html) | Installing, the files, a first page |
-| [Layout](demo/docs-layout.html) | Sidebar, topbar, page head, breakpoints, sign-in layouts |
-| [JavaScript](demo/docs-javascript.html) | Data attributes, the `CraftAdmin` object, events |
-| [Customising](demo/docs-customise.html) | CSS properties, edge colours, chart palette, Sass |
-| [Components](demo/components.html), [Cards](demo/cards.html), [Tables](demo/tables.html), [Forms](demo/forms.html) | Live examples with code |
-| [Themes](demo/themes.html) | The theme gallery and how to add a theme |
+| [Getting started](https://mchdevteam-ai.github.io/craft-admin/demo/docs-start.html) | Installing, the files, a first page |
+| [Layout](https://mchdevteam-ai.github.io/craft-admin/demo/docs-layout.html) | Sidebar, topbar, page head, breakpoints, sign-in layouts |
+| [JavaScript](https://mchdevteam-ai.github.io/craft-admin/demo/docs-javascript.html) | Data attributes, the `CraftAdmin` object, events |
+| [Customising](https://mchdevteam-ai.github.io/craft-admin/demo/docs-customise.html) | CSS properties, edge colours, chart palette, Sass |
+| [Components](https://mchdevteam-ai.github.io/craft-admin/demo/components.html), [Cards](https://mchdevteam-ai.github.io/craft-admin/demo/cards.html), [Tables](https://mchdevteam-ai.github.io/craft-admin/demo/tables.html), [Forms](https://mchdevteam-ai.github.io/craft-admin/demo/forms.html) | Live examples with code |
+| [Themes](https://mchdevteam-ai.github.io/craft-admin/demo/themes.html) | The theme gallery and how to add a theme |
 
 ## Behaviour
 
