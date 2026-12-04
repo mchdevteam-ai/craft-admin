@@ -20,6 +20,12 @@
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
+> **CraftAdmin 2 is in the works.** A more modern design on the same colours
+> and typefaces is being built in
+> [mchdevteam-ai/craft-admin-2](https://github.com/mchdevteam-ai/craft-admin-2).
+> It is a preview and not yet final; this repository remains the settled
+> version.
+
 **On this page:**
 [Why](#why-craftadmin) · [Features](#features) · [Screenshots](#screenshots) ·
 [Quick start](#quick-start) · [Layout](#layout) · [Themes](#themes) ·
@@ -358,6 +364,10 @@ Planned for later versions, built on top of this one:
 - More themes, added to the themes gallery.
 - Layout options as attributes: compact density and a boxed content width.
 - A skin for DataTables.
+
+A separate, more modern design is in progress as
+[CraftAdmin 2](https://github.com/mchdevteam-ai/craft-admin-2). It is not
+final yet.
 
 Releases follow [semantic versioning](https://semver.org) and are recorded in
 [CHANGELOG.md](CHANGELOG.md).
