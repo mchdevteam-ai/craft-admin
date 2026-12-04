@@ -4,6 +4,15 @@ All notable changes to CraftAdmin are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org).
 
+## [Unreleased]
+
+### Changed
+
+- New logo: icon mark, single-colour mark and horizontal lockups for light and
+  dark backgrounds, in `dist/img/`.
+- The brand name keeps the case written in the markup instead of being forced
+  to uppercase.
+
 ## [1.0.0] - 2026-12-04
 
 First release.
