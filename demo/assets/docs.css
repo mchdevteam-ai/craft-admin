@@ -1,0 +1,124 @@
+/* Documentation-only styles: the code panels under the examples and the
+   documentation pages. Not part of the kit; nothing in dist/ depends on this
+   file. The build adds it to any page that shows code. */
+
+/* ---- code panel -------------------------------------------------------- */
+
+.demo-code {
+  margin: 1rem 0 2.5rem;
+  background: var(--craftadmin-surface);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+}
+
+.demo-code > summary {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  padding: .5rem 1rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.demo-code > summary::-webkit-details-marker {
+  display: none;
+}
+
+.demo-code > summary::after {
+  margin-left: auto;
+  font-weight: 400;
+  content: "Show";
+}
+
+.demo-code[open] > summary::after {
+  content: "Hide";
+}
+
+.demo-code > summary:hover {
+  color: var(--bs-body-color);
+}
+
+.demo-code-body {
+  position: relative;
+  background: var(--craftadmin-band);
+}
+
+.demo-code[open] > .demo-code-body {
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.demo-code pre {
+  max-height: 24rem;
+  padding: 1rem;
+  margin: 0;
+  overflow: auto;
+  font-size: .8125rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+.demo-code pre code {
+  color: var(--bs-body-color);
+}
+
+.demo-code-copy {
+  position: absolute;
+  top: .5rem;
+  right: 1.25rem;
+  z-index: 1;
+  background: var(--craftadmin-surface);
+}
+
+/* Inside a card the panel is a strip along the bottom, not a box. */
+.card > details.demo-code,
+.card-body > details.demo-code {
+  margin: 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+
+.card-body > details.demo-code {
+  margin: var(--bs-card-spacer-y) calc(-1 * var(--bs-card-spacer-x)) calc(-1 * var(--bs-card-spacer-y));
+}
+
+.card > details.demo-code > summary,
+.card-body > details.demo-code > summary {
+  padding-inline: var(--bs-card-spacer-x);
+}
+
+/* Code with no live example above it: always open. */
+.demo-code-static {
+  margin: 1rem 0;
+}
+
+/* ---- documentation pages ----------------------------------------------- */
+
+.docs > .card {
+  margin-bottom: 1.5rem;
+  scroll-margin-top: calc(var(--craftadmin-topbar-height) + 1rem);
+}
+
+.docs .card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.docs h3 {
+  margin: 1.5rem 0 .5rem;
+  font-size: 1rem;
+}
+
+.docs .table {
+  margin-bottom: 0;
+}
+
+.docs-steps {
+  padding-left: 1.25rem;
+}
+
+.docs-steps > li + li {
+  margin-top: .5rem;
+}

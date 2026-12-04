@@ -1,0 +1,139 @@
+<!-- title: Dashboard -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+  <link rel="stylesheet" href="assets/demo.css">
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Overview</h1>
+          <p class="page-sub">Activity across all teams. Synthetic demo data.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline-secondary" href="#"><i class="bi bi-download"></i>Export</a>
+          <a class="btn btn-primary" href="#"><i class="bi bi-plus-lg"></i>New item</a>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat">
+            <div class="stat-label">Total users</div>
+            <div class="stat-value">3,120</div>
+            <div class="stat-meta">78% of the 4,000 goal</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat accent-info">
+            <div class="stat-label">Tasks due</div>
+            <div class="stat-value">214</div>
+            <div class="stat-meta">in the next 14 days</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat accent-warning">
+            <div class="stat-label">Open tickets</div>
+            <div class="stat-value">37</div>
+            <div class="stat-meta"><i class="bi bi-arrow-down"></i> 9 fewer than last week</div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="stat accent-success">
+            <div class="stat-label">Completion rate</div>
+            <div class="stat-value">94.2%</div>
+            <div class="stat-meta">across 11,480 items</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mb-4">
+        <div class="col-xl-7">
+          <div class="card h-100">
+            <div class="card-header card-header-split">
+              <span>Monthly sign-ups, last 12 months</span>
+              <button class="btn btn-sm btn-outline-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#signups-table" aria-expanded="false" aria-controls="signups-table">
+                <i class="bi bi-table"></i>Data table
+              </button>
+            </div>
+            <div class="card-body">
+              <!-- Drawn by assets/demo.js. Swap in any chart library; the palette is in --craftadmin-chart-1..5. -->
+              <div class="demo-chart" id="signups-chart" role="img" aria-label="Bar chart of sign-ups per month"
+                   data-labels="Dec,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov"
+                   data-values="182,214,238,261,255,290,312,287,301,276,264,240"
+                   data-unit="sign-ups"></div>
+              <div class="collapse" id="signups-table"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-5">
+          <div class="card h-100">
+            <div class="card-header">Progress by team</div>
+            <div class="table-responsive">
+              <table class="table table-card align-middle text-nowrap">
+                <thead>
+                  <tr><th>Team</th><th class="num">Completed</th><th style="width: 40%">Of goal</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Team A</td><td class="num">912</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="progress flex-fill" role="progressbar" aria-label="Team A" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 91%"></div></div><span class="num small">91%</span></div></td>
+                  </tr>
+                  <tr>
+                    <td>Team B</td><td class="num">804</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="progress flex-fill" role="progressbar" aria-label="Team B" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 80%"></div></div><span class="num small">80%</span></div></td>
+                  </tr>
+                  <tr>
+                    <td>Team C</td><td class="num">758</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="progress flex-fill" role="progressbar" aria-label="Team C" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 76%"></div></div><span class="num small">76%</span></div></td>
+                  </tr>
+                  <tr>
+                    <td>Team D</td><td class="num">646</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="progress flex-fill" role="progressbar" aria-label="Team D" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 65%"></div></div><span class="num small">65%</span></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header card-header-split">
+          <span>Recent activity</span>
+          <a class="btn btn-sm btn-outline-secondary" href="tables.html">View all</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-card table-hover align-middle text-nowrap">
+            <thead>
+              <tr><th>Item</th><th>Team</th><th>Stage</th><th>Updated</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#">ITEM-0412</a></td><td>Team A</td><td>Approval</td><td>Today, 09:12</td><td><span class="status status-success">Complete</span></td></tr>
+              <tr><td><a href="#">ITEM-0388</a></td><td>Team C</td><td>Delivery</td><td>Today, 08:47</td><td><span class="status status-warning">Needs attention</span></td></tr>
+              <tr><td><a href="#">ITEM-0377</a></td><td>Team B</td><td>Review</td><td>Yesterday</td><td><span class="status status-info">In review</span></td></tr>
+              <tr><td><a href="#">ITEM-0351</a></td><td>Team D</td><td>Closure</td><td>Yesterday</td><td><span class="status status-danger">Missed deadline</span></td></tr>
+              <tr><td><a href="#">ITEM-0340</a></td><td>Team A</td><td>Approval</td><td>2 days ago</td><td><span class="status">Not started</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+  <script src="assets/demo.js"></script>
+</body>
+</html>

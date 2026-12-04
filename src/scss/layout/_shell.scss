@@ -1,0 +1,108 @@
+// Application shell: the frame every page sits in.
+//
+//   <body class="app">
+//     <aside class="app-sidebar">   fixed navigation panel
+//     <div class="app-main">
+//       <header class="app-topbar"> sticky
+//       <main class="app-content">  the page
+//       <footer class="app-footer">
+//
+// State lives on <html> and is written by craftadmin.js:
+//   data-sidebar="rail"   collapsed to icons (desktop)
+//   data-drawer="open"    off-canvas panel shown (below the lg breakpoint)
+
+$shell-transition: .28s cubic-bezier(.4, 0, .2, 1);
+
+:root {
+  --craftadmin-sidebar-current: var(--craftadmin-sidebar-width);
+}
+
+@include media-breakpoint-up(lg) {
+  [data-sidebar="rail"] {
+    --craftadmin-sidebar-current: var(--craftadmin-sidebar-rail-width);
+  }
+}
+
+// Below lg the panel leaves the flow and becomes a drawer.
+@include media-breakpoint-down(lg) {
+  :root {
+    --craftadmin-sidebar-current: 0px;
+  }
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;   // the visible height on phones, where 100vh hides behind the browser bar
+  margin-left: var(--craftadmin-sidebar-current);
+  transition: margin-left $shell-transition;
+}
+
+// overflow-x: clip keeps a wide table from widening the page without creating
+// a scroll container, so sticky headers inside the page keep working.
+.app-content {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: var(--craftadmin-content-max);
+  padding: var(--craftadmin-gutter);
+  margin: 0 auto;
+  overflow-x: clip;
+  overflow-wrap: break-word;   // a long ID or address wraps instead of widening the page
+
+  // Media never widens the page, whatever size it was uploaded at.
+  :where(img, video, iframe, canvas) {
+    max-width: 100%;
+  }
+
+  :where(img, video) {
+    height: auto;
+  }
+}
+
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--craftadmin-footer-height);
+  // The band spans the page; its text lines up with the content column, which
+  // is centred once the screen is wider than --craftadmin-content-max.
+  padding: .5rem max(var(--craftadmin-gutter), calc((100% - var(--craftadmin-content-max)) / 2 + var(--craftadmin-gutter)));
+  font-size: $small-font-size;
+  color: var(--bs-secondary-color);
+  background: var(--craftadmin-band);
+  border-top: 1px solid var(--bs-border-color);
+}
+
+// Behind the drawer. Inserted by craftadmin.js.
+.app-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: $zindex-fixed + 4;
+  visibility: hidden;
+  background: rgba(0, 0, 0, .5);
+  opacity: 0;
+  transition: opacity .2s ease, visibility .2s ease;
+}
+
+@include media-breakpoint-down(lg) {
+  [data-drawer="open"] {
+    overflow: hidden;
+
+    .app-scrim {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-main,
+  .app-sidebar,
+  .app-scrim {
+    transition: none;
+  }
+}

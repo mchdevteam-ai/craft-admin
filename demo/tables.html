@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tables · CraftAdmin</title>
+  <link rel="icon" href="../dist/img/favicon.svg">
+  <link rel="stylesheet" href="../dist/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../dist/css/craftadmin.min.css">
+  <!-- In the head on purpose: it restores the theme and sidebar before first paint. -->
+  <script src="../dist/js/craftadmin.min.js"></script>
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Main navigation">
+    <div class="sidebar-head">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-mark">C</span>
+        <span class="brand-text">
+          <span class="brand-name">CraftAdmin</span>
+          <span class="brand-sub">Dashboard kit</span>
+        </span>
+      </a>
+      <button class="btn-icon sidebar-close" type="button" data-craftadmin-toggle="sidebar" aria-label="Close navigation">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-heading">Overview</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="index.html"><i class="bi bi-speedometer2"></i><span class="sidebar-text">Dashboard</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Interface</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="cards.html"><i class="bi bi-window-stack"></i><span class="sidebar-text">Cards and tiles</span></a></li>
+        <li><a class="sidebar-link active" href="tables.html" aria-current="page"><i class="bi bi-table"></i><span class="sidebar-text">Tables</span></a></li>
+        <li><a class="sidebar-link" href="forms.html"><i class="bi bi-ui-checks"></i><span class="sidebar-text">Forms</span></a></li>
+        <li><a class="sidebar-link" href="components.html"><i class="bi bi-grid"></i><span class="sidebar-text">Components</span><span class="sidebar-badge">18</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Pages</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="themes.html"><i class="bi bi-palette"></i><span class="sidebar-text">Themes</span></a></li>
+        <li><a class="sidebar-link" href="starter.html"><i class="bi bi-file-earmark"></i><span class="sidebar-text">Starter page</span></a></li>
+        <li>
+          <a class="sidebar-link" href="#menu-sign-in" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-sign-in">
+            <i class="bi bi-box-arrow-in-right"></i><span class="sidebar-text">Sign-in pages</span><i class="bi bi-chevron-down sidebar-caret"></i>
+          </a>
+          <ul class="sidebar-menu sidebar-submenu collapse" id="menu-sign-in">
+            <li><a class="sidebar-link" href="sign-in-card.html"><span class="sidebar-text">Split card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in-simple.html"><span class="sidebar-text">Single card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in.html"><span class="sidebar-text">Two panels</span></a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="sidebar-heading">Documentation</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="docs-start.html"><i class="bi bi-rocket-takeoff"></i><span class="sidebar-text">Getting started</span></a></li>
+        <li><a class="sidebar-link" href="docs-layout.html"><i class="bi bi-layout-sidebar-inset"></i><span class="sidebar-text">Layout</span></a></li>
+        <li><a class="sidebar-link" href="docs-javascript.html"><i class="bi bi-braces"></i><span class="sidebar-text">JavaScript</span></a></li>
+        <li><a class="sidebar-link" href="docs-customise.html"><i class="bi bi-sliders"></i><span class="sidebar-text">Customising</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="sidebar-btn" type="button" data-craftadmin-toggle="theme" title="Switch theme">
+        <i class="bi bi-circle-half"></i><span>Switch theme</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="btn-icon" type="button" data-craftadmin-toggle="sidebar" aria-controls="app-sidebar" aria-label="Toggle navigation">
+        <i class="bi bi-layout-sidebar"></i>
+      </button>
+
+      <form class="topbar-content" role="search">
+        <div class="input-group" style="max-width: 20rem">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+        </div>
+      </form>
+
+      <div class="topbar-actions">
+        <span class="topbar-chip" title="All services are running">
+          <i class="bi bi-shield-check text-success"></i><span>All systems working</span>
+        </span>
+
+        <div class="dropdown">
+          <button class="btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 unread">
+            <i class="bi bi-bell"></i><span class="btn-icon-badge">3</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-menu-wide">
+            <h6 class="dropdown-header">Notifications</h6>
+            <a class="dropdown-item menu-row" href="#"><strong>Comment added on ITEM-0388</strong><small>Team C · 12 minutes ago</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Weekly summary is ready</strong><small>Today, 08:00</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Upload complete: ITEM-0412</strong><small>Yesterday</small></a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <span class="avatar">DU</span>
+            <span class="user-text">
+              <span class="user-name">Demo User</span>
+              <span class="user-role">Admin</span>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end user-menu">
+            <h6 class="dropdown-header">Theme</h6>
+            <div class="px-3 pb-2">
+              <div class="btn-group w-100" role="group" aria-label="Theme">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="default">Default</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="light">Light</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="dark">Dark</button>
+              </div>
+            </div>
+            <a class="dropdown-item" href="themes.html"><i class="bi bi-palette me-2"></i>More themes</a>
+            <hr class="dropdown-divider">
+            <a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a>
+            <a class="dropdown-item" href="sign-in-card.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Tables</h1>
+          <p class="page-sub">A filter bar, a list with status and paging, and the two header variants.</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-outline-secondary" href="#"><i class="bi bi-download"></i>Download CSV</a>
+        </div>
+      </div>
+
+      <form class="filter-bar">
+        <div class="filter-field">
+          <label class="form-label" for="f-team">Team</label>
+          <select class="form-select" id="f-team">
+            <option>All teams</option><option>Team A</option><option>Team B</option><option>Team C</option><option>Team D</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label class="form-label" for="f-stage">Stage</label>
+          <select class="form-select" id="f-stage">
+            <option>All stages</option><option>Intake</option><option>Review</option><option>Approval</option><option>Delivery</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label class="form-label" for="f-from">From</label>
+          <input class="form-control" id="f-from" type="date">
+        </div>
+        <div class="filter-field">
+          <label class="form-label" for="f-to">To</label>
+          <input class="form-control" id="f-to" type="date">
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-outline-secondary" type="reset">Reset</button>
+          <button class="btn btn-primary" type="submit">Apply</button>
+        </div>
+      </form>
+      <details class="demo-code">
+        <summary><i class="bi bi-code-slash"></i>Code</summary>
+        <div class="demo-code-body">
+          <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;form class="filter-bar"&gt;
+  &lt;div class="filter-field"&gt;
+    &lt;label class="form-label" for="f-team"&gt;Team&lt;/label&gt;
+    &lt;select class="form-select" id="f-team"&gt;
+      &lt;option&gt;All teams&lt;/option&gt;&lt;option&gt;Team A&lt;/option&gt;&lt;option&gt;Team B&lt;/option&gt;&lt;option&gt;Team C&lt;/option&gt;&lt;option&gt;Team D&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="filter-field"&gt;
+    &lt;label class="form-label" for="f-stage"&gt;Stage&lt;/label&gt;
+    &lt;select class="form-select" id="f-stage"&gt;
+      &lt;option&gt;All stages&lt;/option&gt;&lt;option&gt;Intake&lt;/option&gt;&lt;option&gt;Review&lt;/option&gt;&lt;option&gt;Approval&lt;/option&gt;&lt;option&gt;Delivery&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/div&gt;
+  &lt;div class="filter-field"&gt;
+    &lt;label class="form-label" for="f-from"&gt;From&lt;/label&gt;
+    &lt;input class="form-control" id="f-from" type="date"&gt;
+  &lt;/div&gt;
+  &lt;div class="filter-field"&gt;
+    &lt;label class="form-label" for="f-to"&gt;To&lt;/label&gt;
+    &lt;input class="form-control" id="f-to" type="date"&gt;
+  &lt;/div&gt;
+  &lt;div class="filter-actions"&gt;
+    &lt;button class="btn btn-outline-secondary" type="reset"&gt;Reset&lt;/button&gt;
+    &lt;button class="btn btn-primary" type="submit"&gt;Apply&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+        </div>
+      </details>
+
+      <div class="card mb-4">
+        <div class="card-header card-header-split">
+          <span>Task list</span>
+          <span class="text-body-secondary small fw-normal">Showing 1 to 6 of 214</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-card table-striped table-hover align-middle text-nowrap">
+            <thead>
+              <tr><th>Item</th><th>Team</th><th>Stage</th><th class="sortable" aria-sort="ascending"><button type="button">Due date</button></th><th class="sortable num"><button type="button">Days left</button></th><th>Status</th><th><span class="visually-hidden">Actions</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a href="#">ITEM-0412</a></td><td>Team A</td><td>Approval</td><td>21 Nov 2026</td><td class="num">5</td><td><span class="status status-warning">Due soon</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0409</a></td><td>Team B</td><td>Delivery</td><td>28 Nov 2026</td><td class="num">12</td><td><span class="status status-info">Scheduled</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0398</a></td><td>Team C</td><td>Closure</td><td>14 Nov 2026</td><td class="num">-2</td><td><span class="status status-danger">Overdue</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0391</a></td><td>Team A</td><td>Approval</td><td>02 Dec 2026</td><td class="num">16</td><td><span class="status status-success">Complete</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0388</a></td><td>Team D</td><td>Delivery</td><td>05 Dec 2026</td><td class="num">19</td><td><span class="status status-info">Scheduled</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+              <tr><td><a href="#">ITEM-0377</a></td><td>Team B</td><td>Review</td><td>09 Dec 2026</td><td class="num">23</td><td><span class="status">Not started</span></td><td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer d-flex justify-content-end">
+          <nav aria-label="Task list pages">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+              <li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+          </nav>
+        </div>
+        <details class="demo-code">
+          <summary><i class="bi bi-code-slash"></i>Code</summary>
+          <div class="demo-code-body">
+            <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="table-responsive"&gt;
+  &lt;table class="table table-card table-striped table-hover align-middle text-nowrap"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Team&lt;/th&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th class="sortable" aria-sort="ascending"&gt;&lt;button type="button"&gt;Due date&lt;/button&gt;&lt;/th&gt;&lt;th class="sortable num"&gt;&lt;button type="button"&gt;Days left&lt;/button&gt;&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;&lt;span class="visually-hidden"&gt;Actions&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;ITEM-0412&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Team A&lt;/td&gt;&lt;td&gt;Approval&lt;/td&gt;&lt;td&gt;21 Nov 2026&lt;/td&gt;&lt;td class="num"&gt;5&lt;/td&gt;&lt;td&gt;&lt;span class="status status-warning"&gt;Due soon&lt;/span&gt;&lt;/td&gt;&lt;td class="text-end"&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;ITEM-0409&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Team B&lt;/td&gt;&lt;td&gt;Delivery&lt;/td&gt;&lt;td&gt;28 Nov 2026&lt;/td&gt;&lt;td class="num"&gt;12&lt;/td&gt;&lt;td&gt;&lt;span class="status status-info"&gt;Scheduled&lt;/span&gt;&lt;/td&gt;&lt;td class="text-end"&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;ITEM-0398&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Team C&lt;/td&gt;&lt;td&gt;Closure&lt;/td&gt;&lt;td&gt;14 Nov 2026&lt;/td&gt;&lt;td class="num"&gt;-2&lt;/td&gt;&lt;td&gt;&lt;span class="status status-danger"&gt;Overdue&lt;/span&gt;&lt;/td&gt;&lt;td class="text-end"&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;ITEM-0391&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Team A&lt;/td&gt;&lt;td&gt;Approval&lt;/td&gt;&lt;td&gt;02 Dec 2026&lt;/td&gt;&lt;td class="num"&gt;16&lt;/td&gt;&lt;td&gt;&lt;span class="status status-success"&gt;Complete&lt;/span&gt;&lt;/td&gt;&lt;td class="text-end"&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;ITEM-0388&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Team D&lt;/td&gt;&lt;td&gt;Delivery&lt;/td&gt;&lt;td&gt;05 Dec 2026&lt;/td&gt;&lt;td class="num"&gt;19&lt;/td&gt;&lt;td&gt;&lt;span class="status status-info"&gt;Scheduled&lt;/span&gt;&lt;/td&gt;&lt;td class="text-end"&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;ITEM-0377&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Team B&lt;/td&gt;&lt;td&gt;Review&lt;/td&gt;&lt;td&gt;09 Dec 2026&lt;/td&gt;&lt;td class="num"&gt;23&lt;/td&gt;&lt;td&gt;&lt;span class="status"&gt;Not started&lt;/span&gt;&lt;/td&gt;&lt;td class="text-end"&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+&lt;div class="card-footer d-flex justify-content-end"&gt;
+  &lt;nav aria-label="Task list pages"&gt;
+    &lt;ul class="pagination pagination-sm mb-0"&gt;
+      &lt;li class="page-item disabled"&gt;&lt;a class="page-link" href="#"&gt;Previous&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="page-item active" aria-current="page"&gt;&lt;a class="page-link" href="#"&gt;1&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;2&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;3&lt;/a&gt;&lt;/li&gt;
+      &lt;li class="page-item"&gt;&lt;a class="page-link" href="#"&gt;Next&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+          </div>
+        </details>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Brand header <code class="fw-normal">.table-brand</code></div>
+            <div class="table-responsive">
+              <table class="table table-card table-brand text-nowrap">
+                <thead>
+                  <tr><th>Stage</th><th class="num">Expected</th><th class="num">Complete</th><th class="num">Rate</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Intake</td><td class="num">3,120</td><td class="num">3,120</td><td class="num">100%</td></tr>
+                  <tr><td>Review</td><td class="num">3,120</td><td class="num">3,094</td><td class="num">99.2%</td></tr>
+                  <tr><td>Approval</td><td class="num">2,870</td><td class="num">2,701</td><td class="num">94.1%</td></tr>
+                  <tr><td>Delivery</td><td class="num">2,370</td><td class="num">2,098</td><td class="num">88.5%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <details class="demo-code">
+              <summary><i class="bi bi-code-slash"></i>Code</summary>
+              <div class="demo-code-body">
+                <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="table-responsive"&gt;
+  &lt;table class="table table-card table-brand text-nowrap"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th class="num"&gt;Expected&lt;/th&gt;&lt;th class="num"&gt;Complete&lt;/th&gt;&lt;th class="num"&gt;Rate&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Intake&lt;/td&gt;&lt;td class="num"&gt;3,120&lt;/td&gt;&lt;td class="num"&gt;3,120&lt;/td&gt;&lt;td class="num"&gt;100%&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Review&lt;/td&gt;&lt;td class="num"&gt;3,120&lt;/td&gt;&lt;td class="num"&gt;3,094&lt;/td&gt;&lt;td class="num"&gt;99.2%&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Approval&lt;/td&gt;&lt;td class="num"&gt;2,870&lt;/td&gt;&lt;td class="num"&gt;2,701&lt;/td&gt;&lt;td class="num"&gt;94.1%&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Delivery&lt;/td&gt;&lt;td class="num"&gt;2,370&lt;/td&gt;&lt;td class="num"&gt;2,098&lt;/td&gt;&lt;td class="num"&gt;88.5%&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="col-xl-6">
+          <div class="card h-100">
+            <div class="card-header">Sticky header <code class="fw-normal">.table-sticky</code></div>
+            <div class="table-responsive" style="max-height: 13.5rem">
+              <table class="table table-card table-sticky text-nowrap">
+                <thead>
+                  <tr><th>Week</th><th class="num">Team A</th><th class="num">Team B</th><th class="num">Team C</th><th class="num">Team D</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Week 46</td><td class="num">21</td><td class="num">18</td><td class="num">17</td><td class="num">12</td></tr>
+                  <tr><td>Week 45</td><td class="num">24</td><td class="num">16</td><td class="num">19</td><td class="num">14</td></tr>
+                  <tr><td>Week 44</td><td class="num">19</td><td class="num">20</td><td class="num">15</td><td class="num">11</td></tr>
+                  <tr><td>Week 43</td><td class="num">22</td><td class="num">17</td><td class="num">18</td><td class="num">13</td></tr>
+                  <tr><td>Week 42</td><td class="num">26</td><td class="num">19</td><td class="num">16</td><td class="num">15</td></tr>
+                  <tr><td>Week 41</td><td class="num">20</td><td class="num">15</td><td class="num">14</td><td class="num">10</td></tr>
+                  <tr><td>Week 40</td><td class="num">23</td><td class="num">18</td><td class="num">17</td><td class="num">12</td></tr>
+                  <tr><td>Week 39</td><td class="num">18</td><td class="num">14</td><td class="num">13</td><td class="num">9</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <details class="demo-code">
+              <summary><i class="bi bi-code-slash"></i>Code</summary>
+              <div class="demo-code-body">
+                <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="table-responsive" style="max-height: 13.5rem"&gt;
+  &lt;table class="table table-card table-sticky text-nowrap"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Week&lt;/th&gt;&lt;th class="num"&gt;Team A&lt;/th&gt;&lt;th class="num"&gt;Team B&lt;/th&gt;&lt;th class="num"&gt;Team C&lt;/th&gt;&lt;th class="num"&gt;Team D&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Week 46&lt;/td&gt;&lt;td class="num"&gt;21&lt;/td&gt;&lt;td class="num"&gt;18&lt;/td&gt;&lt;td class="num"&gt;17&lt;/td&gt;&lt;td class="num"&gt;12&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Week 45&lt;/td&gt;&lt;td class="num"&gt;24&lt;/td&gt;&lt;td class="num"&gt;16&lt;/td&gt;&lt;td class="num"&gt;19&lt;/td&gt;&lt;td class="num"&gt;14&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Week 44&lt;/td&gt;&lt;td class="num"&gt;19&lt;/td&gt;&lt;td class="num"&gt;20&lt;/td&gt;&lt;td class="num"&gt;15&lt;/td&gt;&lt;td class="num"&gt;11&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Week 43&lt;/td&gt;&lt;td class="num"&gt;22&lt;/td&gt;&lt;td class="num"&gt;17&lt;/td&gt;&lt;td class="num"&gt;18&lt;/td&gt;&lt;td class="num"&gt;13&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Week 42&lt;/td&gt;&lt;td class="num"&gt;26&lt;/td&gt;&lt;td class="num"&gt;19&lt;/td&gt;&lt;td class="num"&gt;16&lt;/td&gt;&lt;td class="num"&gt;15&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Week 41&lt;/td&gt;&lt;td class="num"&gt;20&lt;/td&gt;&lt;td class="num"&gt;15&lt;/td&gt;&lt;td class="num"&gt;14&lt;/td&gt;&lt;td class="num"&gt;10&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Week 40&lt;/td&gt;&lt;td class="num"&gt;23&lt;/td&gt;&lt;td class="num"&gt;18&lt;/td&gt;&lt;td class="num"&gt;17&lt;/td&gt;&lt;td class="num"&gt;12&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Week 39&lt;/td&gt;&lt;td class="num"&gt;18&lt;/td&gt;&lt;td class="num"&gt;14&lt;/td&gt;&lt;td class="num"&gt;13&lt;/td&gt;&lt;td class="num"&gt;9&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header card-header-split">
+              <span>Completion matrix <code class="fw-normal">.table-navy</code> <code class="fw-normal">.table-sticky-col</code> <code class="fw-normal">.heat</code></span>
+              <span class="heat-legend">
+                Lower
+                <span class="heat heat-1"></span><span class="heat heat-2"></span><span class="heat heat-3"></span><span class="heat heat-4"></span><span class="heat heat-5"></span>
+                Higher
+              </span>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-card table-navy table-sticky-col align-middle text-nowrap">
+                <thead>
+                  <tr><th>Stage</th><th>Team A</th><th>Team B</th><th>Team C</th><th>Team D</th><th>All teams</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Intake</td><td><span class="heat heat-5">100%</span></td><td><span class="heat heat-5">100%</span></td><td><span class="heat heat-5">99%</span></td><td><span class="heat heat-5">100%</span></td><td><span class="heat heat-5">100%</span></td></tr>
+                  <tr><td>Review</td><td><span class="heat heat-5">99%</span></td><td><span class="heat heat-5">98%</span></td><td><span class="heat heat-4">94%</span></td><td><span class="heat heat-5">97%</span></td><td><span class="heat heat-5">97%</span></td></tr>
+                  <tr><td>Approval</td><td><span class="heat heat-4">95%</span></td><td><span class="heat heat-4">91%</span></td><td><span class="heat heat-3">84%</span></td><td><span class="heat heat-4">90%</span></td><td><span class="heat heat-4">90%</span></td></tr>
+                  <tr><td>Delivery</td><td><span class="heat heat-4">92%</span></td><td><span class="heat heat-3">86%</span></td><td><span class="heat heat-2">71%</span></td><td><span class="heat heat-3">82%</span></td><td><span class="heat heat-3">83%</span></td></tr>
+                  <tr><td>Closure</td><td><span class="heat heat-3">81%</span></td><td><span class="heat heat-2">74%</span></td><td><span class="heat heat-1">58%</span></td><td><span class="heat heat-2">69%</span></td><td><span class="heat heat-2">71%</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <details class="demo-code">
+              <summary><i class="bi bi-code-slash"></i>Code</summary>
+              <div class="demo-code-body">
+                <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="table-responsive"&gt;
+  &lt;table class="table table-card table-navy table-sticky-col align-middle text-nowrap"&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th&gt;Team A&lt;/th&gt;&lt;th&gt;Team B&lt;/th&gt;&lt;th&gt;Team C&lt;/th&gt;&lt;th&gt;Team D&lt;/th&gt;&lt;th&gt;All teams&lt;/th&gt;&lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;&lt;td&gt;Intake&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;100%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;100%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;99%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;100%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;100%&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Review&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;99%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;98%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-4"&gt;94%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;97%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-5"&gt;97%&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Approval&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-4"&gt;95%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-4"&gt;91%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-3"&gt;84%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-4"&gt;90%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-4"&gt;90%&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Delivery&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-4"&gt;92%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-3"&gt;86%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-2"&gt;71%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-3"&gt;82%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-3"&gt;83%&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;Closure&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-3"&gt;81%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-2"&gt;74%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-1"&gt;58%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-2"&gt;69%&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class="heat heat-2"&gt;71%&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>CraftAdmin · Built and maintained by the MCH THSTI team.</span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="../dist/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

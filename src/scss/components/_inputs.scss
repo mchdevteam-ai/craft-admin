@@ -1,0 +1,90 @@
+// Inputs Bootstrap does not have: a drop zone, a one-time code, a chip.
+
+// File drop zone. The file input covers the whole zone, so clicking and
+// dropping both work with no script:
+//   <label class="dropzone">
+//     <input type="file" multiple>
+//     <i class="bi bi-cloud-arrow-up"></i>
+//     <strong>Drop files here</strong>
+//     <span>or click to choose files</span>
+//   </label>
+// Add .dragover from your own script for a drag highlight.
+.dropzone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  align-items: center;
+  padding: 2rem 1rem;
+  color: var(--bs-secondary-color);
+  text-align: center;
+  cursor: pointer;
+  background: var(--bs-tertiary-bg);
+  border: 2px dashed var(--bs-border-color);
+  @include border-radius($border-radius-lg);
+  transition: border-color .12s ease, background-color .12s ease;
+
+  > input[type="file"] {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    opacity: 0;
+  }
+
+  > .bi {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  > strong {
+    color: var(--bs-body-color);
+  }
+
+  &:hover,
+  &:focus-within,
+  &.dragover {
+    background: var(--bs-primary-bg-subtle);
+    border-color: var(--craftadmin-maroon);
+  }
+}
+
+// One-time code: one box per digit.
+//   <div class="otp"><input class="form-control" inputmode="numeric" maxlength="1" aria-label="Digit 1"> ...
+.otp {
+  display: flex;
+  gap: .5rem;
+
+  > .form-control {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 2.875rem;
+    height: 3.375rem;
+    padding: 0;
+    font-family: $headings-font-family;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+// A selected filter or tag, with an optional remove button:
+//   <span class="chip">Team A <button class="btn-close" type="button" aria-label="Remove Team A"></button></span>
+.chip {
+  display: inline-flex;
+  gap: .375rem;
+  align-items: center;
+  padding: .1875rem .625rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  background: var(--bs-secondary-bg);
+  border: 1px solid var(--bs-border-color);
+  @include border-radius();
+
+  > .btn-close {
+    width: .5rem;
+    height: .5rem;
+    padding: .125rem;
+  }
+}

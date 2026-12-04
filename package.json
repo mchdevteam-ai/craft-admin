@@ -1,0 +1,40 @@
+{
+  "name": "craftadmin",
+  "version": "1.0.0",
+  "description": "CraftAdmin: a Bootstrap 5 dashboard kit. Backend agnostic: compiled CSS, JS and plain HTML.",
+  "author": "MCH THSTI team",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "style": "dist/css/craftadmin.css",
+  "sass": "src/scss/craftadmin.scss",
+  "main": "dist/js/craftadmin.js",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "serve": "node build.mjs --serve"
+  },
+  "keywords": [
+    "bootstrap",
+    "bootstrap5",
+    "admin",
+    "dashboard",
+    "template"
+  ],
+  "dependencies": {
+    "@fontsource/lato": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.6.2",
+    "postcss": "^8.5.33",
+    "sass": "^1.108.2",
+    "terser": "^5.51.2"
+  }
+}

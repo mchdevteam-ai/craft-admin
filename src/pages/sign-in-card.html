@@ -1,0 +1,62 @@
+<!-- title: Sign in (split card) -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="signin">
+  <div class="signin-field" aria-hidden="true">
+    <div class="signin-glow"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <main class="signin-card signin-card-split">
+    <section class="signin-brand" aria-label="About this dashboard">
+      <img class="signin-watermark" src="../dist/img/mark.svg" alt="">
+      <div>
+        <img class="signin-logo" src="../dist/img/favicon.svg" alt="">
+        <div class="signin-eyebrow">Welcome back</div>
+        <h1 class="signin-title">Admin Dashboard</h1>
+        <p class="signin-tag">One or two lines on what this dashboard is for and who it serves.</p>
+      </div>
+      <div class="signin-brand-foot">Your organisation</div>
+    </section>
+
+    <section class="signin-form" aria-label="Sign in">
+      <h2 class="signin-heading">Sign in</h2>
+      <p class="signin-note">Enter your credentials to continue.</p>
+
+      <!-- Shown by your backend when sign-in fails:
+      <div class="alert alert-danger d-flex gap-2" role="alert"><i class="bi bi-exclamation-circle"></i><div>Wrong user ID or password.</div></div>
+      -->
+
+      <form class="d-grid gap-3" action="index.html" data-craftadmin-signing="#signing">
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-person"></i></span>
+          <input class="form-control" id="username" name="username" type="text" placeholder="User ID" aria-label="User ID"
+                 autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+        </div>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input class="form-control" id="password" name="password" type="password" placeholder="Password" aria-label="Password"
+                 autocomplete="current-password" required>
+          <button class="input-group-text" type="button" data-craftadmin-toggle="password" data-craftadmin-target="#password" aria-label="Show password">
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in<i class="bi bi-arrow-right"></i></button>
+      </form>
+
+      <div class="signin-form-foot"><i class="bi bi-shield-check"></i><span>© Your organisation 2026</span></div>
+    </section>
+  </main>
+
+  <footer class="signin-foot">Your organisation name</footer>
+
+  <div class="signing" id="signing" role="status" aria-live="polite" aria-hidden="true">
+    <strong class="signing-name"><img src="../dist/img/favicon.svg" alt="">CraftAdmin</strong>
+    <p>Signing in…</p>
+    <div class="signing-bar"><i></i></div>
+    <span class="signing-pct">0%</span>
+  </div>
+</body>
+</html>

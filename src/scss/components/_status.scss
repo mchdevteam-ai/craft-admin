@@ -1,0 +1,38 @@
+// Status pill: a dot and a word, never colour alone.
+//
+//   <span class="status status-success">Complete</span>
+//
+// Colours come from Bootstrap's subtle/emphasis pairs, so they follow the
+// theme. This is the one place in the kit a full pill radius is used.
+
+.status {
+  --craftadmin-status-bg: var(--bs-secondary-bg);
+  --craftadmin-status-color: var(--bs-secondary-color);
+
+  display: inline-flex;
+  gap: .375rem;
+  align-items: center;
+  padding: .125rem .625rem .125rem .5rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--craftadmin-status-color);
+  white-space: nowrap;
+  background: var(--craftadmin-status-bg);
+  @include border-radius($border-radius-pill);
+
+  &::before {
+    width: 7px;
+    height: 7px;
+    content: "";
+    background: currentcolor;
+    @include border-radius(50%);
+  }
+}
+
+@each $name in (success, warning, danger, info) {
+  .status-#{$name} {
+    --craftadmin-status-bg: var(--bs-#{$name}-bg-subtle);
+    --craftadmin-status-color: var(--bs-#{$name}-text-emphasis);
+  }
+}

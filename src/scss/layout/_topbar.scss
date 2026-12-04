@@ -1,0 +1,154 @@
+// Topbar: a light band with the signature gradient as a 2px rule along its
+// foot. That rule is the one place on a page the gradient appears by default.
+
+.app-topbar {
+  position: sticky;
+  top: 0;
+  z-index: $zindex-sticky;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  align-items: center;
+  min-height: var(--craftadmin-topbar-height);
+  padding: .5rem var(--craftadmin-gutter) .5rem .75rem;
+  background: var(--craftadmin-gradient) bottom left / 100% 2px no-repeat, var(--craftadmin-band);
+}
+
+// The middle of the bar, for a search box or the filters that scope every
+// page. It takes the room that is left and gives it up first.
+.topbar-content {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  min-width: 0;
+}
+
+// Below md there is no room beside the toggle and the actions, so the slot
+// takes a row of its own under them and its controls share that row.
+// To drop it on phones instead, add Bootstrap's `d-none d-md-flex`.
+@include media-breakpoint-down(md) {
+  .topbar-content {
+    flex: 1 0 100%;
+    order: 1;
+
+    > * {
+      flex: 1 1 8rem;
+      max-width: none !important;
+    }
+  }
+}
+
+// On a short screen (a phone held sideways) a pinned bar would take a third
+// of the height, so it scrolls away with the page instead.
+@media (max-height: 480px) {
+  .app-topbar {
+    position: static;
+  }
+}
+
+// Pushed to the right edge: chips, notifications, the profile menu.
+.topbar-actions {
+  display: flex;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: .5rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+// A small read-only fact in the topbar: when data was last updated, service status.
+.topbar-chip {
+  display: inline-flex;
+  gap: .375rem;
+  align-items: center;
+  height: 38px;
+  padding: 0 .625rem;
+  font-size: .875rem;
+  font-weight: 700;
+  color: var(--bs-secondary-color);
+  white-space: nowrap;
+  background: var(--craftadmin-surface);
+  border: 1px solid var(--bs-border-color);
+  @include border-radius($border-radius-lg);
+}
+
+// ---- profile button and its menu (a Bootstrap dropdown) ---------------------
+
+.user-btn {
+  display: flex;
+  gap: .625rem;
+  align-items: center;
+  height: 38px;
+  padding: 0 .625rem 0 .3125rem;
+  color: var(--bs-secondary-color);
+  background: none;
+  border: 1px solid transparent;
+  @include border-radius($border-radius-lg);
+  transition: background-color .12s ease, border-color .12s ease;
+
+  &:hover,
+  &.show {
+    background: var(--craftadmin-surface);
+    border-color: var(--bs-border-color);
+  }
+
+  > .bi {
+    font-size: .75rem;
+  }
+}
+
+.avatar {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  font-family: $headings-font-family;
+  font-size: .75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--craftadmin-maroon);
+  @include border-radius($border-radius-pill);
+}
+
+.user-text {
+  display: grid;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.user-name {
+  font-family: $headings-font-family;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--bs-heading-color);
+}
+
+.user-role {
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.user-menu {
+  min-width: 17rem;
+  box-shadow: $box-shadow-lg;
+}
+
+// On a narrow topbar the avatar alone identifies the user, and chips keep
+// their icon but give up their words.
+@include media-breakpoint-down(md) {
+  .user-text,
+  .user-btn > .bi,
+  .topbar-chip > span {
+    display: none;
+  }
+
+  .user-btn {
+    padding: 0 .3125rem;
+  }
+}

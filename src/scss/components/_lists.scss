@@ -1,0 +1,126 @@
+// Lists: label/value details, tick lists, an activity feed.
+
+// Label and value pairs, for one item's details:
+//   <dl class="detail-list"><dt>Team</dt><dd>Team A</dd> ...</dl>
+.detail-list {
+  display: grid;
+  grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr);
+  gap: .5rem 1.5rem;
+  margin: 0;
+
+  > dt {
+    align-self: baseline;
+    font-size: .8125rem;
+    font-weight: 700;
+    color: var(--bs-secondary-color);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  > dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@include media-breakpoint-down(sm) {
+  .detail-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+
+    > dd {
+      margin-bottom: .75rem;
+    }
+  }
+}
+
+// A list of things that are true or done:
+//   <ul class="tick-list"><li>Details confirmed</li> ...</ul>
+.tick-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  > li {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+
+  > li + li {
+    margin-top: .375rem;
+  }
+
+  > li::before {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--bs-success-text-emphasis);
+    content: "\2713";
+  }
+}
+
+// What happened, newest first:
+//   <ol class="feed">
+//     <li class="feed-item">
+//       <time class="feed-time">09:12</time>
+//       <div>Six files uploaded for <strong>ITEM-0412</strong></div>
+//     </li>
+//   </ol>
+.feed {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.feed-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 1.75rem;
+  padding-bottom: 1rem;
+
+  // the line, and the dot on it
+  &::before {
+    position: absolute;
+    top: .5rem;
+    bottom: -.5rem;
+    left: calc(4.5rem + .875rem);
+    width: 1px;
+    content: "";
+    background: var(--bs-border-color);
+  }
+
+  &::after {
+    position: absolute;
+    top: .5rem;
+    left: calc(4.5rem + .875rem - 4px);
+    width: 9px;
+    height: 9px;
+    content: "";
+    background: var(--craftadmin-surface);
+    border: 2px solid var(--bs-secondary-color);
+    @include border-radius(50%);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  // The newest line is the one that gets the weight.
+  &:first-child::after {
+    background: var(--craftadmin-maroon);
+    border-color: var(--craftadmin-maroon);
+  }
+}
+
+.feed-time {
+  font-size: $small-font-size;
+  font-variant-numeric: tabular-nums;
+  color: var(--bs-secondary-color);
+  text-align: right;
+  white-space: nowrap;
+}

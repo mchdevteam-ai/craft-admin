@@ -1,0 +1,165 @@
+<!-- title: Getting started -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Getting started</h1>
+          <p class="page-sub">From an empty project to a working dashboard page in three steps.</p>
+        </div>
+      </div>
+
+      <div class="docs">
+        <div class="card">
+          <div class="card-header">What the kit is</div>
+          <div class="card-body">
+            <p>A dashboard kit built on Bootstrap 5.3. It gives you the shell (sidebar, topbar, footer), three themes, and the components Bootstrap does not have.</p>
+            <p>It is compiled CSS, one small script, fonts and plain HTML. It works with Flask, Django, PHP, Laravel, Node, .NET, Java or static files. You need nothing installed to use it, and nothing is loaded from the internet.</p>
+          </div>
+        </div>
+
+        <div class="card" id="install">
+          <div class="card-header">Step 1: copy the <code class="fw-normal">dist</code> folder</div>
+          <div class="card-body">
+            <p>Copy <code>dist/</code> into the place your project serves static files from, under any name. For example:</p>
+            <!-- code -->
+            your-project/
+              static/
+                craftadmin/        the dist folder, renamed
+                  css/
+                  js/
+                  fonts/
+                  img/
+                  vendor/
+            <!-- /code -->
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>File</th><th>What it is</th></tr></thead>
+                <tbody>
+                  <tr><td><code>css/craftadmin.min.css</code></td><td>Bootstrap 5.3 in the house style, plus the shell and the kit's components. Do not also load Bootstrap's own CSS.</td></tr>
+                  <tr><td><code>js/craftadmin.min.js</code></td><td>Theme switching, sidebar collapse and the mobile drawer. No dependencies.</td></tr>
+                  <tr><td><code>vendor/bootstrap/</code></td><td>Bootstrap's JavaScript: dropdowns, modals, collapse, tabs, toasts.</td></tr>
+                  <tr><td><code>vendor/bootstrap-icons/</code></td><td>The icon font used in the examples. Optional: any icon set works.</td></tr>
+                  <tr><td><code>fonts/</code></td><td>Montserrat and Lato, served from your own project.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="include">
+          <div class="card-header">Step 2: include the files</div>
+          <div class="card-body">
+            <p>Three lines in the <code>&lt;head&gt;</code> and one before <code>&lt;/body&gt;</code>. Change the path to where you put the folder.</p>
+            <!-- code -->
+            <head>
+              <meta charset="utf-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <title>My dashboard</title>
+              <link rel="stylesheet" href="/static/craftadmin/vendor/bootstrap-icons/bootstrap-icons.min.css">
+              <link rel="stylesheet" href="/static/craftadmin/css/craftadmin.min.css">
+              <script src="/static/craftadmin/js/craftadmin.min.js"></script>
+            </head>
+            <body class="app">
+              ...
+              <script src="/static/craftadmin/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+            </body>
+            <!-- /code -->
+            <div class="alert alert-info d-flex gap-2" role="alert">
+              <i class="bi bi-info-circle"></i>
+              <div>Keep <code>craftadmin.min.js</code> in the <code>&lt;head&gt;</code>, without <code>defer</code>. It restores the saved theme and sidebar state before the page is drawn, so nothing flashes.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="first-page">
+          <div class="card-header">Step 3: start from the starter page</div>
+          <div class="card-body">
+            <p>Copy <code>demo/starter.html</code> as your base template. It is the complete shell with an empty content area. Then:</p>
+            <ol class="docs-steps">
+              <li>Fix the <code>../dist/</code> paths to match step 2.</li>
+              <li>Change the brand name and the sidebar links.</li>
+              <li>Put your page inside <code>&lt;main class="app-content"&gt;</code>. Everything there is ordinary Bootstrap 5.</li>
+            </ol>
+            <p>In a template engine, the shell goes in the base template and each page fills the content block:</p>
+            <!-- code -->
+            <main class="app-content" id="content">
+              <div class="page-head">
+                <div>
+                  <h1 class="page-title">Page title</h1>
+                  <p class="page-sub">One line about the page.</p>
+                </div>
+                <div class="page-actions">
+                  <a class="btn btn-primary" href="#">Primary action</a>
+                </div>
+              </div>
+
+              <!-- your page: Bootstrap grid, cards, tables, forms -->
+            </main>
+            <!-- /code -->
+            <p><a href="starter.html">Open the starter page</a>, or read <a href="docs-layout.html">Layout</a> for every part of the shell.</p>
+          </div>
+        </div>
+
+        <div class="card" id="components">
+          <div class="card-header">Then copy what you need</div>
+          <div class="card-body">
+            <p>Each example on the pages below has a <strong>Code</strong> panel under it with a Copy button.</p>
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Page</th><th>What is on it</th></tr></thead>
+                <tbody>
+                  <tr><td><a href="cards.html">Cards and tiles</a></td><td>Stat tiles and cards, with the coloured rule on the top or the left edge.</td></tr>
+                  <tr><td><a href="tables.html">Tables</a></td><td>Filter bar, list with status and paging, header variants, sticky header and column, heat matrix.</td></tr>
+                  <tr><td><a href="forms.html">Forms</a></td><td>Fields, validation states, switches and choices.</td></tr>
+                  <tr><td><a href="components.html">Components</a></td><td>Buttons, status pills, lists, feed, drop zone, one-time code, chips, loaders, stepper, empty state, alerts, tabs, modal, toast.</td></tr>
+                  <tr><td><a href="sign-in-card.html">Sign-in pages</a></td><td>Three standalone layouts: split card, single card, two panels.</td></tr>
+                  <tr><td><a href="themes.html">Themes</a></td><td>The theme gallery, and how to add a theme.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3">Anything not listed is plain Bootstrap and works as documented at getbootstrap.com.</p>
+          </div>
+        </div>
+
+        <div class="card" id="credits">
+          <div class="card-header">Who builds it</div>
+          <div class="card-body">
+            <p>Built and maintained by the MCH THSTI team. This is version 1.0.0.</p>
+          </div>
+        </div>
+
+        <div class="card" id="folders">
+          <div class="card-header">What is in the repository</div>
+          <div class="card-body">
+            <!-- code -->
+            dist/          the kit: copy this into your project
+            demo/          these pages, generated from src/pages
+            src/scss/      styles: tokens, Bootstrap variables, layout, components
+            src/js/        craftadmin.js
+            src/pages/     the sources of these pages and their shared partials
+            build.mjs      the build script
+            <!-- /code -->
+            <p>You only need Node to change the kit, never to use it. See <a href="docs-customise.html">Customising</a>.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

@@ -1,0 +1,47 @@
+/*!
+ * CraftAdmin v1.0.0
+ * A Bootstrap 5 dashboard kit.
+ * Built and maintained by the MCH THSTI team.
+ * Includes Bootstrap v5.3 (MIT, https://getbootstrap.com).
+ */
+
+// 1. Brand tokens, then the Bootstrap variables they feed
+@import "bootstrap/scss/functions";
+@import "tokens";
+@import "variables";
+@import "variables-dark";
+
+// 2. Bootstrap, themed by the variables above
+@import "bootstrap/scss/bootstrap";
+
+// 3. Foundations
+@import "fonts";
+@import "root";
+@import "base";
+
+// 4. Application shell
+@import "layout/shell";
+@import "layout/sidebar";
+@import "layout/topbar";
+@import "layout/auth";
+@import "layout/signin";
+
+// 5. Components: Bootstrap's, finished in the house style, and the ones it lacks
+@import "components/buttons";
+@import "components/card";
+@import "components/stat";
+@import "components/accent";
+@import "components/page-head";
+@import "components/status";
+@import "components/table";
+@import "components/filter-bar";
+@import "components/stepper";
+@import "components/lists";
+@import "components/inputs";
+@import "components/feedback";
+@import "components/overlays";
+@import "components/empty-state";
+@import "components/theme-card";
+
+// 6. Print
+@import "print";

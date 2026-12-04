@@ -1,0 +1,41 @@
+// Base: small adjustments on top of Bootstrap's reboot.
+
+h1,
+.h1 {
+  font-weight: 700;
+}
+
+// A long run of page numbers wraps instead of pushing the page sideways.
+.pagination {
+  flex-wrap: wrap;
+  row-gap: .25rem;
+}
+
+// Figures line up in columns wherever they are compared.
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+// On a dark ground the brand colours are too deep to read as text, so the
+// text and outline uses are lifted. Fills (buttons, badges) keep the brand.
+@include color-mode(dark) {
+  .text-primary { color: $craftadmin-maroon-on-dark !important; }
+  .text-info    { color: $craftadmin-navy-on-dark !important; }
+
+  .btn-outline-primary {
+    --bs-btn-color: #{$craftadmin-maroon-on-dark};
+    --bs-btn-border-color: #{$craftadmin-maroon-on-dark};
+  }
+
+  .btn-outline-info {
+    --bs-btn-color: #{$craftadmin-navy-on-dark};
+    --bs-btn-border-color: #{$craftadmin-navy-on-dark};
+  }
+
+  .btn-outline-secondary {
+    --bs-btn-color: var(--bs-body-color);
+    --bs-btn-border-color: var(--bs-border-color);
+  }
+}

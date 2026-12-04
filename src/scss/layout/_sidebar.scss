@@ -1,0 +1,330 @@
+// Navigation panel.
+// Every colour reads a --craftadmin-sidebar-* property, so a theme (or your own
+// stylesheet) re-tones the whole panel by reassigning those.
+
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: $zindex-fixed + 5;
+  display: flex;
+  flex-direction: column;
+  width: var(--craftadmin-sidebar-current);
+  overflow: hidden;
+  color: var(--craftadmin-sidebar-color);
+  background: var(--craftadmin-sidebar-wash), var(--craftadmin-sidebar-bg);
+  transition: width $shell-transition, transform $shell-transition;
+}
+
+[data-craftadmin-theme="light"] .app-sidebar,
+[data-bs-theme="dark"] .app-sidebar {
+  border-right: 1px solid var(--bs-border-color);
+}
+
+// ---- head: exactly topbar height, so its rule meets the topbar's ----------
+
+.sidebar-head {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: var(--craftadmin-topbar-height);
+  box-shadow: inset 0 -2px 0 var(--craftadmin-sidebar-border);
+}
+
+.sidebar-brand {
+  display: flex;
+  flex: 1 1 auto;
+  gap: .625rem;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  padding: 0 1rem;
+  color: var(--craftadmin-sidebar-emphasis);
+  text-decoration: none;
+
+  &:hover,
+  &:focus {
+    color: var(--craftadmin-sidebar-emphasis);
+    text-decoration: none;
+  }
+}
+
+// Either an <img class="brand-logo"> or the lettermark <span class="brand-mark">.
+.brand-logo,
+.brand-mark {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+}
+
+.brand-logo {
+  object-fit: contain;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  font-family: $headings-font-family;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  background: var(--craftadmin-maroon);
+}
+
+.brand-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: $headings-font-family;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.brand-sub {
+  font-size: .625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--craftadmin-sidebar-muted);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  white-space: nowrap;
+}
+
+// Only the drawer needs its own close button; the rail has the topbar toggle.
+.app-sidebar .sidebar-close {
+  display: none;
+  margin-right: .5rem;
+  color: var(--craftadmin-sidebar-color);
+
+  &:hover {
+    color: var(--craftadmin-sidebar-emphasis);
+    background: var(--craftadmin-sidebar-hover-bg);
+  }
+}
+
+// ---- menu ------------------------------------------------------------------
+
+.sidebar-nav {
+  flex: 1 1 auto;
+  padding: .5rem 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--craftadmin-sidebar-border) transparent;
+  scrollbar-width: thin;
+}
+
+.sidebar-heading {
+  padding: .75rem 1.25rem .25rem;
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--craftadmin-sidebar-muted);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  white-space: nowrap;
+}
+
+.sidebar-menu {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.sidebar-link {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: .375rem 1.25rem;
+  font-size: .9375rem;
+  line-height: 1.35;
+  color: var(--craftadmin-sidebar-color);
+  text-align: left;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  transition: background-color .12s ease, color .12s ease;
+
+  &:hover,
+  &:focus {
+    color: var(--craftadmin-sidebar-emphasis);
+    text-decoration: none;
+    background: var(--craftadmin-sidebar-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--craftadmin-sidebar-emphasis);
+    outline-offset: -2px;
+  }
+
+  // The active row is the one bright red on the panel. It is a solid block
+  // with bold white text, so the state never rests on colour alone.
+  &.active {
+    font-weight: 700;
+    color: #fff;
+    background: var(--craftadmin-sidebar-active-bg);
+    border-left-color: var(--craftadmin-sidebar-active-rule);
+  }
+
+  > .bi {
+    flex: 0 0 auto;
+    width: 18px;
+    font-size: 1.125rem;
+    line-height: 1;
+    text-align: center;
+  }
+}
+
+// One line per row: a long label ends in an ellipsis rather than wrapping.
+.sidebar-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-badge {
+  flex: 0 0 auto;
+  font-size: .75rem;
+  font-weight: 400;
+  opacity: .8;
+}
+
+// Collapsible group, driven by Bootstrap's collapse plugin.
+.sidebar-link > .sidebar-caret {
+  width: auto;
+  font-size: .75rem;
+  transition: transform .2s ease;
+}
+
+.sidebar-link[aria-expanded="true"] > .sidebar-caret {
+  transform: rotate(180deg);
+}
+
+.sidebar-submenu .sidebar-link {
+  min-height: 32px;
+  padding-left: 3.25rem;
+  font-size: .875rem;
+}
+
+// ---- foot ------------------------------------------------------------------
+
+.sidebar-foot {
+  display: flex;
+  flex: 0 0 auto;
+  gap: .5rem;
+  align-items: center;
+  min-height: var(--craftadmin-footer-height);
+  padding: .5rem 1rem;
+  border-top: 1px solid var(--craftadmin-sidebar-border);
+}
+
+// A quiet outlined button that takes the panel's colours.
+.sidebar-btn {
+  display: flex;
+  flex: 1 1 auto;
+  gap: .5rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: .375rem .75rem;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--craftadmin-sidebar-color);
+  text-decoration: none;
+  white-space: nowrap;
+  background: none;
+  border: 1px solid var(--craftadmin-sidebar-border);
+  @include border-radius($border-radius-lg);
+  transition: background-color .12s ease, color .12s ease;
+
+  &:hover,
+  &:focus {
+    color: var(--craftadmin-sidebar-emphasis);
+    text-decoration: none;
+    background: var(--craftadmin-sidebar-hover-bg);
+  }
+}
+
+// ---- rail: collapsed to icons (desktop only) ---------------------------------
+
+@include media-breakpoint-up(lg) {
+  [data-sidebar="rail"] {
+    .brand-text,
+    .sidebar-text,
+    .sidebar-badge,
+    .sidebar-caret,
+    .sidebar-submenu,
+    .sidebar-btn > span {
+      display: none;
+    }
+
+    .sidebar-brand {
+      justify-content: center;
+      padding: 0;
+    }
+
+    // The heading's words give way to a hairline between groups.
+    .sidebar-heading {
+      height: 1px;
+      padding: 0;
+      margin: .5rem 1rem;
+      overflow: hidden;
+      font-size: 0;
+      background: var(--craftadmin-sidebar-border);
+    }
+
+    .sidebar-link {
+      justify-content: center;
+      padding-right: 0;
+      padding-left: 0;
+      border-left-width: 0;
+    }
+
+    .sidebar-foot {
+      flex-direction: column;
+    }
+
+    .sidebar-btn {
+      width: 100%;
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+}
+
+// ---- drawer: off-canvas below lg ----------------------------------------------
+
+@include media-breakpoint-down(lg) {
+  // Never the whole screen: a strip of the page stays visible to tap closed.
+  .app-sidebar {
+    width: var(--craftadmin-sidebar-width);
+    max-width: 85vw;
+    transform: translateX(-100%);
+  }
+
+  [data-drawer="open"] .app-sidebar {
+    box-shadow: $box-shadow-lg;
+    transform: none;
+  }
+
+  .app-sidebar .sidebar-close {
+    display: grid;
+  }
+
+  // Touched, not clicked: taller rows than the desktop panel.
+  .sidebar-link {
+    min-height: 42px;
+  }
+}

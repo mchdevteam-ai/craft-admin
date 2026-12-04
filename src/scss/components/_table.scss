@@ -1,0 +1,161 @@
+// Tables: Bootstrap's table, with the house finish and a few additions.
+
+// Column headers carry the brand as a rule under ink text.
+.table > thead > tr > th {
+  font-family: $headings-font-family;
+  font-size: .8125rem;
+  white-space: nowrap;
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--craftadmin-maroon);
+}
+
+// A table that fills its card edge to edge:
+//   <div class="card"><div class="table-responsive"><table class="table table-card">
+.table-card {
+  margin-bottom: 0;
+
+  > :not(caption) > * > :first-child { padding-left: $card-spacer-x; }
+  > :not(caption) > * > :last-child  { padding-right: $card-spacer-x; }
+  > tbody > tr:last-child > *        { border-bottom-width: 0; }
+}
+
+// The signature gradient as a header band. Use it on one table per page.
+.table-brand > thead > tr {
+  background: var(--craftadmin-gradient);
+
+  > th {
+    color: #fff;
+    background: none;
+    border-bottom: 0;
+    box-shadow: none;
+  }
+}
+
+// The calmer band, for dense analytical tables.
+.table-navy > thead > tr > th {
+  color: #fff;
+  background: $craftadmin-navy;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+// The header stays while the rows scroll. Give the wrapper a max-height:
+//   <div class="table-responsive" style="max-height: 24rem">
+.table-sticky > thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--craftadmin-surface);
+}
+
+// A sticky cell must be opaque, so the gradient band becomes its middle colour.
+.table-brand.table-sticky > thead > tr > th {
+  background: $craftadmin-orange-mid;
+}
+
+.table-navy.table-sticky > thead > tr > th {
+  background: $craftadmin-navy;
+}
+
+// The first column stays while a wide table scrolls sideways.
+.table-sticky-col > * > tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--craftadmin-surface);
+}
+
+.table-sticky-col > thead > tr > :first-child {
+  z-index: 3;
+}
+
+.table-navy.table-sticky-col > thead > tr > :first-child {
+  background: $craftadmin-navy;
+}
+
+.table-brand.table-sticky-col > thead > tr > :first-child {
+  background: $craftadmin-orange;
+}
+
+// Sortable column headers. The kit styles the state; your table script (or
+// the server) does the sorting and sets aria-sort.
+//   <th class="sortable" aria-sort="ascending"><button type="button">Team</button></th>
+.table th.sortable > button {
+  display: inline-flex;
+  gap: .375rem;
+  align-items: center;
+  min-height: 1.5rem;   // a 24px target, the WCAG 2.2 minimum
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+
+  &::after {
+    content: "";
+    border-top: 5px solid currentcolor;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    opacity: .3;
+  }
+}
+
+.table th.sortable[aria-sort="ascending"] > button::after {
+  opacity: 1;
+  transform: rotate(180deg);
+}
+
+.table th.sortable[aria-sort="descending"] > button::after {
+  opacity: 1;
+}
+
+// Heat cell, for a completion matrix. One hue, light to dark, and the figure
+// is always printed in the cell, so the colour only reinforces it.
+//   <td><span class="heat heat-4">88%</span></td>
+.heat {
+  display: block;
+  min-width: 2.75rem;
+  padding: .125rem .375rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-align: center;
+  @include border-radius();
+}
+
+// The key to the ramp: small swatches between two words.
+//   <span class="heat-legend">Lower <span class="heat heat-1"></span> ... <span class="heat heat-5"></span> Higher</span>
+.heat-legend {
+  display: inline-flex;
+  gap: .375rem;
+  align-items: center;
+  font-size: $small-font-size;
+  font-weight: 400;
+  color: var(--bs-secondary-color);
+
+  > .heat {
+    width: 1.25rem;
+    min-width: 0;
+    height: .75rem;
+    padding: 0;
+    margin-right: -.375rem;
+    @include border-radius(0);
+  }
+
+  > .heat:last-of-type {
+    margin-right: 0;
+  }
+}
+
+@each $color in $craftadmin-sequential {
+  $step: index($craftadmin-sequential, $color);
+
+  .heat-#{$step} {
+    background: $color;
+
+    @if $step <= 3 {
+      color: $craftadmin-heading;
+    }
+  }
+}

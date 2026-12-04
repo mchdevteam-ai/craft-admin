@@ -1,0 +1,142 @@
+<!-- title: Customising -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Customising</h1>
+          <p class="page-sub">Two ways to change the kit: override a few CSS properties, or edit the source and rebuild.</p>
+        </div>
+      </div>
+
+      <div class="docs">
+        <div class="card" id="properties">
+          <div class="card-header">Without rebuilding: CSS properties</div>
+          <div class="card-body">
+            <p>Put overrides in your own stylesheet, loaded after the kit's.</p>
+            <!-- code -->
+            :root {
+              --craftadmin-sidebar-width: 220px;
+              --craftadmin-sidebar-bg: #23262b;
+              --craftadmin-content-max: 1400px;
+            }
+            <!-- /code -->
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Property</th><th>Default</th><th>Controls</th></tr></thead>
+                <tbody>
+                  <tr><td><code>--craftadmin-sidebar-width</code></td><td>240px</td><td>Sidebar width when open.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-rail-width</code></td><td>72px</td><td>Sidebar width as an icon rail.</td></tr>
+                  <tr><td><code>--craftadmin-topbar-height</code></td><td>64px</td><td>Topbar height.</td></tr>
+                  <tr><td><code>--craftadmin-footer-height</code></td><td>48px</td><td>Footer height.</td></tr>
+                  <tr><td><code>--craftadmin-content-max</code></td><td>1680px</td><td>The widest the content area grows.</td></tr>
+                  <tr><td><code>--craftadmin-gutter</code></td><td>1.5rem</td><td>Padding around the content. Tightens on small screens.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-bg</code></td><td>graphite</td><td>Sidebar background.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-color</code></td><td>white, 84%</td><td>Sidebar text.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-active-bg</code></td><td>maroon</td><td>Background of the current link.</td></tr>
+                  <tr><td><code>--craftadmin-sidebar-active-rule</code></td><td>orange</td><td>The bar beside the current link.</td></tr>
+                  <tr><td><code>--craftadmin-surface</code></td><td>white</td><td>Cards, inputs and menus.</td></tr>
+                  <tr><td><code>--craftadmin-band</code></td><td>pale grey</td><td>Topbar and footer.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3">The full list is in <code>src/scss/_root.scss</code>. Bootstrap's own <code>--bs-*</code> properties work as usual.</p>
+          </div>
+        </div>
+
+        <div class="card" id="edges">
+          <div class="card-header">Top or left edge, and its colour</div>
+          <div class="card-body">
+            <p>Where the coloured rule sits is set on the component. Its colour is an <code>accent-*</code> class on the same element.</p>
+            <!-- example -->
+            <div class="row g-3">
+              <div class="col-sm-4"><div class="stat stat-sm"><div class="stat-label">On top</div><div class="stat-value">128</div></div></div>
+              <div class="col-sm-4"><div class="stat stat-sm stat-start accent-success"><div class="stat-label">On the left</div><div class="stat-value">96</div></div></div>
+              <div class="col-sm-4"><div class="stat stat-sm stat-start accent-info accent-soft"><div class="stat-label">Left, soft</div><div class="stat-value">17</div></div></div>
+            </div>
+            <!-- /example -->
+          </div>
+          <div class="card-body border-top">
+            <p>Colours: <code>accent-primary</code>, <code>accent-info</code>, <code>accent-success</code>, <code>accent-warning</code>, <code>accent-danger</code>, <code>accent-secondary</code>. Cards use <code>card-accent</code> (top), <code>card-accent-start</code> (left) and <code>card-accent-brand</code> (gradient strip). All of them are on <a href="cards.html">Cards and tiles</a>.</p>
+          </div>
+        </div>
+
+        <div class="card" id="charts">
+          <div class="card-header">Charts</div>
+          <div class="card-body">
+            <p>The kit ships no chart library; use any. Colour the series from these five properties, in this order. Both the light and the dark set were checked for colour-blind separation.</p>
+            <!-- code -->
+            var styles = getComputedStyle(document.documentElement);
+            var colours = [1, 2, 3, 4, 5].map(function (n) {
+              return styles.getPropertyValue('--craftadmin-chart-' + n).trim();
+            });
+
+            // The dark theme has its own set, so read them again when the theme changes.
+            document.addEventListener('craftadmin:theme', redrawCharts);
+            <!-- /code -->
+            <p>Use five series at most, and give every chart with more than one series a legend.</p>
+          </div>
+        </div>
+
+        <div class="card" id="rebuild">
+          <div class="card-header">By rebuilding: Sass</div>
+          <div class="card-body">
+            <p>Brand colours and fonts are in <code>src/scss/_tokens.scss</code>, and Bootstrap's variables in <code>src/scss/_variables.scss</code>. Edit, then:</p>
+            <!-- code -->
+            npm install
+            npm run build      # src/ to dist/ and demo/
+            npm run serve      # rebuild on change, at http://localhost:8080/demo/
+            <!-- /code -->
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>To change</th><th>Edit</th></tr></thead>
+                <tbody>
+                  <tr><td>Brand colours, fonts, chart palette</td><td><code>src/scss/_tokens.scss</code></td></tr>
+                  <tr><td>Any Bootstrap variable (radius, spacing, breakpoints)</td><td><code>src/scss/_variables.scss</code></td></tr>
+                  <tr><td>The shell</td><td><code>src/scss/layout/</code></td></tr>
+                  <tr><td>One component</td><td>its file in <code>src/scss/components/</code></td></tr>
+                  <tr><td>Behaviour</td><td><code>src/js/craftadmin.js</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="themes">
+          <div class="card-header">Adding a theme</div>
+          <div class="card-body">
+            <p>A theme is a block of CSS that reassigns the properties above. The steps, and the gallery of existing themes, are on the <a href="themes.html">Themes</a> page.</p>
+          </div>
+        </div>
+
+        <div class="card" id="rules">
+          <div class="card-header">House rules</div>
+          <div class="card-body">
+            <ul>
+              <li>Maroon is for the primary action, links and the current sidebar link. One primary button per view.</li>
+              <li>Corners are square (2 to 4px). Only status pills and avatars are round.</li>
+              <li>The orange gradient appears once per page: the rule under the topbar.</li>
+              <li>State is never shown by colour alone: status pills carry a word, finished steps carry a tick.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

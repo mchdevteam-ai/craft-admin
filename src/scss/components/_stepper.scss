@@ -1,0 +1,142 @@
+// Stepper: progress through a fixed sequence.
+//
+//   <ol class="stepper">
+//     <li class="step done">Submitted</li>
+//     <li class="step current" aria-current="step">Under review</li>
+//     <li class="step">Approved</li>
+//   </ol>
+//
+// A done step shows a tick and the current step is bold, so the state reads
+// without colour. It runs across the page, and turns into a vertical list on
+// phones, where step names would not fit side by side. Add .stepper-vertical
+// to keep it vertical at every width.
+
+$stepper-dot: 2rem;
+
+.stepper {
+  display: flex;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: ($stepper-dot + .5rem) .5rem 0;
+  font-size: $small-font-size;
+  color: var(--bs-secondary-color);
+  text-align: center;
+  overflow-wrap: break-word;
+  counter-increment: step;
+
+  // the numbered dot
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: $stepper-dot;
+    height: $stepper-dot;
+    font-weight: 700;
+    line-height: 1;
+    content: counter(step);
+    background: var(--craftadmin-surface);
+    border: 2px solid var(--bs-border-color);
+    @include border-radius(50%);
+    transform: translateX(-50%);
+  }
+
+  // the connector leading into this step
+  &:not(:first-child)::after {
+    position: absolute;
+    top: calc(#{$stepper-dot * .5} - 1px);
+    right: 50%;
+    left: -50%;
+    height: 2px;
+    content: "";
+    background: var(--bs-border-color);
+  }
+
+  &.done,
+  &.current {
+    color: var(--bs-body-color);
+
+    &::after {
+      background: var(--craftadmin-maroon);
+    }
+  }
+
+  &.done::before {
+    color: #fff;
+    content: "\2713";
+    background: var(--craftadmin-maroon);
+    border-color: var(--craftadmin-maroon);
+  }
+
+  &.current {
+    font-weight: 700;
+
+    &::before {
+      color: var(--bs-link-color);
+      border-color: var(--craftadmin-maroon);
+    }
+  }
+}
+
+// Vertical: the dot on the left, the name beside it, the connector above.
+@mixin stepper-vertical {
+  flex-direction: column;
+
+  > .step {
+    flex: 0 0 auto;
+    min-height: $stepper-dot;
+    padding: .3125rem 0 1.25rem ($stepper-dot + .75rem);
+    text-align: left;
+
+    &::before {
+      left: 0;
+      transform: none;
+    }
+
+    // Here the connector runs down from this step's dot to the next one, so
+    // it is coloured by this step being done, not by the next being reached.
+    &::after {
+      position: absolute;
+      top: $stepper-dot;
+      right: auto;
+      bottom: 0;
+      left: calc(#{$stepper-dot * .5} - 1px);
+      width: 2px;
+      height: auto;
+      content: "";
+      background: var(--bs-border-color);
+    }
+
+    &.done::after {
+      background: var(--craftadmin-maroon);
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+.stepper-vertical {
+  @include stepper-vertical;
+}
+
+@include media-breakpoint-down(sm) {
+  .stepper {
+    @include stepper-vertical;
+  }
+}

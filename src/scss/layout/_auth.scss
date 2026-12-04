@@ -1,0 +1,71 @@
+// Sign-in layout: a brand panel beside a form panel. Standalone, no shell.
+//
+//   <body class="auth">
+//     <section class="auth-brand">  product name and a line about it
+//     <main class="auth-panel">
+//       <div class="auth-form">     the form
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--craftadmin-surface);
+}
+
+// The brand panel is the navigation panel's ground, whatever the theme.
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: space-between;
+  padding: 3rem;
+  color: rgba(255, 255, 255, .84);
+  background:
+    var(--craftadmin-gradient) bottom left / 100% 4px no-repeat,
+    linear-gradient(180deg, rgba(245, 137, 32, .03), rgba(168, 37, 43, .06)),
+    #{$craftadmin-sidebar-bg};
+
+  h1,
+  h2 {
+    color: #fff;
+  }
+
+  .sidebar-brand {
+    flex: 0 0 auto;
+    height: auto;
+    padding: 0;
+    color: #fff;
+  }
+
+  .brand-sub {
+    color: rgba(255, 255, 255, .55);
+  }
+}
+
+.auth-panel {
+  display: grid;
+  place-items: center;
+  padding: 2rem var(--craftadmin-gutter);
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 24rem;
+}
+
+@include media-breakpoint-down(lg) {
+  .auth {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .auth-brand {
+    padding: 1.5rem var(--craftadmin-gutter);
+  }
+
+  // Only the brand lockup survives on a phone; the form is what matters.
+  .auth-brand > :not(.sidebar-brand) {
+    display: none;
+  }
+}

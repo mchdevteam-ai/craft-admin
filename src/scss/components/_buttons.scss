@@ -1,0 +1,63 @@
+// Buttons.
+
+// The house hover: maroon swaps to navy.
+.btn-primary {
+  --bs-btn-hover-bg: #{$craftadmin-navy};
+  --bs-btn-hover-border-color: #{$craftadmin-navy};
+  --bs-btn-active-bg: #{$craftadmin-navy-dark};
+  --bs-btn-active-border-color: #{$craftadmin-navy-dark};
+}
+
+// An icon and its label sit on one line with an even gap, no spacing
+// utilities needed: <button class="btn btn-primary"><i class="bi bi-plus-lg"></i>Add</button>
+.btn {
+  display: inline-flex;
+  gap: .375rem;
+  align-items: center;
+  justify-content: center;
+}
+
+// A square button that holds one icon: the sidebar toggle, a notification bell.
+.btn-icon {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--bs-secondary-color);
+  background: none;
+  border: 1px solid transparent;
+  @include border-radius($border-radius-lg);
+  transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+
+  &:hover {
+    color: var(--bs-link-color);
+    background: var(--craftadmin-surface);
+    border-color: var(--bs-border-color);
+  }
+
+  &:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 $input-btn-focus-width $focus-ring-color;
+  }
+
+  // A count or dot pinned to the corner: <span class="btn-icon-badge">3</span>
+  .btn-icon-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 16px;
+    padding: 0 4px;
+    font-family: $font-family-sans-serif;
+    font-size: .6875rem;
+    font-weight: 700;
+    line-height: 16px;
+    color: #fff;
+    background: var(--craftadmin-maroon);
+    @include border-radius($border-radius-pill);
+  }
+}

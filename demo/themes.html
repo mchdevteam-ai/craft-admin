@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Themes · CraftAdmin</title>
+  <link rel="icon" href="../dist/img/favicon.svg">
+  <link rel="stylesheet" href="../dist/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../dist/css/craftadmin.min.css">
+  <!-- In the head on purpose: it restores the theme and sidebar before first paint. -->
+  <script src="../dist/js/craftadmin.min.js"></script>
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Main navigation">
+    <div class="sidebar-head">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-mark">C</span>
+        <span class="brand-text">
+          <span class="brand-name">CraftAdmin</span>
+          <span class="brand-sub">Dashboard kit</span>
+        </span>
+      </a>
+      <button class="btn-icon sidebar-close" type="button" data-craftadmin-toggle="sidebar" aria-label="Close navigation">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-heading">Overview</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="index.html"><i class="bi bi-speedometer2"></i><span class="sidebar-text">Dashboard</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Interface</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="cards.html"><i class="bi bi-window-stack"></i><span class="sidebar-text">Cards and tiles</span></a></li>
+        <li><a class="sidebar-link" href="tables.html"><i class="bi bi-table"></i><span class="sidebar-text">Tables</span></a></li>
+        <li><a class="sidebar-link" href="forms.html"><i class="bi bi-ui-checks"></i><span class="sidebar-text">Forms</span></a></li>
+        <li><a class="sidebar-link" href="components.html"><i class="bi bi-grid"></i><span class="sidebar-text">Components</span><span class="sidebar-badge">18</span></a></li>
+      </ul>
+
+      <div class="sidebar-heading">Pages</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link active" href="themes.html" aria-current="page"><i class="bi bi-palette"></i><span class="sidebar-text">Themes</span></a></li>
+        <li><a class="sidebar-link" href="starter.html"><i class="bi bi-file-earmark"></i><span class="sidebar-text">Starter page</span></a></li>
+        <li>
+          <a class="sidebar-link" href="#menu-sign-in" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="menu-sign-in">
+            <i class="bi bi-box-arrow-in-right"></i><span class="sidebar-text">Sign-in pages</span><i class="bi bi-chevron-down sidebar-caret"></i>
+          </a>
+          <ul class="sidebar-menu sidebar-submenu collapse" id="menu-sign-in">
+            <li><a class="sidebar-link" href="sign-in-card.html"><span class="sidebar-text">Split card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in-simple.html"><span class="sidebar-text">Single card</span></a></li>
+            <li><a class="sidebar-link" href="sign-in.html"><span class="sidebar-text">Two panels</span></a></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="sidebar-heading">Documentation</div>
+      <ul class="sidebar-menu">
+        <li><a class="sidebar-link" href="docs-start.html"><i class="bi bi-rocket-takeoff"></i><span class="sidebar-text">Getting started</span></a></li>
+        <li><a class="sidebar-link" href="docs-layout.html"><i class="bi bi-layout-sidebar-inset"></i><span class="sidebar-text">Layout</span></a></li>
+        <li><a class="sidebar-link" href="docs-javascript.html"><i class="bi bi-braces"></i><span class="sidebar-text">JavaScript</span></a></li>
+        <li><a class="sidebar-link" href="docs-customise.html"><i class="bi bi-sliders"></i><span class="sidebar-text">Customising</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="sidebar-btn" type="button" data-craftadmin-toggle="theme" title="Switch theme">
+        <i class="bi bi-circle-half"></i><span>Switch theme</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button class="btn-icon" type="button" data-craftadmin-toggle="sidebar" aria-controls="app-sidebar" aria-label="Toggle navigation">
+        <i class="bi bi-layout-sidebar"></i>
+      </button>
+
+      <form class="topbar-content" role="search">
+        <div class="input-group" style="max-width: 20rem">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+        </div>
+      </form>
+
+      <div class="topbar-actions">
+        <span class="topbar-chip" title="All services are running">
+          <i class="bi bi-shield-check text-success"></i><span>All systems working</span>
+        </span>
+
+        <div class="dropdown">
+          <button class="btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications, 3 unread">
+            <i class="bi bi-bell"></i><span class="btn-icon-badge">3</span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end dropdown-menu-wide">
+            <h6 class="dropdown-header">Notifications</h6>
+            <a class="dropdown-item menu-row" href="#"><strong>Comment added on ITEM-0388</strong><small>Team C · 12 minutes ago</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Weekly summary is ready</strong><small>Today, 08:00</small></a>
+            <a class="dropdown-item menu-row" href="#"><strong>Upload complete: ITEM-0412</strong><small>Yesterday</small></a>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="user-btn" type="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+            <span class="avatar">DU</span>
+            <span class="user-text">
+              <span class="user-name">Demo User</span>
+              <span class="user-role">Admin</span>
+            </span>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end user-menu">
+            <h6 class="dropdown-header">Theme</h6>
+            <div class="px-3 pb-2">
+              <div class="btn-group w-100" role="group" aria-label="Theme">
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="default">Default</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="light">Light</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" data-craftadmin-theme-value="dark">Dark</button>
+              </div>
+            </div>
+            <a class="dropdown-item" href="themes.html"><i class="bi bi-palette me-2"></i>More themes</a>
+            <hr class="dropdown-divider">
+            <a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a>
+            <a class="dropdown-item" href="sign-in-card.html"><i class="bi bi-box-arrow-right me-2"></i>Sign out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Themes</h1>
+          <p class="page-sub">Pick a theme. The choice is remembered in this browser.</p>
+        </div>
+      </div>
+
+      <div class="row g-3 g-xl-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview" aria-hidden="true">
+              <span class="theme-preview-side"><i></i><i></i><i></i></span>
+              <span class="theme-preview-main"><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">Default</h2>
+              <p class="theme-note">Graphite navigation panel on a light page.</p>
+              <button class="btn btn-sm btn-outline-primary" type="button" data-craftadmin-theme-value="default">Use this theme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview theme-preview-light" aria-hidden="true">
+              <span class="theme-preview-side"><i></i><i></i><i></i></span>
+              <span class="theme-preview-main"><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">Light</h2>
+              <p class="theme-note">Light navigation panel on a light page.</p>
+              <button class="btn btn-sm btn-outline-primary" type="button" data-craftadmin-theme-value="light">Use this theme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview theme-preview-dark" aria-hidden="true">
+              <span class="theme-preview-side"><i></i><i></i><i></i></span>
+              <span class="theme-preview-main"><i></i><i></i></span>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">Dark</h2>
+              <p class="theme-note">Everything dark, in a soft charcoal.</p>
+              <button class="btn btn-sm btn-outline-primary" type="button" data-craftadmin-theme-value="dark">Use this theme</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="card theme-card">
+            <div class="theme-preview theme-preview-empty" aria-hidden="true">
+              <i class="bi bi-plus-lg"></i>
+            </div>
+            <div class="card-body">
+              <h2 class="theme-name">More to come</h2>
+              <p class="theme-note">New themes added to the kit will appear here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-header">Adding a theme</div>
+        <div class="card-body">
+          <ol class="mb-0">
+            <li>Write a <code>[data-craftadmin-theme="name"]</code> block that reassigns the <code>--craftadmin-*</code> properties, as the Light theme does in <code>src/scss/_root.scss</code>.</li>
+            <li>Add the name to the <code>THEMES</code> list in <code>src/js/craftadmin.js</code>.</li>
+            <li>Add a <code>.theme-preview-name</code> rule and a card on this page.</li>
+          </ol>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span>CraftAdmin · Built and maintained by the MCH THSTI team.</span>
+      <span>v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="../dist/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>
