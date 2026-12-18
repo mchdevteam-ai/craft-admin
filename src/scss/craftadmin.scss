@@ -1,5 +1,5 @@
 /*!
- * CraftAdmin v1.0.0
+ * CraftAdmin v1.1.0
  * A Bootstrap 5 dashboard kit.
  * Built and maintained by the MCH THSTI team.
  * Includes Bootstrap v5.3 (MIT, https://getbootstrap.com).
@@ -34,10 +34,14 @@
 @import "components/page-head";
 @import "components/status";
 @import "components/table";
+@import "components/datatable";
 @import "components/filter-bar";
 @import "components/stepper";
 @import "components/lists";
 @import "components/inputs";
+@import "components/choice";
+@import "components/action-bar";
+@import "components/media";
 @import "components/feedback";
 @import "components/overlays";
 @import "components/empty-state";

@@ -1,0 +1,31 @@
+// Media and panels that behave on small screens.
+
+// A content image that keeps its own proportions and never grows taller than
+// the screen. Use it in place of a fixed pixel height, which stretches the
+// picture as soon as the column narrows.
+//   <img class="media-fit" src="..." alt="...">
+.media-fit {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  max-height: 85dvh;
+  object-fit: contain;
+}
+
+// A panel with a fixed height that scrolls. Set the height with
+// --craftadmin-scroll-panel-height (default 30rem).
+//   <div class="scroll-panel"> ... </div>
+.scroll-panel {
+  max-height: var(--craftadmin-scroll-panel-height, 30rem);
+  overflow-y: auto;
+}
+
+// The same, from lg up only. Below that the content is stacked, and a scroll
+// box inside a scrolling page catches the wrong finger, so it flows instead.
+@include media-breakpoint-up(lg) {
+  .scroll-panel-lg {
+    max-height: var(--craftadmin-scroll-panel-height, 30rem);
+    overflow-y: auto;
+  }
+}

@@ -78,3 +78,41 @@
     font-size: clamp(1.25rem, 1rem + .8vw, 1.5rem);
   }
 }
+
+// Stat pairs: a run of "name, figure" pairs that wraps onto as many rows as
+// it needs. The figure never breaks; the name wraps on whole words.
+//   <div class="stat-pairs">
+//     <div class="stat-pair"><span class="stat-pair-label">Team A</span><span class="stat-pair-value">128</span></div>
+//   </div>
+.stat-pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--craftadmin-stat-pair-min, 10rem)), 1fr));
+  gap: .5rem;
+}
+
+.stat-pair {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  padding: .5rem .75rem;
+  background: var(--craftadmin-surface);
+  border: 1px solid var(--bs-border-color);
+  @include border-radius();
+}
+
+.stat-pair-label {
+  min-width: 0;
+  font-size: $small-font-size;
+  color: var(--bs-secondary-color);
+  overflow-wrap: normal;
+}
+
+.stat-pair-value {
+  flex: 0 0 auto;
+  font-family: $headings-font-family;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

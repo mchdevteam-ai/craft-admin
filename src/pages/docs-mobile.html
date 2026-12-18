@@ -1,0 +1,224 @@
+<!-- title: Phones and touch -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- include: head -->
+</head>
+<body class="app">
+  <a class="visually-hidden-focusable" href="#content">Skip to content</a>
+
+  <!-- include: sidebar -->
+
+  <div class="app-main">
+    <!-- include: topbar -->
+
+    <main class="app-content" id="content">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Phones and touch</h1>
+          <p class="page-sub">The parts that make a data-entry page usable with a thumb. Narrow this window, or open the page on a phone, to see each one change.</p>
+        </div>
+      </div>
+
+      <div class="docs">
+        <div class="card" id="rules">
+          <div class="card-header">Ground rules</div>
+          <div class="card-body">
+            <ul class="tick-list mb-0">
+              <li><strong>Phone rules live inside a media query.</strong> A desktop window with a mouse gets the same CSS as before.</li>
+              <li><strong>Two questions, two queries.</strong> "Is the screen narrow?" is a width query. "Is this a touch device?" is <code>(hover: none) and (pointer: coarse)</code>. A large tablet is wide and touch at once.</li>
+              <li><strong>Tap targets.</strong> 48px high for answers and the main action, at least 44px for the rest, never under 24px, and 8px between neighbours.</li>
+              <li><strong>Hover-only tools are off on touch.</strong> Put a magnifier or a hover preview behind <code>@media (hover: hover) and (pointer: fine)</code>, and never let it cancel a swipe.</li>
+              <li><strong>No fixed pixel heights on content.</strong> An image at <code>height: 450px</code> is stretched as soon as its column narrows; a chart box should take its size from its grid cell.</li>
+              <li><strong>No scroll box inside the page</strong> on a small screen. The finger catches the wrong one.</li>
+              <li><strong>Colours come from tokens</strong> (<code>--bs-*</code>, <code>--craftadmin-*</code>), so every theme works without extra rules.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" id="choice-tiles">
+          <div class="card-header">Choice tiles <code class="fw-normal">.choice-tiles</code></div>
+          <div class="card-body">
+            <p>A short set of answers as buttons. The label wraps its input, so the whole tile answers and no script is needed. Tiles fill the row below <code>lg</code>; add <code>.choice-tiles-fill</code> to keep them full width on a desktop too.</p>
+            <!-- example -->
+            <fieldset class="choice-tiles">
+              <legend>Is every required field filled in?</legend>
+              <label><input type="radio" name="q1" value="0"> No</label>
+              <label><input type="radio" name="q1" value="1" checked> Yes</label>
+            </fieldset>
+
+            <fieldset class="choice-tiles choice-tiles-3">
+              <legend>How clear is the attached file?</legend>
+              <label><input type="radio" name="q2" value="1"> Poor</label>
+              <label><input type="radio" name="q2" value="2"> Fair</label>
+              <label><input type="radio" name="q2" value="3"> Good</label>
+            </fieldset>
+
+            <fieldset class="choice-tiles choice-tiles-fill mb-0">
+              <legend>Send a copy to</legend>
+              <label><input type="checkbox" name="q3" value="owner" checked> The owner</label>
+              <label><input type="checkbox" name="q3" value="team"> The team</label>
+            </fieldset>
+            <!-- /example -->
+          </div>
+        </div>
+
+        <div class="card" id="action-bar">
+          <div class="card-header">Sticky action bar <code class="fw-normal">.action-bar-sticky</code></div>
+          <div class="card-body">
+            <p>Put the bar last in a long form. It stays at the foot of the screen until the end of the form scrolls into view, and it clears the home indicator on phones that have one. This page has one at the bottom.</p>
+            <!-- code -->
+            <form>
+              ...fields...
+              <div class="action-bar-sticky">
+                <span class="action-bar-note">3 answers not saved</span>
+                <button class="btn btn-outline-secondary" type="button">Save and exit</button>
+                <button class="btn btn-primary" type="submit">Save and next</button>
+              </div>
+            </form>
+            <!-- /code -->
+            <p class="mt-3 mb-0">The script publishes the bar's height on <code>&lt;html&gt;</code> as <code>--craftadmin-action-bar-height</code>. Anything fixed to the foot of the screen can keep clear of it with <code>bottom: calc(1rem + var(--craftadmin-action-bar-height, 0px))</code>.</p>
+          </div>
+        </div>
+
+        <div class="card" id="table-stack">
+          <div class="card-header">Rows as cards <code class="fw-normal">data-craftadmin-table="stack"</code></div>
+          <div class="card-body">
+            <p>Below 768px each row becomes a card, with the column heading beside each value, so the action in the last column is never off screen. The script copies the headings into <code>data-label</code> and puts them back whenever a table script redraws the rows.</p>
+            <!-- example -->
+            <table class="table align-middle mb-0" data-craftadmin-table="stack">
+              <thead>
+                <tr><th>Item</th><th>Title</th><th>Team</th><th>Status</th><th>Done</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="#">0412</a></td><td>Quarterly summary</td><td>Team A</td>
+                  <td><span class="status status-warning">In review</span></td>
+                  <td><input class="check-done" type="checkbox" aria-label="Done"></td>
+                  <td><a class="btn btn-sm btn-primary" href="#">Open</a></td>
+                </tr>
+                <tr>
+                  <td><a href="#">0411</a></td><td>Import of new records</td><td>Team C</td>
+                  <td><span class="status status-success">Complete</span></td>
+                  <td><input class="check-done" type="checkbox" aria-label="Done" checked></td>
+                  <td><a class="btn btn-sm btn-primary" href="#">Open</a></td>
+                </tr>
+                <tr>
+                  <td><a href="#">0410</a></td><td>Archive of last year</td><td>Team B</td>
+                  <td><span class="status status-info">Open</span></td>
+                  <td><input class="check-done" type="checkbox" aria-label="Done"></td>
+                  <td><a class="btn btn-sm btn-primary" href="#">Open</a></td>
+                </tr>
+              </tbody>
+            </table>
+            <!-- /example -->
+            <p class="mt-3 mb-0">Without the script, write <code>data-label</code> on each cell yourself and add <code>.table-stack</code> to the table. Rows added later are labelled automatically; call <code>CraftAdmin.stackTables()</code> after adding a whole new table to the page.</p>
+          </div>
+        </div>
+
+        <div class="card" id="media">
+          <div class="card-header">Images and panels <code class="fw-normal">.media-fit</code> <code class="fw-normal">.scroll-panel-lg</code></div>
+          <div class="card-body">
+            <p><code>.media-fit</code> shows an image at its own proportions, as wide as its column and never taller than 85% of the screen. <code>.scroll-panel-lg</code> is a fixed-height scrolling panel from <code>lg</code> up and plain flow below, so a phone never gets a scroll box inside the page.</p>
+            <!-- example -->
+            <div class="row g-3">
+              <div class="col-lg-6">
+                <img class="media-fit border rounded" alt="Placeholder image, four units wide and three high"
+                     src="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3e%3crect width='400' height='300' fill='%2340407e'/%3e%3cpath d='M0 300 150 120l90 110 60-70 100 140z' fill='%23f58920'/%3e%3ccircle cx='310' cy='70' r='28' fill='%23fff'/%3e%3c/svg%3e">
+              </div>
+              <div class="col-lg-6">
+                <div class="scroll-panel-lg" style="--craftadmin-scroll-panel-height: 14rem">
+                  <ol class="mb-0">
+                    <li>Check the title against the request.</li>
+                    <li>Check the dates are in order.</li>
+                    <li>Check the totals add up.</li>
+                    <li>Check every attachment opens.</li>
+                    <li>Check the owner is named.</li>
+                    <li>Check the team is right.</li>
+                    <li>Check the summary is complete.</li>
+                    <li>Check nothing is marked draft.</li>
+                    <li>Check the reference number.</li>
+                    <li>Check the sign-off is present.</li>
+                    <li>Check the copy list.</li>
+                    <li>Check the final status.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+            <!-- /example -->
+          </div>
+        </div>
+
+        <div class="card" id="buttons">
+          <div class="card-header">Large icon buttons <code class="fw-normal">.btn-icon-lg</code></div>
+          <div class="card-body">
+            <p>Previous and next at 48px. <code>.btn-icon-outline</code> gives an icon button a visible edge when it stands on its own in the page.</p>
+            <!-- example -->
+            <div class="d-flex gap-2">
+              <a class="btn-icon btn-icon-lg btn-icon-outline" href="#" aria-label="Previous"><i class="bi bi-arrow-left"></i></a>
+              <a class="btn-icon btn-icon-lg btn-icon-outline" href="#" aria-label="Next"><i class="bi bi-arrow-right"></i></a>
+            </div>
+            <!-- /example -->
+          </div>
+        </div>
+
+        <div class="card" id="topbar-title">
+          <div class="card-header">A name in the topbar <code class="fw-normal">.topbar-title</code></div>
+          <div class="card-body">
+            <p>Place it after the menu button. With both forms inside, the bar shows the full name from <code>lg</code> up and the short one below, so the bar is never without a name.</p>
+            <!-- code -->
+            <a class="topbar-title" href="/">
+              <span class="topbar-title-full">Quality Review Workspace</span>
+              <span class="topbar-title-short">QRW</span>
+            </a>
+            <!-- /code -->
+          </div>
+        </div>
+
+        <div class="card" id="empty">
+          <div class="card-header">Empty slots take no room</div>
+          <div class="card-body">
+            <p>A template often prints a page head or a message area on every page. When there is nothing in it, <code>.page-head</code> and <code>.alert-slot</code> collapse, so the page does not start with a blank gutter.</p>
+            <!-- code -->
+            <div class="alert-slot">
+              <!-- server messages, or nothing -->
+            </div>
+            <!-- /code -->
+          </div>
+        </div>
+
+        <div class="card" id="sidebar-names">
+          <div class="card-header">Long names in the sidebar <code class="fw-normal">.sidebar-wrap</code></div>
+          <div class="card-body">
+            <p>A label that does not fit ends in an ellipsis. Add <code>.sidebar-wrap</code> to the sidebar and it goes onto a second line instead.</p>
+            <!-- code -->
+            <aside class="app-sidebar sidebar-wrap" id="app-sidebar" aria-label="Main navigation"> ... </aside>
+            <!-- /code -->
+          </div>
+        </div>
+
+        <div class="card" id="cache">
+          <div class="card-header">Seeing a change straight away</div>
+          <div class="card-body">
+            <p>Browsers keep stylesheets and scripts for a long time, so an edit can seem to do nothing. Add the file's modified time to its address and every change is fetched once. In PHP:</p>
+            <!-- code -->
+            <link rel="stylesheet" href="/assets/css/app.css?v=<?= filemtime(FCPATH . 'assets/css/app.css') ?>">
+            <!-- /code -->
+            <p class="mt-3 mb-0">In Flask, the same idea is <code>url_for('static', filename='css/app.css', v=mtime)</code> with the time read once at start-up.</p>
+          </div>
+        </div>
+
+        <div class="action-bar-sticky">
+          <span class="action-bar-note">An example bar: it follows the page until this point.</span>
+          <button class="btn btn-outline-secondary" type="button">Save and exit</button>
+          <button class="btn btn-primary" type="button">Save and next</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- include: footer -->
+  </div>
+
+  <!-- include: scripts -->
+</body>
+</html>

@@ -6,6 +6,35 @@ All notable changes to CraftAdmin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-17
+
+Parts for data-entry pages on phones and touch screens, carried back from the
+first project built on the kit.
+
+### Added
+
+- Choice tiles (`choice-tiles`, `choice-tiles-3`, `choice-tiles-fill`): radio
+  and checkbox answers as 48px buttons.
+- Sticky action bar (`action-bar-sticky`, `action-bar-note`), with its height
+  published as `--craftadmin-action-bar-height`.
+- Rows as cards below 768px: `table-stack`, filled in by
+  `data-craftadmin-table="stack"`, and `CraftAdmin.stackTables()`.
+- Styles for the tools simple-datatables draws around a table (`datatable-*`).
+- `table-dense-lg` for many-column tables on laptop screens.
+- `check-done`, a green "done" tick for lists.
+- `media-fit`, `scroll-panel` and `scroll-panel-lg`.
+- `btn-icon-lg` and `btn-icon-outline`.
+- `topbar-title` with full and short forms.
+- `stat-pairs` and `stat-pair`.
+- `alert-slot`; an empty `page-head` or `alert-slot` takes no room.
+- `sidebar-wrap`: long menu names go onto a second line.
+- "Phones and touch" documentation page.
+
+### Fixed
+
+- The sign-in cover no longer disables the submit button, which dropped the
+  button's value from the posted form. A second submit is cancelled instead.
+
 ### Changed
 
 - New logo: icon mark, single-colour mark and horizontal lockups for light and

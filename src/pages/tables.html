@@ -162,6 +162,55 @@
             <!-- /example -->
           </div>
         </div>
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">Table tools <code class="fw-normal">.datatable-*</code> <code class="fw-normal">.table-dense-lg</code></div>
+            <div class="card-body">
+              <p>The kit styles the search box, page size, count and page links that <a href="https://github.com/fiduswriter/simple-datatables">simple-datatables</a> draws around a table. The library is not bundled; this example is its markup, written by hand. <code>.table-dense-lg</code> tightens a many-column table on laptop screens, and <code>data-craftadmin-table="stack"</code> turns the rows into cards on a phone.</p>
+              <!-- example -->
+              <div class="datatable-wrapper">
+                <div class="datatable-top">
+                  <div class="datatable-dropdown">
+                    <label><select class="datatable-selector" aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select> entries per page</label>
+                  </div>
+                  <div class="datatable-search">
+                    <input class="datatable-input" type="search" placeholder="Search" aria-label="Search the table">
+                  </div>
+                </div>
+                <div class="datatable-container">
+                  <table class="table datatable-table table-dense-lg align-middle" data-craftadmin-table="stack">
+                    <thead>
+                      <tr>
+                        <th class="sortable" aria-sort="ascending"><button type="button">Item</button></th>
+                        <th class="sortable"><button type="button">Title</button></th>
+                        <th class="sortable"><button type="button">Team</button></th>
+                        <th>Owner</th><th>Opened</th><th>Due</th><th>Stage</th><th>Status</th><th>Done</th><th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><a href="#">0408</a></td><td>Backup schedule check</td><td>Team D</td><td>Demo User</td><td>24 Nov</td><td>01 Dec</td><td>Closure</td><td><span class="status status-success">Complete</span></td><td><input class="check-done" type="checkbox" aria-label="Done" checked></td><td><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+                      <tr><td><a href="#">0409</a></td><td>Print view for reports</td><td>Team A</td><td>Second User</td><td>26 Nov</td><td>05 Dec</td><td>Review</td><td><span class="status status-warning">In review</span></td><td><input class="check-done" type="checkbox" aria-label="Done"></td><td><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+                      <tr><td><a href="#">0410</a></td><td>Archive of last year</td><td>Team B</td><td>Third User</td><td>27 Nov</td><td>12 Dec</td><td>Intake</td><td><span class="status status-info">Open</span></td><td><input class="check-done" type="checkbox" aria-label="Done"></td><td><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="datatable-bottom">
+                  <div class="datatable-info">Showing 1 to 3 of 28 entries</div>
+                  <nav class="datatable-pagination" aria-label="Pages">
+                    <ul class="datatable-pagination-list">
+                      <li class="datatable-pagination-list-item datatable-disabled"><button type="button" aria-label="Previous page">&lsaquo;</button></li>
+                      <li class="datatable-pagination-list-item datatable-active"><button type="button" aria-current="page">1</button></li>
+                      <li class="datatable-pagination-list-item"><button type="button">2</button></li>
+                      <li class="datatable-pagination-list-item"><button type="button">3</button></li>
+                      <li class="datatable-pagination-list-item"><button type="button" aria-label="Next page">&rsaquo;</button></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+              <!-- /example -->
+            </div>
+          </div>
+        </div>
       </div>
     </main>
 

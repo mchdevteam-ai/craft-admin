@@ -1,0 +1,172 @@
+// Table tools: the search box, page size, count and page links that a table
+// script draws around a table. Written for the markup of simple-datatables
+// (.datatable-*); the library itself is not part of the kit.
+//
+//   <table class="table" id="list"> ... </table>
+//   new simpleDatatables.DataTable('#list');
+
+.datatable-top,
+.datatable-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--bs-secondary-color);
+
+  // the library's float clearfix; these bars are flex
+  &::after {
+    display: none;
+  }
+
+  > div,
+  > nav {
+    float: none;
+  }
+}
+
+.datatable-top {
+  padding: .25rem 0 .875rem;
+}
+
+.datatable-bottom {
+  padding: .875rem 0 0;
+}
+
+// A wide table scrolls inside its own box and never widens the page.
+.datatable-container {
+  overflow-x: auto;
+}
+
+.datatable-wrapper.no-header .datatable-container,
+.datatable-wrapper.no-footer .datatable-container {
+  border-color: var(--bs-border-color);
+}
+
+.datatable-selector,
+.datatable-input {
+  min-height: 2.25rem;
+  padding: .3125rem .75rem;
+  font-size: .9375rem;
+  color: var(--bs-body-color);
+  background-color: var(--craftadmin-surface);
+  border: 1px solid var(--bs-border-color);
+  @include border-radius();
+
+  &:focus {
+    border-color: var(--craftadmin-focus);
+    outline: 0;
+    box-shadow: 0 0 0 $input-btn-focus-width $focus-ring-color;
+  }
+}
+
+.datatable-input {
+  width: 16rem;
+  max-width: 100%;
+}
+
+.datatable-info {
+  margin: 0;
+  font-size: $small-font-size;
+}
+
+.datatable-table > thead > tr > th {
+  white-space: normal;
+  border-bottom: 2px solid var(--craftadmin-maroon);
+}
+
+.datatable-table > tbody > tr > td,
+.datatable-table > tbody > tr > th {
+  vertical-align: middle;
+}
+
+// room for the sort arrows beside the heading
+.datatable-sorter {
+  padding-right: 1rem;
+
+  &::before { border-top-color: currentcolor; }
+  &::after  { border-bottom-color: currentcolor; }
+}
+
+table.datatable-table:focus {
+  outline: 1px solid var(--craftadmin-focus);
+}
+
+// Pages as one joined strip.
+.datatable-pagination-list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid var(--bs-border-color);
+  @include border-radius();
+}
+
+.datatable-pagination li {
+  float: none;
+
+  + li {
+    border-left: 1px solid var(--bs-border-color);
+  }
+}
+
+.datatable-pagination a,
+.datatable-pagination button {
+  display: block;
+  min-width: 2.25rem;
+  padding: .25rem .625rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--bs-body-color);
+  text-align: center;
+  text-decoration: none;
+  background: var(--craftadmin-surface);
+  border: 0;
+  border-radius: 0;
+
+  &:hover {
+    background: var(--bs-secondary-bg);
+  }
+}
+
+.datatable-pagination .datatable-disabled a,
+.datatable-pagination .datatable-disabled button {
+  opacity: .45;
+}
+
+.datatable-pagination .datatable-active a,
+.datatable-pagination .datatable-active button {
+  &,
+  &:hover,
+  &:focus {
+    color: #fff;
+    background: var(--craftadmin-maroon);
+  }
+}
+
+// On a phone the tools stack, and each is tall enough to tap.
+@include media-breakpoint-down(md) {
+  .datatable-top > div,
+  .datatable-bottom > div,
+  .datatable-bottom > nav {
+    flex: 1 1 100%;
+  }
+
+  .datatable-input {
+    width: 100%;
+  }
+
+  .datatable-input,
+  .datatable-selector {
+    min-height: 2.75rem;
+  }
+
+  .datatable-pagination a,
+  .datatable-pagination button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    line-height: 2.25rem;
+  }
+}

@@ -1,5 +1,5 @@
 /*!
- * CraftAdmin v1.0.0
+ * CraftAdmin v1.1.0
  * Shell behaviour: theme, sidebar rail and drawer. No dependencies.
  * Built and maintained by the MCH THSTI team.
  */
@@ -154,9 +154,10 @@
     clearInterval(signingTimer);
     cover.classList.toggle('show', on);
     cover.setAttribute('aria-hidden', String(!on));
-    each('[type="submit"]', function (button) {
-      if (form.contains(button)) button.disabled = on;
-    });
+    // The submit button is left enabled: a disabled button is dropped from the
+    // posted data, and a server may be looking for its value. A second submit
+    // is cancelled in the submit handler instead.
+    form.craftadminSigning = on;
     paint();
     if (on) {
       signingTimer = setInterval(function () {
@@ -169,13 +170,68 @@
   // Fires only once the browser is actually posting: a form with an empty
   // required field never gets this far.
   document.addEventListener('submit', function (event) {
-    if (event.target.hasAttribute('data-craftadmin-signing')) setSigning(event.target, true);
+    var form = event.target;
+    if (!form.hasAttribute('data-craftadmin-signing')) return;
+    if (form.craftadminSigning) event.preventDefault();   // already on its way
+    else setSigning(form, true);
   });
 
   // The back button restores the page from cache, cover and all. Undo it.
   window.addEventListener('pageshow', function () {
     each('form[data-craftadmin-signing]', function (form) { setSigning(form, false); });
   });
+
+  /* ---- rows as cards on a phone ------------------------------------------------
+     <table class="table" data-craftadmin-table="stack"> copies each column
+     heading into data-label on the cells of that column and adds .table-stack;
+     the stylesheet turns the rows into cards below 768px. A table script that
+     sorts, searches or pages redraws the rows, so the labels are put back
+     whenever the rows change. */
+
+  function labelCells(table) {
+    var names = [];
+    each('thead th', function (th) {
+      if (table.contains(th)) names.push(th.textContent.replace(/\s+/g, ' ').trim());
+    });
+    Array.prototype.forEach.call(table.tBodies, function (body) {
+      Array.prototype.forEach.call(body.rows, function (row) {
+        Array.prototype.forEach.call(row.cells, function (cell) {
+          if (cell.colSpan > 1) return;   // a "no entries" row
+          var name = names[cell.cellIndex];
+          if (name && cell.getAttribute('data-label') !== name) cell.setAttribute('data-label', name);
+        });
+      });
+    });
+    if (!table.classList.contains('table-stack')) table.classList.add('table-stack');
+  }
+
+  function stackTable(table) {
+    if (table.craftadminStack) return;
+    table.craftadminStack = true;
+    labelCells(table);
+    if (typeof MutationObserver === 'undefined') return;
+    new MutationObserver(function () { labelCells(table); }).observe(table, { childList: true, subtree: true });
+  }
+
+  function stackTables() {
+    each('table[data-craftadmin-table="stack"]', stackTable);
+  }
+
+  /* ---- sticky action bar --------------------------------------------------------
+     The height of a visible .action-bar-sticky is published on <html> as
+     --craftadmin-action-bar-height, so anything fixed to the foot of the
+     screen can sit above it. */
+
+  function watchActionBar() {
+    var bar = document.querySelector('.action-bar-sticky');
+    if (!bar) return;
+    function publish() {
+      root.style.setProperty('--craftadmin-action-bar-height', bar.offsetHeight + 'px');
+    }
+    publish();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(publish).observe(bar);
+    else window.addEventListener('resize', publish);
+  }
 
   /* ---- start: before first paint ---------------------------------------------
      Loaded in <head>, this runs before the body exists, so a stored theme or
@@ -234,15 +290,18 @@
     });
     syncThemeControls();
     syncSidebarControls();
+    stackTables();
+    watchActionBar();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
   else ready();
 
   window.CraftAdmin = {
-    version: '1.0.0',
+    version: '1.1.0',
     getTheme: getTheme,
     setTheme: setTheme,
-    toggleSidebar: toggleSidebar
+    toggleSidebar: toggleSidebar,
+    stackTables: stackTables
   };
 })();

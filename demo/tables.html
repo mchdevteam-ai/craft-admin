@@ -64,6 +64,7 @@
         <li><a class="sidebar-link" href="docs-layout.html"><i class="bi bi-layout-sidebar-inset"></i><span class="sidebar-text">Layout</span></a></li>
         <li><a class="sidebar-link" href="docs-javascript.html"><i class="bi bi-braces"></i><span class="sidebar-text">JavaScript</span></a></li>
         <li><a class="sidebar-link" href="docs-customise.html"><i class="bi bi-sliders"></i><span class="sidebar-text">Customising</span></a></li>
+        <li><a class="sidebar-link" href="docs-mobile.html"><i class="bi bi-phone"></i><span class="sidebar-text">Phones and touch</span></a></li>
       </ul>
     </nav>
 
@@ -397,12 +398,104 @@
             </details>
           </div>
         </div>
+        <div class="col-12">
+          <div class="card">
+            <div class="card-header">Table tools <code class="fw-normal">.datatable-*</code> <code class="fw-normal">.table-dense-lg</code></div>
+            <div class="card-body">
+              <p>The kit styles the search box, page size, count and page links that <a href="https://github.com/fiduswriter/simple-datatables">simple-datatables</a> draws around a table. The library is not bundled; this example is its markup, written by hand. <code>.table-dense-lg</code> tightens a many-column table on laptop screens, and <code>data-craftadmin-table="stack"</code> turns the rows into cards on a phone.</p>
+              <div class="datatable-wrapper">
+                <div class="datatable-top">
+                  <div class="datatable-dropdown">
+                    <label><select class="datatable-selector" aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select> entries per page</label>
+                  </div>
+                  <div class="datatable-search">
+                    <input class="datatable-input" type="search" placeholder="Search" aria-label="Search the table">
+                  </div>
+                </div>
+                <div class="datatable-container">
+                  <table class="table datatable-table table-dense-lg align-middle" data-craftadmin-table="stack">
+                    <thead>
+                      <tr>
+                        <th class="sortable" aria-sort="ascending"><button type="button">Item</button></th>
+                        <th class="sortable"><button type="button">Title</button></th>
+                        <th class="sortable"><button type="button">Team</button></th>
+                        <th>Owner</th><th>Opened</th><th>Due</th><th>Stage</th><th>Status</th><th>Done</th><th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><a href="#">0408</a></td><td>Backup schedule check</td><td>Team D</td><td>Demo User</td><td>24 Nov</td><td>01 Dec</td><td>Closure</td><td><span class="status status-success">Complete</span></td><td><input class="check-done" type="checkbox" aria-label="Done" checked></td><td><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+                      <tr><td><a href="#">0409</a></td><td>Print view for reports</td><td>Team A</td><td>Second User</td><td>26 Nov</td><td>05 Dec</td><td>Review</td><td><span class="status status-warning">In review</span></td><td><input class="check-done" type="checkbox" aria-label="Done"></td><td><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+                      <tr><td><a href="#">0410</a></td><td>Archive of last year</td><td>Team B</td><td>Third User</td><td>27 Nov</td><td>12 Dec</td><td>Intake</td><td><span class="status status-info">Open</span></td><td><input class="check-done" type="checkbox" aria-label="Done"></td><td><a class="btn btn-sm btn-outline-secondary" href="#">Open</a></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="datatable-bottom">
+                  <div class="datatable-info">Showing 1 to 3 of 28 entries</div>
+                  <nav class="datatable-pagination" aria-label="Pages">
+                    <ul class="datatable-pagination-list">
+                      <li class="datatable-pagination-list-item datatable-disabled"><button type="button" aria-label="Previous page">&lsaquo;</button></li>
+                      <li class="datatable-pagination-list-item datatable-active"><button type="button" aria-current="page">1</button></li>
+                      <li class="datatable-pagination-list-item"><button type="button">2</button></li>
+                      <li class="datatable-pagination-list-item"><button type="button">3</button></li>
+                      <li class="datatable-pagination-list-item"><button type="button" aria-label="Next page">&rsaquo;</button></li>
+                    </ul>
+                  </nav>
+                </div>
+              </div>
+              <details class="demo-code">
+                <summary><i class="bi bi-code-slash"></i>Code</summary>
+                <div class="demo-code-body">
+                  <button class="demo-code-copy btn btn-sm btn-outline-secondary" type="button">Copy</button>
+<pre><code>&lt;div class="datatable-wrapper"&gt;
+  &lt;div class="datatable-top"&gt;
+    &lt;div class="datatable-dropdown"&gt;
+      &lt;label&gt;&lt;select class="datatable-selector" aria-label="Rows per page"&gt;&lt;option&gt;10&lt;/option&gt;&lt;option&gt;25&lt;/option&gt;&lt;option&gt;50&lt;/option&gt;&lt;/select&gt; entries per page&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class="datatable-search"&gt;
+      &lt;input class="datatable-input" type="search" placeholder="Search" aria-label="Search the table"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="datatable-container"&gt;
+    &lt;table class="table datatable-table table-dense-lg align-middle" data-craftadmin-table="stack"&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th class="sortable" aria-sort="ascending"&gt;&lt;button type="button"&gt;Item&lt;/button&gt;&lt;/th&gt;
+          &lt;th class="sortable"&gt;&lt;button type="button"&gt;Title&lt;/button&gt;&lt;/th&gt;
+          &lt;th class="sortable"&gt;&lt;button type="button"&gt;Team&lt;/button&gt;&lt;/th&gt;
+          &lt;th&gt;Owner&lt;/th&gt;&lt;th&gt;Opened&lt;/th&gt;&lt;th&gt;Due&lt;/th&gt;&lt;th&gt;Stage&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Done&lt;/th&gt;&lt;th&gt;Action&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;0408&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Backup schedule check&lt;/td&gt;&lt;td&gt;Team D&lt;/td&gt;&lt;td&gt;Demo User&lt;/td&gt;&lt;td&gt;24 Nov&lt;/td&gt;&lt;td&gt;01 Dec&lt;/td&gt;&lt;td&gt;Closure&lt;/td&gt;&lt;td&gt;&lt;span class="status status-success"&gt;Complete&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;input class="check-done" type="checkbox" aria-label="Done" checked&gt;&lt;/td&gt;&lt;td&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;0409&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Print view for reports&lt;/td&gt;&lt;td&gt;Team A&lt;/td&gt;&lt;td&gt;Second User&lt;/td&gt;&lt;td&gt;26 Nov&lt;/td&gt;&lt;td&gt;05 Dec&lt;/td&gt;&lt;td&gt;Review&lt;/td&gt;&lt;td&gt;&lt;span class="status status-warning"&gt;In review&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;input class="check-done" type="checkbox" aria-label="Done"&gt;&lt;/td&gt;&lt;td&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;a href="#"&gt;0410&lt;/a&gt;&lt;/td&gt;&lt;td&gt;Archive of last year&lt;/td&gt;&lt;td&gt;Team B&lt;/td&gt;&lt;td&gt;Third User&lt;/td&gt;&lt;td&gt;27 Nov&lt;/td&gt;&lt;td&gt;12 Dec&lt;/td&gt;&lt;td&gt;Intake&lt;/td&gt;&lt;td&gt;&lt;span class="status status-info"&gt;Open&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;input class="check-done" type="checkbox" aria-label="Done"&gt;&lt;/td&gt;&lt;td&gt;&lt;a class="btn btn-sm btn-outline-secondary" href="#"&gt;Open&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+  &lt;div class="datatable-bottom"&gt;
+    &lt;div class="datatable-info"&gt;Showing 1 to 3 of 28 entries&lt;/div&gt;
+    &lt;nav class="datatable-pagination" aria-label="Pages"&gt;
+      &lt;ul class="datatable-pagination-list"&gt;
+        &lt;li class="datatable-pagination-list-item datatable-disabled"&gt;&lt;button type="button" aria-label="Previous page"&gt;&amp;lsaquo;&lt;/button&gt;&lt;/li&gt;
+        &lt;li class="datatable-pagination-list-item datatable-active"&gt;&lt;button type="button" aria-current="page"&gt;1&lt;/button&gt;&lt;/li&gt;
+        &lt;li class="datatable-pagination-list-item"&gt;&lt;button type="button"&gt;2&lt;/button&gt;&lt;/li&gt;
+        &lt;li class="datatable-pagination-list-item"&gt;&lt;button type="button"&gt;3&lt;/button&gt;&lt;/li&gt;
+        &lt;li class="datatable-pagination-list-item"&gt;&lt;button type="button" aria-label="Next page"&gt;&amp;rsaquo;&lt;/button&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
 
     <footer class="app-footer">
       <span>CraftAdmin · Built and maintained by the MCH THSTI team.</span>
-      <span>v1.0.0</span>
+      <span>v1.1.0</span>
     </footer>
   </div>
 

@@ -233,7 +233,14 @@ live examples with code on the linked page.
 | Stepper | `stepper`, `step`, `step done`, `step current`, `stepper-vertical` | [Components](https://mchdevteam-ai.github.io/craft-admin/demo/components.html) |
 | Inputs | `dropzone`, `otp`, `chip` | [Components](https://mchdevteam-ai.github.io/craft-admin/demo/components.html) |
 | Feedback | `loader-dots`, `skeleton`, `empty-state` | [Components](https://mchdevteam-ai.github.io/craft-admin/demo/components.html) |
-| Buttons and overlays | `btn-icon`, `btn-icon-badge`, `modal-header-brand`, `dropdown-menu-wide`, `menu-row` | [Components](https://mchdevteam-ai.github.io/craft-admin/demo/components.html) |
+| Choice tiles | `choice-tiles`, `choice-tiles-3`, `choice-tiles-fill` | [Phones and touch](https://mchdevteam-ai.github.io/craft-admin/demo/docs-mobile.html) |
+| Sticky action bar | `action-bar-sticky`, `action-bar-note` | [Phones and touch](https://mchdevteam-ai.github.io/craft-admin/demo/docs-mobile.html) |
+| Rows as cards | `table-stack`, `data-craftadmin-table="stack"` | [Phones and touch](https://mchdevteam-ai.github.io/craft-admin/demo/docs-mobile.html) |
+| Table tools | `datatable-*` (simple-datatables), `table-dense-lg`, `check-done` | [Tables](https://mchdevteam-ai.github.io/craft-admin/demo/tables.html) |
+| Media and panels | `media-fit`, `scroll-panel`, `scroll-panel-lg` | [Phones and touch](https://mchdevteam-ai.github.io/craft-admin/demo/docs-mobile.html) |
+| Stat pairs | `stat-pairs`, `stat-pair`, `stat-pair-label`, `stat-pair-value` | [Cards](https://mchdevteam-ai.github.io/craft-admin/demo/cards.html) |
+| Page slots | `topbar-title`, `alert-slot`, `sidebar-wrap` | [Phones and touch](https://mchdevteam-ai.github.io/craft-admin/demo/docs-mobile.html) |
+| Buttons and overlays | `btn-icon`, `btn-icon-lg`, `btn-icon-outline`, `btn-icon-badge`, `modal-header-brand`, `dropdown-menu-wide`, `menu-row` | [Components](https://mchdevteam-ai.github.io/craft-admin/demo/components.html) |
 | Sign-in | `signin`, `signin-card`, `signin-card-split`, `auth` | [Split card](https://mchdevteam-ai.github.io/craft-admin/demo/sign-in-card.html), [single card](https://mchdevteam-ai.github.io/craft-admin/demo/sign-in-simple.html), [two panels](https://mchdevteam-ai.github.io/craft-admin/demo/sign-in.html) |
 
 The edge of a tile or card is set on the component, and its colour by an
@@ -363,7 +370,8 @@ Planned for later versions, built on top of this one:
 
 - More themes, added to the themes gallery.
 - Layout options as attributes: compact density and a boxed content width.
-- A skin for DataTables.
+- A skin for DataTables (simple-datatables is covered since 1.1.0).
+- A page-area loading veil and more sign-in content blocks.
 
 A separate, more modern design is in progress as
 [CraftAdmin 2](https://github.com/mchdevteam-ai/craft-admin-2). It is not

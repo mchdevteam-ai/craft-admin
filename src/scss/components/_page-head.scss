@@ -43,3 +43,23 @@
     font-size: $h2-font-size;
   }
 }
+
+// A page head that a template left without content takes no room.
+.page-head:not(:has(*)) {
+  display: none;
+}
+
+// A place for server messages at the top of a page. With no message in it,
+// it takes no room either.
+//   <div class="alert-slot"> ...alerts, or nothing... </div>
+.alert-slot {
+  margin-bottom: var(--craftadmin-gutter);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  &:not(:has(*)) {
+    display: none;
+  }
+}

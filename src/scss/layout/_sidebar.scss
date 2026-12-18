@@ -327,3 +327,14 @@
     min-height: 42px;
   }
 }
+
+// Long names. By default a label that does not fit ends in an ellipsis. With
+// .sidebar-wrap on the sidebar it goes onto a second line instead, a touch
+// tighter so most names still fit on one.
+//   <aside class="app-sidebar sidebar-wrap" ...>
+.sidebar-wrap .sidebar-text {
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  overflow-wrap: break-word;
+  white-space: normal;
+}

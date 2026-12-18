@@ -152,3 +152,40 @@
     padding: 0 .3125rem;
   }
 }
+
+// The name of the application in the bar. Give it a short form as well and
+// the bar shows the full name from lg up and the short one below:
+//   <a class="topbar-title" href="/">
+//     <span class="topbar-title-full">Quality Review Workspace</span>
+//     <span class="topbar-title-short">QRW</span>
+//   </a>
+.topbar-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-family: $headings-font-family;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--bs-heading-color);
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  &:hover {
+    color: var(--bs-link-color);
+  }
+}
+
+.topbar-title-short {
+  display: none;
+}
+
+@include media-breakpoint-down(lg) {
+  .topbar-title-full {
+    display: none;
+  }
+
+  .topbar-title-short {
+    display: inline;
+  }
+}
